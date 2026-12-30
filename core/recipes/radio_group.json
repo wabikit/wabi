@@ -1,0 +1,25 @@
+{
+  "name": "radio_group",
+  "parts": {
+    "control": {
+      "base": "aspect-square h-4 w-4 rounded-full border border-primary text-primary shadow ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex items-center justify-center",
+      "variants": {},
+      "defaults": {}
+    },
+    "indicator": {
+      "base": "h-2.5 w-2.5 rounded-full bg-primary data-[state=checked]:opacity-100 data-[state=unchecked]:opacity-0 transition-opacity motion-reduce:transition-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "item": {
+      "base": "inline-flex w-fit items-center gap-2 cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "grid gap-2",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

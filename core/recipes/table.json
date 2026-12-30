@@ -1,0 +1,50 @@
+{
+  "name": "table",
+  "parts": {
+    "body": {
+      "base": "[&_tr:last-child]:border-0",
+      "variants": {},
+      "defaults": {}
+    },
+    "caption": {
+      "base": "mt-4 text-sm text-muted-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "cell": {
+      "base": "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+      "variants": {},
+      "defaults": {}
+    },
+    "footer": {
+      "base": "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+      "variants": {},
+      "defaults": {}
+    },
+    "head": {
+      "base": "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+      "variants": {},
+      "defaults": {}
+    },
+    "header": {
+      "base": "[&_tr]:border-b",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "w-full caption-bottom text-sm",
+      "variants": {},
+      "defaults": {}
+    },
+    "row": {
+      "base": "border-b transition-colors motion-reduce:transition-none hover:bg-muted/50 data-[state=selected]:bg-muted",
+      "variants": {},
+      "defaults": {}
+    },
+    "wrapper": {
+      "base": "relative w-full overflow-auto",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

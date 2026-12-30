@@ -1,0 +1,30 @@
+{
+  "name": "form",
+  "parts": {
+    "description": {
+      "base": "text-sm text-muted-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "field": {
+      "base": "space-y-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "label": {
+      "base": "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+      "variants": {},
+      "defaults": {}
+    },
+    "message": {
+      "base": "text-sm font-medium text-destructive",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "space-y-6",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

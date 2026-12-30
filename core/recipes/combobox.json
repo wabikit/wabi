@@ -1,0 +1,60 @@
+{
+  "name": "combobox",
+  "parts": {
+    "content": {
+      "base": "z-50 max-h-96 min-w-[var(--reference-width,8rem)] overflow-y-auto rounded-md border border-input bg-popover text-popover-foreground shadow-md p-1 transition-opacity duration-150 ease-out motion-reduce:transition-none data-[state=open]:opacity-100 data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none list-none m-0",
+      "variants": {},
+      "defaults": {}
+    },
+    "control": {
+      "base": "relative flex items-center",
+      "variants": {},
+      "defaults": {}
+    },
+    "error": {
+      "base": "sr-only px-2 py-1.5 text-sm text-destructive",
+      "variants": {},
+      "defaults": {}
+    },
+    "input": {
+      "base": "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "item": {
+      "base": "relative flex cursor-default select-none items-center rounded-sm py-1.5 px-2 text-sm outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "item_indicator": {
+      "base": "absolute right-2 flex h-3.5 w-3.5 items-center justify-center",
+      "variants": {},
+      "defaults": {}
+    },
+    "label": {
+      "base": "text-sm font-medium leading-none mb-2 block",
+      "variants": {},
+      "defaults": {}
+    },
+    "loading": {
+      "base": "sr-only px-2 py-1.5 text-sm text-muted-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "positioner": {
+      "base": "z-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "relative",
+      "variants": {},
+      "defaults": {}
+    },
+    "trigger": {
+      "base": "absolute right-2 top-1/2 -translate-y-1/2 h-6 w-6 flex items-center justify-center opacity-50 hover:opacity-100",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

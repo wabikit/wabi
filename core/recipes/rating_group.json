@@ -1,0 +1,25 @@
+{
+  "name": "rating_group",
+  "parts": {
+    "control": {
+      "base": "flex items-center gap-1",
+      "variants": {},
+      "defaults": {}
+    },
+    "item": {
+      "base": "group relative inline-block h-6 w-6 cursor-pointer text-muted-foreground transition-colors motion-reduce:transition-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[readonly]:cursor-default rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "label": {
+      "base": "text-sm font-medium leading-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "flex flex-col gap-2",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

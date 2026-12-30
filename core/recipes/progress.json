@@ -1,0 +1,15 @@
+{
+  "name": "progress",
+  "parts": {
+    "bar": {
+      "base": "h-full w-full flex-1 bg-primary transition-all motion-reduce:transition-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "breadcrumb",
+  "parts": {
+    "ellipsis": {
+      "base": "flex size-9 items-center justify-center",
+      "variants": {},
+      "defaults": {}
+    },
+    "item": {
+      "base": "inline-flex items-center gap-1.5",
+      "variants": {},
+      "defaults": {}
+    },
+    "link": {
+      "base": "transition-colors motion-reduce:transition-none hover:text-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "list": {
+      "base": "flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5",
+      "variants": {},
+      "defaults": {}
+    },
+    "page": {
+      "base": "font-normal text-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "separator": {
+      "base": "[&>svg]:size-3.5",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "color_picker",
+  "parts": {
+    "area": {
+      "base": "relative h-40 w-full rounded-md",
+      "variants": {},
+      "defaults": {}
+    },
+    "area_background": {
+      "base": "h-full w-full rounded-md",
+      "variants": {},
+      "defaults": {}
+    },
+    "area_thumb": {
+      "base": "absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow focus-visible:ring-2 focus-visible:ring-white",
+      "variants": {},
+      "defaults": {}
+    },
+    "channel_input": {
+      "base": "mt-3 w-full rounded border border-input bg-background px-2 py-1 text-sm uppercase",
+      "variants": {},
+      "defaults": {}
+    },
+    "channel_slider": {
+      "base": "relative mt-3 h-3 w-full rounded-full",
+      "variants": {},
+      "defaults": {}
+    },
+    "content": {
+      "base": "z-50 w-64 rounded-md border border-input bg-popover p-3 text-popover-foreground shadow-md outline-none transition-opacity duration-200 ease-out motion-reduce:transition-none data-[state=open]:opacity-100 data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "control": {
+      "base": "inline-flex items-center gap-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "label": {
+      "base": "text-sm font-medium",
+      "variants": {},
+      "defaults": {}
+    },
+    "positioner": {
+      "base": "z-50 pointer-events-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "relative inline-block",
+      "variants": {},
+      "defaults": {}
+    },
+    "slider_thumb": {
+      "base": "absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow focus-visible:ring-2 focus-visible:ring-white",
+      "variants": {},
+      "defaults": {}
+    },
+    "slider_track": {
+      "base": "absolute inset-0 rounded-full",
+      "variants": {},
+      "defaults": {}
+    },
+    "swatch": {
+      "base": "relative h-6 w-6 rounded border border-input",
+      "variants": {},
+      "defaults": {}
+    },
+    "swatch_group": {
+      "base": "mt-3 flex flex-wrap gap-1.5",
+      "variants": {},
+      "defaults": {}
+    },
+    "swatch_indicator": {
+      "base": "absolute inset-0 grid place-items-center text-xs text-white",
+      "variants": {},
+      "defaults": {}
+    },
+    "trigger": {
+      "base": "inline-flex items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "value_swatch": {
+      "base": "h-4 w-4 rounded border border-input",
+      "variants": {},
+      "defaults": {}
+    },
+    "value_text": {
+      "base": "text-sm tabular-nums",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

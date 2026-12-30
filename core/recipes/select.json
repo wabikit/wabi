@@ -1,0 +1,55 @@
+{
+  "name": "select",
+  "parts": {
+    "content": {
+      "base": "z-50 max-h-96 min-w-[var(--reference-width,8rem)] overflow-hidden rounded-md border border-input bg-popover text-popover-foreground shadow-md transition-opacity duration-150 ease-out motion-reduce:transition-none data-[state=open]:opacity-100 data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "item": {
+      "base": "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[state=checked]:font-medium",
+      "variants": {},
+      "defaults": {}
+    },
+    "item_indicator": {
+      "base": "absolute left-2 flex h-3.5 w-3.5 items-center justify-center",
+      "variants": {},
+      "defaults": {}
+    },
+    "label": {
+      "base": "py-1.5 pl-8 pr-2 text-sm font-semibold text-muted-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "list": {
+      "base": "p-1",
+      "variants": {},
+      "defaults": {}
+    },
+    "positioner": {
+      "base": "z-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "relative inline-block",
+      "variants": {},
+      "defaults": {}
+    },
+    "trigger": {
+      "base": "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "trigger_indicator": {
+      "base": "ml-2 h-4 w-4 opacity-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "value": {
+      "base": "pointer-events-none truncate",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

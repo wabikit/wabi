@@ -1,0 +1,27 @@
+{
+  "name": "alert",
+  "parts": {
+    "description": {
+      "base": "text-sm [&_p]:leading-relaxed",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
+      "variants": {
+        "appearance": {
+          "default": "bg-background text-foreground",
+          "destructive": "bg-background text-foreground border-destructive/50 [&>svg]:text-destructive"
+        }
+      },
+      "defaults": {
+        "appearance": "default"
+      }
+    },
+    "title": {
+      "base": "mb-1 font-medium leading-none tracking-tight",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

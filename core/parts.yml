@@ -1,0 +1,74 @@
+# Classes written inline in the Phlex templates that core/bin/extract cannot
+# find on its own, because they belong to an inner element and need a name.
+# Each string must appear in the listed file (wrapped literals are joined
+# first). Extraction fails otherwise, which is how a change on the Rails side
+# gets noticed here.
+select:
+  trigger_indicator: { source: select_trigger.rb, class: "ml-2 h-4 w-4 opacity-50" }
+  positioner: { source: select_content.rb, class: "z-50" }
+  list: { source: select_content.rb, class: "p-1" }
+  item_indicator: { source: select_item.rb, class: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }
+table:
+  wrapper: { source: table.rb, class: "relative w-full overflow-auto" }
+progress:
+  bar: { source: progress.rb, class: "h-full w-full flex-1 bg-primary transition-all motion-reduce:transition-none" }
+popover:
+  positioner: { source: popover_content.rb, class: "z-50 pointer-events-none" }
+tooltip:
+  positioner: { source: tooltip_content.rb, class: "z-50 pointer-events-none" }
+hover_card:
+  positioner: { source: hover_card_content.rb, class: "z-50 pointer-events-none" }
+dropdown_menu:
+  positioner: { source: dropdown_menu_content.rb, class: "z-50 pointer-events-none" }
+  item_indicator: { source: dropdown_menu_checkbox_item.rb, class: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }
+context_menu:
+  positioner: { source: context_menu_content.rb, class: "z-50 pointer-events-none" }
+  item_indicator: { source: context_menu_checkbox_item.rb, class: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center" }
+accordion:
+  trigger_icon: { source: accordion_trigger.rb, class: "h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none" }
+tree_view:
+  label: { source: tree_view.rb, class: "mb-1 px-2 font-medium" }
+  checkbox: { source: tree_view.rb, class: "grid h-4 w-4 shrink-0 place-items-center rounded border border-input text-primary-foreground group/cb data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:border-primary" }
+  branch_trigger: { source: tree_view.rb, class: "grid h-4 w-4 place-items-center text-muted-foreground" }
+  branch_indicator: { source: tree_view.rb, class: "transition-transform motion-reduce:transition-none group-data-[state=open]:rotate-90" }
+  item_indicator: { source: tree_view.rb, class: "ml-auto hidden text-foreground group-data-[selected]:block" }
+checkbox:
+  wrapper: { source: checkbox.rb, class: "inline-flex w-fit items-center rounded-sm has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2" }
+  label: { source: checkbox.rb, class: "ml-2 text-sm" }
+switch:
+  wrapper: { source: switch.rb, class: "inline-flex w-fit items-center gap-2" }
+tags_input:
+  item: { source: tags_input_controller.js, class: "inline-flex items-center gap-1 rounded bg-secondary px-2 py-0.5 text-xs data-[highlighted]:bg-secondary/80 data-[disabled]:opacity-50" }
+  item_delete: { source: tags_input_controller.js, class: "ml-0.5 leading-none opacity-70 hover:opacity-100" }
+  item_input: { source: tags_input_controller.js, class: "bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring w-20" }
+file_upload:
+  item: { source: file_upload_controller.js, class: "flex items-center gap-3 rounded-md border border-input p-2 text-sm" }
+  item_delete: { source: file_upload_controller.js, class: "shrink-0 rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" }
+date_picker:
+  control: { source: date_picker.rb, class: "flex items-center rounded-md border border-input bg-background ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50" }
+  input: { source: date_picker.rb, class: "flex-1 h-10 min-w-0 bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground" }
+  trigger: { source: date_picker.rb, class: "h-10 w-10 shrink-0 inline-flex items-center justify-center text-muted-foreground hover:text-foreground" }
+  positioner: { source: date_picker.rb, class: "z-50 pointer-events-none" }
+  content: { source: date_picker.rb, class: "z-50 rounded-md border border-border bg-popover p-3 text-popover-foreground shadow-md outline-none pointer-events-auto transition-opacity duration-200 ease-out motion-reduce:transition-none data-[state=open]:opacity-100 data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none" }
+  view_control: { source: date_picker_view.rb, class: "flex items-center justify-between px-1 pb-2" }
+  view_trigger: { source: date_picker_view.rb, class: "text-sm font-medium px-2 py-1 rounded-md hover:bg-accent" }
+  nav_button: { source: date_picker_view.rb, class: "h-7 w-7 inline-flex items-center justify-center rounded-md text-muted-foreground transition-colors motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground" }
+  week_day: { source: date_picker_controller.js, class: "w-9 h-9 text-xs font-normal text-muted-foreground" }
+  day: { source: date_picker_controller.js, class: "w-9 h-9 inline-flex items-center justify-center rounded-md text-sm transition-colors motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:bg-primary data-[today]:font-bold data-[outside-range]:text-muted-foreground/40 data-[disabled]:opacity-40 data-[disabled]:pointer-events-none" }
+  day_cell: { source: date_picker_controller.js, class: "p-0 text-center [&:has([data-in-range])]:bg-accent [&:has([data-in-hover-range])]:bg-accent/50 [&:has([data-range-start])]:rounded-l-md [&:has([data-hover-range-start])]:rounded-l-md [&:has([data-range-end])]:rounded-r-md [&:has([data-hover-range-end])]:rounded-r-md" }
+color_picker:
+  positioner: { source: color_picker_content.rb, class: "z-50 pointer-events-none" }
+  area_background: { source: color_picker_area.rb, class: "h-full w-full rounded-md" }
+  area_thumb: { source: color_picker_area.rb, class: "absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow focus-visible:ring-2 focus-visible:ring-white" }
+  slider_track: { source: color_picker_channel_slider.rb, class: "absolute inset-0 rounded-full" }
+  slider_thumb: { source: color_picker_channel_slider.rb, class: "absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow focus-visible:ring-2 focus-visible:ring-white" }
+  swatch_indicator: { source: color_picker_swatch.rb, class: "absolute inset-0 grid place-items-center text-xs text-white" }
+command:
+  shortcut: { source: command_item.rb, class: "ml-auto text-xs text-muted-foreground" }
+sidebar:
+  backdrop: { source: sidebar_provider.rb, class: "fixed inset-0 z-40 bg-black/50 hidden lg:hidden group-data-[mobile=open]/sidebar:block" }
+  menu_skeleton_icon: { source: sidebar_menu_skeleton.rb, class: "size-4 shrink-0 animate-pulse motion-reduce:animate-none rounded-md bg-sidebar-accent" }
+  menu_skeleton_bar: { source: sidebar_menu_skeleton.rb, class: "bar h-4 max-w-[70%] flex-1 animate-pulse motion-reduce:animate-none rounded-md bg-sidebar-accent group-data-[state=collapsed]/sidebar:hidden" }
+toast:
+  toaster: { source: toaster.rb, class: "fixed z-50 w-96 max-w-[calc(100vw-2rem)] h-fit pointer-events-none list-none p-0 m-0" }
+  close: { source: toast.rb, class: "shrink-0 rounded-md p-1 text-current opacity-70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" }

@@ -1,0 +1,45 @@
+{
+  "name": "carousel",
+  "parts": {
+    "control": {
+      "base": "mt-3 flex items-center justify-between gap-4",
+      "variants": {},
+      "defaults": {}
+    },
+    "indicator": {
+      "base": "h-2 w-2 rounded-full bg-border transition-colors motion-reduce:transition-none data-[current]:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "indicator_group": {
+      "base": "flex items-center gap-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "item": {
+      "base": "min-w-0 shrink-0 grow-0 basis-full",
+      "variants": {},
+      "defaults": {}
+    },
+    "item_group": {
+      "base": "flex",
+      "variants": {},
+      "defaults": {}
+    },
+    "next_trigger": {
+      "base": "inline-flex h-8 w-8 items-center justify-center rounded-full border border-input disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "prev_trigger": {
+      "base": "inline-flex h-8 w-8 items-center justify-center rounded-full border border-input disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "relative w-full",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

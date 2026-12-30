@@ -1,0 +1,42 @@
+{
+  "name": "toast",
+  "parts": {
+    "close": {
+      "base": "shrink-0 rounded-md p-1 text-current opacity-70 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "pointer-events-auto w-full overflow-hidden rounded-md border border-input p-4 shadow-md transition-all duration-300 ease-out motion-reduce:transition-none motion-reduce:opacity-100 data-[state=open]:opacity-100 data-[state=closed]:opacity-0",
+      "variants": {
+        "appearance": {
+          "info": "bg-background text-foreground",
+          "success": "bg-primary text-primary-foreground",
+          "destructive": "bg-destructive text-destructive-foreground"
+        }
+      },
+      "defaults": {
+        "appearance": "info"
+      }
+    },
+    "toaster": {
+      "base": "fixed z-50 w-96 max-w-[calc(100vw-2rem)] h-fit pointer-events-none list-none p-0 m-0",
+      "variants": {},
+      "defaults": {}
+    },
+    "toaster_placement": {
+      "base": "",
+      "variants": {
+        "value": {
+          "top_left": "top-4 left-4",
+          "top_center": "top-4 left-1/2 -translate-x-1/2",
+          "top_right": "top-4 right-4",
+          "bottom_left": "bottom-4 left-4",
+          "bottom_center": "bottom-4 left-1/2 -translate-x-1/2",
+          "bottom_right": "bottom-4 right-4"
+        }
+      },
+      "defaults": {}
+    }
+  }
+}

@@ -1,0 +1,101 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Extracts framework-neutral recipes (base classes, variants, defaults) from the
+# Phlex components in registry/ into core/recipes/*.json. The Ruby components
+# stay the source of truth; the JSON is generated and must not be edited.
+#
+#   BUNDLE_GEMFILE=registry/Gemfile bundle exec ruby core/bin/extract
+#   ... core/bin/extract --check   # exit 1 if the committed JSON is stale
+
+require "json"
+require "yaml"
+
+ROOT       = File.expand_path("../..", __dir__)
+COMPONENTS = File.join(ROOT, "registry/components")
+OUT        = File.join(ROOT, "core/recipes")
+NAMES      = Dir[File.join(COMPONENTS, "*/manifest.yml")].map { |path| File.basename(File.dirname(path)) }.sort.freeze
+
+$LOAD_PATH.unshift File.join(ROOT, "gem/lib")
+require "wabi"
+
+def recipe(klass)
+  definition = klass.instance_variable_get(:@_wabi_variants) or return
+  {
+    base:     definition.instance_variable_get(:@base),
+    variants: definition.instance_variable_get(:@variants),
+    defaults: definition.instance_variable_get(:@defaults)
+  }
+end
+
+def static(classes) = { base: classes, variants: {}, defaults: {} }
+
+def class_list?(value) = value.is_a?(String) && !value.include?("<") && value.match?(/[a-z]-|\s/) && !value.match?(/\d[A-Z ]\d/)
+
+# `"a " \ "b"` => `"a b"`, so a wrapped literal reads as a single string.
+def unwrapped_source(file) = File.read(file).gsub(/"\s*[\\+]\n\s*"/, "")
+
+# Class constants: strings become static recipes, hashes become a variant.
+def constant_recipe(value)
+  return static(value) if class_list?(value)
+  return unless value.is_a?(Hash) && value.values.all? { |v| v.is_a?(String) && !v.include?("<") && v.match?(/[a-z]-/) }
+
+  { base: "", variants: { value: value }, defaults: {} }
+end
+
+parts = YAML.load_file(File.join(ROOT, "core/parts.yml"))
+stale = []
+
+NAMES.each do |name|
+  files = Dir[File.join(COMPONENTS, name, "*.rb")].reject { |file| file.end_with?("/spec.rb") }.sort
+  files.each { |file| require file }
+  recipes = {}
+  add = lambda do |part, found|
+    abort "#{name}.#{part} is defined twice with different classes" if recipes.key?(part) && recipes[part] != found
+    recipes[part] = found
+  end
+
+  files.each do |file|
+    const = File.basename(file, ".rb").split("_").map(&:capitalize).join
+    klass = Components::UI.const_get(const)
+    # dialog_content => "content"; the component's own class => "root"
+    part  = File.basename(file, ".rb").delete_prefix("#{name}_")
+    part  = "root" if part == name
+
+    if (found = recipe(klass))
+      add.(part, found)
+    else
+      # No `variants` block: a single merge_class("...", user_class) is the part's own class.
+      inline = unwrapped_source(file).scan(/merge_class\(\s*"([^"#]*)",\s*user_class\s*\)/).flatten
+      add.(part, static(inline.first)) if inline.one?
+    end
+
+    klass.constants(false).sort.each do |constant|
+      next unless (found = constant_recipe(klass.const_get(constant)))
+
+      # BACKDROP_CLASS => "backdrop"; anything else keeps its part as a prefix.
+      own = constant.to_s[/\A(.+)_CLASS\z/, 1]&.downcase
+      own = nil if own && recipes.key?(own) && recipes[own] != found
+      add.(own || "#{part}_#{constant.to_s.delete_suffix("_CLASSES").delete_suffix("_CLASS").downcase}", found)
+    end
+  end
+
+  parts.fetch(name, {}).each do |part, spec|
+    source = unwrapped_source(File.join(COMPONENTS, name, spec["source"]))
+    unless source.include?(%("#{spec["class"]}"))
+      abort "core/parts.yml: #{name}.#{part} no longer matches #{spec["source"]}"
+    end
+    add.(part, static(spec["class"]))
+  end
+
+  path = File.join(OUT, "#{name}.json")
+  json = "#{JSON.pretty_generate(name: name, parts: recipes.sort.to_h)}\n"
+  if ARGV.include?("--check")
+    stale << path unless File.exist?(path) && File.read(path) == json
+  else
+    File.write(path, json)
+    puts "#{path.delete_prefix("#{ROOT}/")}: #{recipes.keys.sort.join(", ")}"
+  end
+end
+
+abort "Stale recipes, run core/bin/extract:\n  #{stale.join("\n  ")}" if stale.any?

@@ -1,0 +1,45 @@
+{
+  "name": "tree_view",
+  "parts": {
+    "branch_indicator": {
+      "base": "transition-transform motion-reduce:transition-none group-data-[state=open]:rotate-90",
+      "variants": {},
+      "defaults": {}
+    },
+    "branch_trigger": {
+      "base": "grid h-4 w-4 place-items-center text-muted-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "checkbox": {
+      "base": "grid h-4 w-4 shrink-0 place-items-center rounded border border-input text-primary-foreground group/cb data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:border-primary",
+      "variants": {},
+      "defaults": {}
+    },
+    "item_indicator": {
+      "base": "ml-auto hidden text-foreground group-data-[selected]:block",
+      "variants": {},
+      "defaults": {}
+    },
+    "label": {
+      "base": "mb-1 px-2 font-medium",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "w-full text-sm text-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "root_indent_base": {
+      "base": "flex items-center gap-1.5 pl-[var(--wabi-tv-pad)]",
+      "variants": {},
+      "defaults": {}
+    },
+    "root_row_base": {
+      "base": "group rounded-md py-1 pr-2 cursor-pointer outline-none hover:bg-accent hover:text-accent-foreground data-[selected]:bg-accent data-[selected]:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

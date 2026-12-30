@@ -1,0 +1,42 @@
+{
+  "name": "pagination",
+  "parts": {
+    "content": {
+      "base": "flex flex-row items-center gap-1",
+      "variants": {},
+      "defaults": {}
+    },
+    "ellipsis": {
+      "base": "flex h-9 w-9 items-center justify-center",
+      "variants": {},
+      "defaults": {}
+    },
+    "link": {
+      "base": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring h-10 w-10",
+      "variants": {
+        "state": {
+          "active": "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "inactive": "hover:bg-accent hover:text-accent-foreground"
+        }
+      },
+      "defaults": {
+        "state": "inactive"
+      }
+    },
+    "next": {
+      "base": "gap-1 w-auto pr-2.5",
+      "variants": {},
+      "defaults": {}
+    },
+    "previous": {
+      "base": "gap-1 w-auto pl-2.5",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "mx-auto flex w-full justify-center",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

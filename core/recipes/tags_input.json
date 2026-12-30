@@ -1,0 +1,45 @@
+{
+  "name": "tags_input",
+  "parts": {
+    "control": {
+      "base": "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "error": {
+      "base": "text-sm font-medium text-destructive",
+      "variants": {},
+      "defaults": {}
+    },
+    "input": {
+      "base": "flex-1 min-w-[6rem] bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
+      "variants": {},
+      "defaults": {}
+    },
+    "item": {
+      "base": "inline-flex items-center gap-1 rounded bg-secondary px-2 py-0.5 text-xs data-[highlighted]:bg-secondary/80 data-[disabled]:opacity-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "item_delete": {
+      "base": "ml-0.5 leading-none opacity-70 hover:opacity-100",
+      "variants": {},
+      "defaults": {}
+    },
+    "item_input": {
+      "base": "bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring w-20",
+      "variants": {},
+      "defaults": {}
+    },
+    "label": {
+      "base": "text-sm font-medium leading-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "flex flex-col gap-2",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

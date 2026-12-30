@@ -1,0 +1,70 @@
+{
+  "name": "date_picker",
+  "parts": {
+    "calendar": {
+      "base": "inline-block rounded-md border border-border bg-background p-3",
+      "variants": {},
+      "defaults": {}
+    },
+    "content": {
+      "base": "z-50 rounded-md border border-border bg-popover p-3 text-popover-foreground shadow-md outline-none pointer-events-auto transition-opacity duration-200 ease-out motion-reduce:transition-none data-[state=open]:opacity-100 data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "control": {
+      "base": "flex items-center rounded-md border border-input bg-background ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+      "variants": {},
+      "defaults": {}
+    },
+    "day": {
+      "base": "w-9 h-9 inline-flex items-center justify-center rounded-md text-sm transition-colors motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:bg-primary data-[today]:font-bold data-[outside-range]:text-muted-foreground/40 data-[disabled]:opacity-40 data-[disabled]:pointer-events-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "day_cell": {
+      "base": "p-0 text-center [&:has([data-in-range])]:bg-accent [&:has([data-in-hover-range])]:bg-accent/50 [&:has([data-range-start])]:rounded-l-md [&:has([data-hover-range-start])]:rounded-l-md [&:has([data-range-end])]:rounded-r-md [&:has([data-hover-range-end])]:rounded-r-md",
+      "variants": {},
+      "defaults": {}
+    },
+    "input": {
+      "base": "flex-1 h-10 min-w-0 bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "nav_button": {
+      "base": "h-7 w-7 inline-flex items-center justify-center rounded-md text-muted-foreground transition-colors motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "positioner": {
+      "base": "z-50 pointer-events-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "inline-block",
+      "variants": {},
+      "defaults": {}
+    },
+    "trigger": {
+      "base": "h-10 w-10 shrink-0 inline-flex items-center justify-center text-muted-foreground hover:text-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "view_control": {
+      "base": "flex items-center justify-between px-1 pb-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "view_trigger": {
+      "base": "text-sm font-medium px-2 py-1 rounded-md hover:bg-accent",
+      "variants": {},
+      "defaults": {}
+    },
+    "week_day": {
+      "base": "w-9 h-9 text-xs font-normal text-muted-foreground",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

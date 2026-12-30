@@ -1,0 +1,20 @@
+{
+  "name": "avatar",
+  "parts": {
+    "fallback": {
+      "base": "flex h-full w-full items-center justify-center rounded-full bg-muted",
+      "variants": {},
+      "defaults": {}
+    },
+    "image": {
+      "base": "absolute inset-0 aspect-square h-full w-full object-cover",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

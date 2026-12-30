@@ -1,0 +1,15 @@
+{
+  "name": "input_otp",
+  "parts": {
+    "root": {
+      "base": "inline-flex items-center gap-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "slot": {
+      "base": "h-10 w-10 rounded-md border border-input bg-background text-center text-base shadow-sm transition-colors motion-reduce:transition-none outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

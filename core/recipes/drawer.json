@@ -1,0 +1,47 @@
+{
+  "name": "drawer",
+  "parts": {
+    "backdrop": {
+      "base": "fixed inset-0 z-40 bg-black/80 transition-opacity duration-200 ease-out motion-reduce:transition-none data-[state=open]:opacity-100 data-[state=open]:pointer-events-auto data-[state=closed]:opacity-0 data-[state=closed]:pointer-events-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "content_base": {
+      "base": "z-50 grid gap-4 bg-background p-6 shadow-lg transition-transform duration-300 ease-out motion-reduce:transition-none motion-reduce:translate-x-0 motion-reduce:translate-y-0 data-[state=open]:pointer-events-auto data-[state=closed]:pointer-events-none",
+      "variants": {},
+      "defaults": {}
+    },
+    "content_side": {
+      "base": "",
+      "variants": {
+        "value": {
+          "top": "fixed inset-x-0 top-0 w-full max-h-screen border border-input data-[state=open]:translate-y-0 data-[state=closed]:-translate-y-full",
+          "right": "fixed inset-y-0 right-0 h-full w-3/4 sm:max-w-sm border border-input data-[state=open]:translate-x-0 data-[state=closed]:translate-x-full",
+          "bottom": "fixed inset-x-0 bottom-0 w-full max-h-screen border border-input data-[state=open]:translate-y-0 data-[state=closed]:translate-y-full",
+          "left": "fixed inset-y-0 left-0 h-full w-3/4 sm:max-w-sm border border-input data-[state=open]:translate-x-0 data-[state=closed]:-translate-x-full"
+        }
+      },
+      "defaults": {}
+    },
+    "description": {
+      "base": "text-sm text-muted-foreground",
+      "variants": {},
+      "defaults": {}
+    },
+    "footer": {
+      "base": "mt-auto flex flex-col gap-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "header": {
+      "base": "grid gap-1.5 text-center sm:text-left",
+      "variants": {},
+      "defaults": {}
+    },
+    "title": {
+      "base": "text-lg font-semibold leading-none tracking-tight",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "file_upload",
+  "parts": {
+    "dropzone": {
+      "base": "flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-input bg-background px-6 py-10 text-center text-sm text-muted-foreground transition-colors motion-reduce:transition-none cursor-pointer data-[dragging]:border-ring data-[dragging]:bg-accent",
+      "variants": {},
+      "defaults": {}
+    },
+    "item": {
+      "base": "flex items-center gap-3 rounded-md border border-input p-2 text-sm",
+      "variants": {},
+      "defaults": {}
+    },
+    "item_delete": {
+      "base": "shrink-0 rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "variants": {},
+      "defaults": {}
+    },
+    "list": {
+      "base": "flex flex-col gap-2 empty:hidden",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "flex flex-col gap-3",
+      "variants": {},
+      "defaults": {}
+    },
+    "trigger": {
+      "base": "inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-4 text-sm font-medium shadow-sm transition-colors motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "name": "sidebar",
+  "parts": {
+    "backdrop": {
+      "base": "fixed inset-0 z-40 bg-black/50 hidden lg:hidden group-data-[mobile=open]/sidebar:block",
+      "variants": {},
+      "defaults": {}
+    },
+    "content": {
+      "base": "flex flex-1 min-h-0 flex-col gap-2 overflow-auto p-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "footer": {
+      "base": "flex flex-col gap-2 p-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "group": {
+      "base": "relative flex w-full min-w-0 flex-col p-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "group_label": {
+      "base": "flex h-8 shrink-0 items-center px-2 text-xs font-medium text-muted-foreground transition-[opacity,height] duration-200 motion-reduce:transition-none group-data-[state=collapsed]/sidebar:h-0 group-data-[state=collapsed]/sidebar:opacity-0 group-data-[state=collapsed]/sidebar:overflow-hidden",
+      "variants": {},
+      "defaults": {}
+    },
+    "group_summary": {
+      "base": "flex h-8 shrink-0 cursor-pointer select-none items-center px-2 text-xs font-medium text-muted-foreground list-none [&::-webkit-details-marker]:hidden transition-[opacity,height] duration-200 motion-reduce:transition-none group-data-[state=collapsed]/sidebar:h-0 group-data-[state=collapsed]/sidebar:opacity-0 group-data-[state=collapsed]/sidebar:overflow-hidden",
+      "variants": {},
+      "defaults": {}
+    },
+    "header": {
+      "base": "flex flex-col gap-2 p-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "input": {
+      "base": "h-8 w-full rounded-md border border-sidebar-border bg-background px-2 text-sm shadow-none outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[state=collapsed]/sidebar:hidden",
+      "variants": {},
+      "defaults": {}
+    },
+    "inset": {
+      "base": "flex grow flex-col min-w-0 group-data-[variant=inset]/sidebar:m-2 group-data-[variant=inset]/sidebar:rounded-xl group-data-[variant=inset]/sidebar:border group-data-[variant=inset]/sidebar:border-sidebar-border group-data-[variant=inset]/sidebar:bg-background group-data-[variant=inset]/sidebar:shadow-sm",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu": {
+      "base": "flex w-full min-w-0 flex-col gap-1",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_action": {
+      "base": "absolute right-1 top-1.5 flex h-6 w-6 items-center justify-center rounded-md text-sidebar-foreground outline-none transition-opacity opacity-0 group-hover/menu-item:opacity-100 focus-visible:opacity-100 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[state=collapsed]/sidebar:hidden",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_badge": {
+      "base": "pointer-events-none absolute right-2 top-1/2 flex h-5 min-w-5 -translate-y-1/2 select-none items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums text-sidebar-foreground group-data-[state=collapsed]/sidebar:hidden",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_button": {
+      "base": "flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-1.5 text-left text-sm text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:pointer-events-none disabled:opacity-50 aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground aria-[current=page]:font-medium group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:[&>span]:hidden",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_collapsible": {
+      "base": "group/collapsible wabi-collapsible",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_collapsible_summary": {
+      "base": "flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-1.5 text-left text-sm text-sidebar-foreground outline-none transition-colors cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:[&>span]:hidden group-data-[state=collapsed]/sidebar:[&>.chevron]:hidden",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_item": {
+      "base": "group/menu-item relative",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_skeleton": {
+      "base": "flex h-8 items-center gap-2 rounded-md px-2",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_skeleton_bar": {
+      "base": "bar h-4 max-w-[70%] flex-1 animate-pulse motion-reduce:animate-none rounded-md bg-sidebar-accent group-data-[state=collapsed]/sidebar:hidden",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_skeleton_icon": {
+      "base": "size-4 shrink-0 animate-pulse motion-reduce:animate-none rounded-md bg-sidebar-accent",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_sub": {
+      "base": "ml-3.5 flex min-w-0 flex-col gap-1 border-l border-sidebar-border px-2.5 py-1 group-data-[state=collapsed]/sidebar:hidden data-[flyout=open]:!flex data-[flyout=open]:!fixed data-[flyout=open]:z-50 data-[flyout=open]:min-w-48 data-[flyout=open]:ml-0 data-[flyout=open]:border-l-0 data-[flyout=open]:rounded-md data-[flyout=open]:border data-[flyout=open]:border-sidebar-border data-[flyout=open]:bg-sidebar data-[flyout=open]:p-1 data-[flyout=open]:shadow-lg",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_sub_button": {
+      "base": "flex h-7 w-full min-w-0 items-center gap-2 overflow-hidden rounded-md px-2 text-sm text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground aria-[current=page]:font-medium",
+      "variants": {},
+      "defaults": {}
+    },
+    "menu_sub_item": {
+      "base": "relative",
+      "variants": {},
+      "defaults": {}
+    },
+    "provider": {
+      "base": "group/sidebar flex min-h-svh w-full",
+      "variants": {},
+      "defaults": {}
+    },
+    "rail_base": {
+      "base": "absolute inset-y-0 z-20 hidden w-4 lg:flex items-center justify-center outline-none group/rail after:absolute after:inset-y-0 after:w-px after:bg-sidebar-border after:transition-colors hover:after:bg-sidebar-ring focus-visible:after:bg-sidebar-ring",
+      "variants": {},
+      "defaults": {}
+    },
+    "rail_side": {
+      "base": "",
+      "variants": {
+        "value": {
+          "left": "right-0 cursor-w-resize after:right-0",
+          "right": "left-0 cursor-e-resize after:left-0"
+        }
+      },
+      "defaults": {}
+    },
+    "root_base": {
+      "base": "flex flex-col bg-sidebar text-sidebar-foreground overflow-hidden fixed inset-y-0 z-50 w-64 transition-transform duration-200 ease-in-out motion-reduce:transition-none group-data-[mobile=open]/sidebar:translate-x-0 lg:sticky lg:top-0 lg:z-auto lg:h-svh lg:translate-x-0 lg:transition-[width] lg:motion-reduce:transition-none lg:w-64 group-data-[state=collapsed]/sidebar:lg:w-[3.25rem] group-data-[variant=floating]/sidebar:m-2 group-data-[variant=floating]/sidebar:h-[calc(100svh-1rem)] group-data-[variant=floating]/sidebar:rounded-lg group-data-[variant=floating]/sidebar:border group-data-[variant=floating]/sidebar:border-sidebar-border group-data-[variant=floating]/sidebar:shadow-lg group-data-[variant=inset]/sidebar:border-0 group-data-[variant=inset]/sidebar:bg-transparent",
+      "variants": {},
+      "defaults": {}
+    },
+    "root_side": {
+      "base": "",
+      "variants": {
+        "value": {
+          "left": "left-0 border-r border-sidebar-border -translate-x-full",
+          "right": "right-0 border-l border-sidebar-border translate-x-full"
+        }
+      },
+      "defaults": {}
+    },
+    "trigger": {
+      "base": "inline-flex h-9 w-9 items-center justify-center rounded-md text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

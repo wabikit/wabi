@@ -1,0 +1,25 @@
+{
+  "name": "accordion",
+  "parts": {
+    "content": {
+      "base": "grid text-sm transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none data-[state=closed]:grid-rows-[0fr] data-[state=open]:grid-rows-[1fr]",
+      "variants": {},
+      "defaults": {}
+    },
+    "item": {
+      "base": "border-b border-border",
+      "variants": {},
+      "defaults": {}
+    },
+    "trigger": {
+      "base": "flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&[data-state=open]>svg]:rotate-180",
+      "variants": {},
+      "defaults": {}
+    },
+    "trigger_icon": {
+      "base": "h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

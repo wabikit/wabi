@@ -1,0 +1,10 @@
+{
+  "name": "skeleton",
+  "parts": {
+    "root": {
+      "base": "animate-pulse motion-reduce:animate-none rounded-md bg-muted",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}

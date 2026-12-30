@@ -1,0 +1,20 @@
+{
+  "name": "collapsible",
+  "parts": {
+    "content": {
+      "base": "grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none data-[state=open]:grid-rows-[1fr]",
+      "variants": {},
+      "defaults": {}
+    },
+    "root": {
+      "base": "w-full",
+      "variants": {},
+      "defaults": {}
+    },
+    "trigger": {
+      "base": "inline-flex items-center justify-between gap-2 text-sm font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+      "variants": {},
+      "defaults": {}
+    }
+  }
+}
