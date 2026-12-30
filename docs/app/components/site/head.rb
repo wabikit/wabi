@@ -6,6 +6,7 @@ module Components
     class Head < Components::Base
       include Phlex::Rails::Helpers::StyleSheetLinkTag
       include Phlex::Rails::Helpers::JavaScriptImportmapTags
+      include Phlex::Rails::Helpers::AssetPath
 
       FONTS = "https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap"
 
@@ -33,6 +34,8 @@ module Components
         link(rel: "stylesheet", href: FONTS)
         stylesheet_link_tag("tailwind", "data-turbo-track": "reload")
         javascript_importmap_tags
+        # Every page needs these two; the import map leaves all of controllers/ out.
+        %w[index application].each { |name| link(rel: "modulepreload", href: asset_path("controllers/#{name}.js")) }
       end
     end
   end

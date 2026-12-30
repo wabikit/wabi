@@ -21,7 +21,13 @@ RSpec.describe "Frameworks", type: :request do
       it "documents #{slug} with live examples, props and keyboard notes" do
         get "/docs/vue/components/#{slug}"
         expect(response).to have_http_status(:ok)
-        VueDocs.examples(slug).each { |example| expect(response.body).to include(%(id-value="#{example.id}")) }
+        VueDocs.examples(slug).each do |example|
+          expect(response.body).to include(%(id-value="#{example.id}"))
+          VueDocs.files(example.id).each do |file|
+            expect(response.body).to include(%(href="#{file}"))
+            expect(Rails.public_path.join(file.delete_prefix("/").split("?").first)).to exist
+          end
+        end
         expect(response.body).to include("Keyboard and screen readers", "Props and events")
         expect(response.body).to include(%(href="/docs/components/#{slug}"))
       end

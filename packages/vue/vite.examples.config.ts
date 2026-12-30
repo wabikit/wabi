@@ -13,6 +13,8 @@ export default defineConfig({
   build: {
     outDir: path("../../docs/public/vue-examples"),
     emptyOutDir: true,
+    // The docs read it to announce every file of an example at once.
+    manifest: "manifest.json",
     lib: { entry: path("examples/mount.ts"), formats: ["es"], fileName: "mount" },
     rollupOptions: { output: { chunkFileNames: "[name]-[hash].js" } },
   },

@@ -5,6 +5,7 @@ module Views
     module Vue
       class Component < Views::Base
         include Docs::Prose
+        include Phlex::Rails::Helpers::AssetPath
 
         def initialize(slug:)
           @slug = slug
@@ -14,6 +15,7 @@ module Views
 
         def view_template
           render ::Components::Site::Layout.new(title: @name, chrome: :full, description: "#{@name} for Vue. #{description}") do
+            preload_examples
             main(class: "container mx-auto py-12 px-4 max-w-3xl") do
               h1(class: "text-4xl font-bold mb-2") { @name }
               p(class: "text-muted-foreground mb-8") { description }
@@ -46,6 +48,12 @@ module Views
         end
 
         private
+
+        # Starts every download with the page, instead of import by import.
+        def preload_examples
+          files = VueDocs.examples(@slug).flat_map { |example| VueDocs.files(example.id) }.uniq
+          [asset_path("controllers/site/vue_example_controller.js"), *files].each { |file| link(rel: "modulepreload", href: file) }
+        end
 
         def description = VueDocs.description(@slug) || Components::Index.descriptions.fetch(@slug)
 

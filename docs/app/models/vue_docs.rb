@@ -29,6 +29,21 @@ module VueDocs
     "/vue-examples/mount.js?v=#{BUNDLE.exist? ? Digest::MD5.file(BUNDLE).hexdigest.first(8) : 'missing'}"
   end
 
+  # Every script an example needs. Without this list the browser would find them
+  # one level of imports at a time.
+  def files(id)
+    manifest = load_file(BUNDLE.dirname.join("manifest.json")) { |path| JSON.parse(path.read) }
+    pending = ["examples/#{id}.vue", *manifest.fetch("examples/mount.ts").fetch("imports", [])]
+    seen = []
+    while (key = pending.shift)
+      next if seen.include?(key)
+
+      seen << key
+      pending.concat(manifest.fetch(key).fetch("imports", []))
+    end
+    [bundle_url, *seen.map { |key| "/vue-examples/#{manifest.fetch(key).fetch('file')}" }]
+  end
+
   def load_file(name)
     return yield(ROOT.join(name)) unless Rails.application.config.enable_reloading == false
 
