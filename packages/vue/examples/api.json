@@ -1,0 +1,2649 @@
+{
+ "accordion": {
+  "Accordion": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "string[]"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]"
+    },
+    {
+     "name": "multiple",
+     "type": "boolean"
+    },
+    {
+     "name": "collapsible",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "AccordionItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "AccordionTrigger": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "level",
+     "type": "number",
+     "default": "3"
+    }
+   ],
+   "events": []
+  },
+  "AccordionContent": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "collapsible": {
+  "Collapsible": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:open"
+   ]
+  },
+  "CollapsibleTrigger": {
+   "props": [],
+   "events": []
+  },
+  "CollapsibleContent": {
+   "props": [],
+   "events": []
+  }
+ },
+ "alert": {
+  "Alert": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'default' | 'destructive'"
+    }
+   ],
+   "events": []
+  },
+  "AlertTitle": {
+   "props": [],
+   "events": []
+  },
+  "AlertDescription": {
+   "props": [],
+   "events": []
+  }
+ },
+ "avatar": {
+  "Avatar": {
+   "props": [],
+   "events": []
+  },
+  "AvatarImage": {
+   "props": [],
+   "events": []
+  },
+  "AvatarFallback": {
+   "props": [],
+   "events": []
+  }
+ },
+ "badge": {
+  "Badge": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'primary' | 'destructive' | 'secondary' | 'outline'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "breadcrumb": {
+  "Breadcrumb": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbList": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbItem": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbLink": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbPage": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbSeparator": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbEllipsis": {
+   "props": [],
+   "events": []
+  }
+ },
+ "button": {
+  "Button": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'link' | 'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "card": {
+  "Card": {
+   "props": [],
+   "events": []
+  },
+  "CardHeader": {
+   "props": [],
+   "events": []
+  },
+  "CardTitle": {
+   "props": [
+    {
+     "name": "level",
+     "type": "number",
+     "default": "3"
+    }
+   ],
+   "events": []
+  },
+  "CardDescription": {
+   "props": [],
+   "events": []
+  },
+  "CardContent": {
+   "props": [
+    {
+     "name": "padding",
+     "type": "'with_header' | 'standalone'"
+    }
+   ],
+   "events": []
+  },
+  "CardFooter": {
+   "props": [],
+   "events": []
+  }
+ },
+ "carousel": {
+  "Carousel": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "slideCount",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "slidesPerPage",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "slidesPerMove",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "loop",
+     "type": "boolean"
+    },
+    {
+     "name": "autoplay",
+     "type": "boolean"
+    },
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "page",
+     "type": "number"
+    }
+   ],
+   "events": [
+    "update:page"
+   ]
+  },
+  "CarouselItemGroup": {
+   "props": [],
+   "events": []
+  },
+  "CarouselItem": {
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "CarouselControl": {
+   "props": [],
+   "events": []
+  },
+  "CarouselPrevTrigger": {
+   "props": [],
+   "events": []
+  },
+  "CarouselNextTrigger": {
+   "props": [],
+   "events": []
+  },
+  "CarouselIndicatorGroup": {
+   "props": [],
+   "events": []
+  },
+  "CarouselIndicator": {
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "checkbox": {
+  "Checkbox": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "required",
+     "type": "boolean"
+    },
+    {
+     "name": "modelValue",
+     "type": "boolean | 'indeterminate'"
+    },
+    {
+     "name": "defaultValue",
+     "type": "boolean"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "default": "'1'"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  }
+ },
+ "switch": {
+  "Switch": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "required",
+     "type": "boolean"
+    },
+    {
+     "name": "modelValue",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultValue",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  }
+ },
+ "color_picker": {
+  "ColorPicker": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string",
+     "default": "'#000000'"
+    },
+    {
+     "name": "format",
+     "type": "'rgba' | 'hsla' | 'hsba'",
+     "default": "'rgba'"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "update:modelValue",
+    "update:open"
+   ]
+  },
+  "ColorPickerLabel": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerControl": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerTrigger": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerValueSwatch": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerValueText": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerContent": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerArea": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerChannelSlider": {
+   "props": [
+    {
+     "name": "channel",
+     "type": "ColorChannel",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "ColorPickerChannelInput": {
+   "props": [
+    {
+     "name": "channel",
+     "type": "ExtendedColorChannel",
+     "default": "'hex'"
+    }
+   ],
+   "events": []
+  },
+  "ColorPickerSwatchGroup": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerSwatch": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "combobox": {
+  "Combobox": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "items",
+     "type": "ComboboxOption[]",
+     "required": true
+    },
+    {
+     "name": "modelValue",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "default": "'Select an option...'"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "filter",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "update:modelValue",
+    "search"
+   ]
+  },
+  "ComboboxLabel": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxControl": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxInput": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxTrigger": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxContent": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "ComboboxLoading": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxError": {
+   "props": [],
+   "events": []
+  }
+ },
+ "command": {
+  "Command": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "modal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "update:open"
+   ]
+  },
+  "CommandTrigger": {
+   "props": [],
+   "events": []
+  },
+  "CommandDialog": {
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "'Command palette'"
+    }
+   ],
+   "events": [
+    "select"
+   ]
+  },
+  "CommandInput": {
+   "props": [],
+   "events": []
+  },
+  "CommandList": {
+   "props": [],
+   "events": []
+  },
+  "CommandGroup": {
+   "props": [
+    {
+     "name": "heading",
+     "type": "string"
+    }
+   ],
+   "events": []
+  },
+  "CommandItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string"
+    },
+    {
+     "name": "shortcut",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "select"
+   ]
+  },
+  "CommandEmpty": {
+   "props": [],
+   "events": []
+  }
+ },
+ "data_table": {
+  "DataTable": {
+   "props": [
+    {
+     "name": "selected",
+     "type": "string[]"
+    },
+    {
+     "name": "defaultSelected",
+     "type": "string[]",
+     "default": "[]"
+    }
+   ],
+   "events": [
+    "update:selected"
+   ]
+  },
+  "DataTableCheckbox": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "selectAll",
+     "type": "boolean"
+    },
+    {
+     "name": "rowLabel",
+     "type": "string"
+    }
+   ],
+   "events": []
+  },
+  "DataTableColumnHeader": {
+   "props": [
+    {
+     "name": "href",
+     "type": "string"
+    },
+    {
+     "name": "sorted",
+     "type": "'desc' | 'asc'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "date_picker": {
+  "Calendar": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "Dates"
+    },
+    {
+     "name": "defaultValue",
+     "type": "Dates"
+    },
+    {
+     "name": "selectionMode",
+     "type": "'multiple' | 'single' | 'range'",
+     "default": "'single'"
+    },
+    {
+     "name": "min",
+     "type": "string"
+    },
+    {
+     "name": "max",
+     "type": "string"
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "default": "'en-US'"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue",
+    "update:open"
+   ]
+  },
+  "DatePicker": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "Dates"
+    },
+    {
+     "name": "defaultValue",
+     "type": "Dates"
+    },
+    {
+     "name": "selectionMode",
+     "type": "'multiple' | 'single' | 'range'",
+     "default": "'single'"
+    },
+    {
+     "name": "min",
+     "type": "string"
+    },
+    {
+     "name": "max",
+     "type": "string"
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "default": "'en-US'"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "placeholder",
+     "type": "string"
+    }
+   ],
+   "events": [
+    "update:modelValue",
+    "update:open"
+   ]
+  }
+ },
+ "dialog": {
+  "Dialog": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "modal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "update:open"
+   ]
+  },
+  "DialogTrigger": {
+   "props": [],
+   "events": []
+  },
+  "DialogContent": {
+   "props": [
+    {
+     "name": "alert",
+     "type": "boolean"
+    }
+   ],
+   "events": []
+  },
+  "DialogHeader": {
+   "props": [],
+   "events": []
+  },
+  "DialogFooter": {
+   "props": [],
+   "events": []
+  },
+  "DialogTitle": {
+   "props": [],
+   "events": []
+  },
+  "DialogDescription": {
+   "props": [],
+   "events": []
+  },
+  "DialogCancel": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'link' | 'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  },
+  "DialogAction": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'link' | 'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "alert_dialog": {
+  "AlertDialog": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "modal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "update:open"
+   ]
+  },
+  "AlertDialogTrigger": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogContent": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogHeader": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogFooter": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogTitle": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogDescription": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogCancel": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'link' | 'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  },
+  "AlertDialogAction": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'link' | 'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "drawer": {
+  "Drawer": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "modal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "update:open"
+   ]
+  },
+  "DrawerTrigger": {
+   "props": [],
+   "events": []
+  },
+  "DrawerContent": {
+   "props": [
+    {
+     "name": "side",
+     "type": "'top' | 'right' | 'bottom' | 'left'",
+     "default": "'right'"
+    }
+   ],
+   "events": []
+  },
+  "DrawerHeader": {
+   "props": [],
+   "events": []
+  },
+  "DrawerFooter": {
+   "props": [],
+   "events": []
+  },
+  "DrawerTitle": {
+   "props": [],
+   "events": []
+  },
+  "DrawerDescription": {
+   "props": [],
+   "events": []
+  },
+  "DrawerClose": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'link' | 'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "file_upload": {
+  "FileUpload": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "File[]"
+    },
+    {
+     "name": "accept",
+     "type": "string | string[]"
+    },
+    {
+     "name": "maxFiles",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "maxSize",
+     "type": "number"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue",
+    "reject"
+   ]
+  },
+  "FileUploadDropzone": {
+   "props": [],
+   "events": []
+  },
+  "FileUploadTrigger": {
+   "props": [],
+   "events": []
+  },
+  "FileUploadList": {
+   "props": [],
+   "events": []
+  }
+ },
+ "form": {
+  "Form": {
+   "props": [],
+   "events": []
+  },
+  "FormField": {
+   "props": [],
+   "events": []
+  },
+  "FormLabel": {
+   "props": [],
+   "events": []
+  },
+  "FormDescription": {
+   "props": [],
+   "events": []
+  },
+  "FormMessage": {
+   "props": [
+    {
+     "name": "text",
+     "type": "string"
+    }
+   ],
+   "events": []
+  }
+ },
+ "input": {
+  "Input": {
+   "props": [
+    {
+     "name": "modelValue",
+     "type": "string | number"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  }
+ },
+ "textarea": {
+  "Textarea": {
+   "props": [
+    {
+     "name": "modelValue",
+     "type": "string | number"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  }
+ },
+ "label": {
+  "Label": {
+   "props": [],
+   "events": []
+  }
+ },
+ "dropdown_menu": {
+  "DropdownMenu": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "update:open",
+    "select"
+   ]
+  },
+  "DropdownMenuTrigger": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuContent": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "select"
+   ]
+  },
+  "DropdownMenuCheckboxItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "checked",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultChecked",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:checked"
+   ]
+  },
+  "DropdownMenuRadioGroup": {
+   "props": [
+    {
+     "name": "modelValue",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "DropdownMenuRadioItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": []
+  },
+  "DropdownMenuSub": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuSubTrigger": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuSubContent": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuLabel": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuSeparator": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuShortcut": {
+   "props": [],
+   "events": []
+  }
+ },
+ "context_menu": {
+  "ContextMenu": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "update:open",
+    "select"
+   ]
+  },
+  "ContextMenuTrigger": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuContent": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "select"
+   ]
+  },
+  "ContextMenuCheckboxItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "checked",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultChecked",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:checked"
+   ]
+  },
+  "ContextMenuRadioGroup": {
+   "props": [
+    {
+     "name": "modelValue",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "ContextMenuRadioItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": []
+  },
+  "ContextMenuSub": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuSubTrigger": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuSubContent": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuLabel": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuSeparator": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuShortcut": {
+   "props": [],
+   "events": []
+  }
+ },
+ "navigation_menu": {
+  "NavigationMenu": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    }
+   ],
+   "events": [
+    "change"
+   ]
+  },
+  "NavigationMenuList": {
+   "props": [],
+   "events": []
+  },
+  "NavigationMenuItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "NavigationMenuTrigger": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "NavigationMenuContent": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "NavigationMenuLink": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "number_input": {
+  "NumberInput": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "number"
+    },
+    {
+     "name": "defaultValue",
+     "type": "number"
+    },
+    {
+     "name": "min",
+     "type": "number"
+    },
+    {
+     "name": "max",
+     "type": "number"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "precision",
+     "type": "number"
+    },
+    {
+     "name": "format",
+     "type": "'decimal' | 'currency' | 'percent'",
+     "default": "'decimal'"
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "default": "'USD'"
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg'",
+     "default": "'md'"
+    },
+    {
+     "name": "allowMouseWheel",
+     "type": "boolean"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  }
+ },
+ "input_otp": {
+  "InputOTP": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string"
+    },
+    {
+     "name": "length",
+     "type": "number",
+     "default": "6"
+    },
+    {
+     "name": "type",
+     "type": "'numeric' | 'alphanumeric' | 'alphabetic'",
+     "default": "'numeric'"
+    },
+    {
+     "name": "mask",
+     "type": "boolean"
+    },
+    {
+     "name": "otp",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "default": "'○'"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean"
+    },
+    {
+     "name": "required",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue",
+    "complete"
+   ]
+  }
+ },
+ "pagination": {
+  "Pagination": {
+   "props": [],
+   "events": []
+  },
+  "PaginationContent": {
+   "props": [],
+   "events": []
+  },
+  "PaginationItem": {
+   "props": [],
+   "events": []
+  },
+  "PaginationLink": {
+   "props": [
+    {
+     "name": "active",
+     "type": "boolean"
+    }
+   ],
+   "events": []
+  },
+  "PaginationPrevious": {
+   "props": [],
+   "events": []
+  },
+  "PaginationNext": {
+   "props": [],
+   "events": []
+  },
+  "PaginationEllipsis": {
+   "props": [],
+   "events": []
+  }
+ },
+ "popover": {
+  "Popover": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "modal",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:open"
+   ]
+  },
+  "PopoverTrigger": {
+   "props": [],
+   "events": []
+  },
+  "PopoverContent": {
+   "props": [],
+   "events": []
+  },
+  "PopoverClose": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'link' | 'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "tooltip": {
+  "Tooltip": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "openDelay",
+     "type": "number",
+     "default": "700"
+    },
+    {
+     "name": "closeDelay",
+     "type": "number",
+     "default": "300"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:open"
+   ]
+  },
+  "TooltipTrigger": {
+   "props": [],
+   "events": []
+  },
+  "TooltipContent": {
+   "props": [],
+   "events": []
+  }
+ },
+ "hover_card": {
+  "HoverCard": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "openDelay",
+     "type": "number",
+     "default": "700"
+    },
+    {
+     "name": "closeDelay",
+     "type": "number",
+     "default": "300"
+    }
+   ],
+   "events": [
+    "update:open"
+   ]
+  },
+  "HoverCardTrigger": {
+   "props": [],
+   "events": []
+  },
+  "HoverCardContent": {
+   "props": [],
+   "events": []
+  }
+ },
+ "progress": {
+  "Progress": {
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "default": "100"
+    }
+   ],
+   "events": []
+  }
+ },
+ "radio_group": {
+  "RadioGroup": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "RadioGroupItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": []
+  }
+ },
+ "rating_group": {
+  "RatingGroup": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "number"
+    },
+    {
+     "name": "defaultValue",
+     "type": "number"
+    },
+    {
+     "name": "count",
+     "type": "number",
+     "default": "5"
+    },
+    {
+     "name": "allowHalf",
+     "type": "boolean"
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "RatingGroupLabel": {
+   "props": [],
+   "events": []
+  },
+  "RatingGroupControl": {
+   "props": [],
+   "events": []
+  },
+  "RatingGroupItem": {
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "select": {
+  "Select": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "items",
+     "type": "SelectOption[]",
+     "required": true
+    },
+    {
+     "name": "modelValue",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "default": "'Select an option'"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "SelectTrigger": {
+   "props": [],
+   "events": []
+  },
+  "SelectValue": {
+   "props": [],
+   "events": []
+  },
+  "SelectContent": {
+   "props": [],
+   "events": []
+  },
+  "SelectItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "SelectLabel": {
+   "props": [],
+   "events": []
+  }
+ },
+ "separator": {
+  "Separator": {
+   "props": [
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "decorative",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  }
+ },
+ "sidebar": {
+  "SidebarProvider": {
+   "props": [
+    {
+     "name": "variant",
+     "type": "'sidebar' | 'floating' | 'inset'",
+     "default": "'sidebar'"
+    },
+    {
+     "name": "collapsed",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultCollapsed",
+     "type": "boolean"
+    },
+    {
+     "name": "persistKey",
+     "type": "string",
+     "default": "'wabi-sidebar'"
+    }
+   ],
+   "events": [
+    "update:collapsed"
+   ]
+  },
+  "Sidebar": {
+   "props": [
+    {
+     "name": "side",
+     "type": "Side",
+     "default": "'left'"
+    }
+   ],
+   "events": []
+  },
+  "SidebarTrigger": {
+   "props": [],
+   "events": []
+  },
+  "SidebarRail": {
+   "props": [
+    {
+     "name": "side",
+     "type": "Side",
+     "default": "'left'"
+    }
+   ],
+   "events": []
+  },
+  "SidebarHeader": {
+   "props": [],
+   "events": []
+  },
+  "SidebarContent": {
+   "props": [],
+   "events": []
+  },
+  "SidebarFooter": {
+   "props": [],
+   "events": []
+  },
+  "SidebarInset": {
+   "props": [],
+   "events": []
+  },
+  "SidebarInput": {
+   "props": [],
+   "events": []
+  },
+  "SidebarGroup": {
+   "props": [
+    {
+     "name": "collapsible",
+     "type": "boolean"
+    },
+    {
+     "name": "label",
+     "type": "string"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "SidebarGroupLabel": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenu": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuItem": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuButton": {
+   "props": [
+    {
+     "name": "href",
+     "type": "string"
+    },
+    {
+     "name": "active",
+     "type": "boolean"
+    },
+    {
+     "name": "tooltip",
+     "type": "string"
+    }
+   ],
+   "events": []
+  },
+  "SidebarMenuAction": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuBadge": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuSkeleton": {
+   "props": [
+    {
+     "name": "showIcon",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "SidebarMenuCollapsible": {
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "icon",
+     "type": "() => any"
+    },
+    {
+     "name": "defaultOpen",
+     "type": "boolean"
+    }
+   ],
+   "events": []
+  },
+  "SidebarMenuSub": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuSubItem": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuSubButton": {
+   "props": [
+    {
+     "name": "href",
+     "type": "string"
+    },
+    {
+     "name": "active",
+     "type": "boolean"
+    }
+   ],
+   "events": []
+  }
+ },
+ "skeleton": {
+  "Skeleton": {
+   "props": [],
+   "events": []
+  }
+ },
+ "slider": {
+  "Slider": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "SliderValue"
+    },
+    {
+     "name": "defaultValue",
+     "type": "SliderValue"
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "default": "100"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "SliderLabel": {
+   "props": [],
+   "events": []
+  },
+  "SliderControl": {
+   "props": [
+    {
+     "name": "marks",
+     "type": "(number | { value: number; label?: string | undefined; })[]",
+     "default": "[]"
+    }
+   ],
+   "events": []
+  },
+  "SliderTrack": {
+   "props": [],
+   "events": []
+  },
+  "SliderRange": {
+   "props": [],
+   "events": []
+  },
+  "SliderThumb": {
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "default": "0"
+    }
+   ],
+   "events": []
+  }
+ },
+ "splitter": {
+  "Splitter": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "panels",
+     "type": "PanelData[]",
+     "required": true
+    },
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "size",
+     "type": "number[]"
+    },
+    {
+     "name": "defaultSize",
+     "type": "number[]"
+    }
+   ],
+   "events": [
+    "update:size"
+   ]
+  },
+  "SplitterPanel": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "SplitterResizeTrigger": {
+   "props": [
+    {
+     "name": "id",
+     "type": "`${string}:${string}`",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "table": {
+  "Table": {
+   "props": [],
+   "events": []
+  },
+  "TableHeader": {
+   "props": [],
+   "events": []
+  },
+  "TableBody": {
+   "props": [],
+   "events": []
+  },
+  "TableFooter": {
+   "props": [],
+   "events": []
+  },
+  "TableRow": {
+   "props": [],
+   "events": []
+  },
+  "TableHead": {
+   "props": [],
+   "events": []
+  },
+  "TableCell": {
+   "props": [],
+   "events": []
+  },
+  "TableCaption": {
+   "props": [],
+   "events": []
+  }
+ },
+ "tabs": {
+  "Tabs": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "string"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string"
+    },
+    {
+     "name": "variant",
+     "type": "'standard' | 'pill' | 'underline'",
+     "default": "'standard'"
+    },
+    {
+     "name": "activationMode",
+     "type": "'automatic' | 'manual'",
+     "default": "'automatic'"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "TabsList": {
+   "props": [],
+   "events": []
+  },
+  "TabsTrigger": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": []
+  },
+  "TabsContent": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "tags_input": {
+  "TagsInput": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "modelValue",
+     "type": "string[]"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]"
+    },
+    {
+     "name": "max",
+     "type": "number"
+    },
+    {
+     "name": "editable",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "placeholder",
+     "type": "string"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "TagsInputLabel": {
+   "props": [],
+   "events": []
+  },
+  "TagsInputControl": {
+   "props": [],
+   "events": []
+  },
+  "TagsInputInput": {
+   "props": [],
+   "events": []
+  },
+  "TagsInputError": {
+   "props": [],
+   "events": []
+  }
+ },
+ "toast": {
+  "Toaster": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": "'wabi-toaster'"
+    },
+    {
+     "name": "placement",
+     "type": "'top_left' | 'top_center' | 'top_right' | 'bottom_left' | 'bottom_center' | 'bottom_right'",
+     "default": "'top_right'"
+    },
+    {
+     "name": "visibleCount",
+     "type": "number",
+     "default": "3"
+    },
+    {
+     "name": "gap",
+     "type": "number",
+     "default": "14"
+    }
+   ],
+   "events": []
+  }
+ },
+ "toggle": {
+  "Toggle": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'default' | 'outline'"
+    },
+    {
+     "name": "size",
+     "type": "'default' | 'sm' | 'lg'"
+    },
+    {
+     "name": "modelValue",
+     "type": "boolean"
+    },
+    {
+     "name": "defaultValue",
+     "type": "boolean"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  }
+ },
+ "toggle_group": {
+  "ToggleGroup": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "multiple",
+     "type": "boolean"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    },
+    {
+     "name": "modelValue",
+     "type": "string[]"
+    },
+    {
+     "name": "defaultValue",
+     "type": "string[]"
+    }
+   ],
+   "events": [
+    "update:modelValue"
+   ]
+  },
+  "ToggleGroupItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean"
+    }
+   ],
+   "events": []
+  }
+ },
+ "tree_view": {
+  "TreeView": {
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "items",
+     "type": "TreeNode[]",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string"
+    },
+    {
+     "name": "selectionMode",
+     "type": "'multiple' | 'single'",
+     "default": "'single'"
+    },
+    {
+     "name": "withCheckboxes",
+     "type": "boolean"
+    },
+    {
+     "name": "expanded",
+     "type": "string[]"
+    },
+    {
+     "name": "defaultExpanded",
+     "type": "string[]"
+    },
+    {
+     "name": "selected",
+     "type": "string[]"
+    },
+    {
+     "name": "defaultSelected",
+     "type": "string[]"
+    },
+    {
+     "name": "checked",
+     "type": "string[]"
+    },
+    {
+     "name": "defaultChecked",
+     "type": "string[]"
+    }
+   ],
+   "events": [
+    "update:expanded",
+    "update:selected",
+    "update:checked"
+   ]
+  }
+ }
+}
