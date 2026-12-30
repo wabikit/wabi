@@ -25,19 +25,19 @@
 [data-mode="dark"] [data-theme="violet"]:not([data-mode="light"]) {
   --background: 224 71.4% 4.1%;
   --foreground: 210 20% 98%;
-  --primary: 263.4 70% 50.4%;
-  --primary-foreground: 210 20% 98%;
+  --primary: 263.4 70% 63.6%;
+  --primary-foreground: 263.4 70% 10%;
   --secondary: 263.4 40% 18%;
   --secondary-foreground: 263.4 90% 90%;
   --muted: 215 27.9% 16.9%;
   --muted-foreground: 217.9 10.6% 64.9%;
   --accent: 263.4 40% 18%;
   --accent-foreground: 263.4 90% 90%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 20% 98%;
+  --destructive: 0 62.8% 57.3%;
+  --destructive-foreground: 0 75% 8%;
   --border: 215 27.9% 16.9%;
   --input: 215 27.9% 16.9%;
-  --ring: 263.4 70% 52.9%;
+  --ring: 263.4 70% 63.6%;
   --card: 224 71.4% 4.1%;
   --card-foreground: 210 20% 98%;
   --popover: 224 71.4% 4.1%;

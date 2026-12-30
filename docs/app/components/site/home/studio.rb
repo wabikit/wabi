@@ -9,8 +9,8 @@ module Components
 
         # Name => the primary color of its light version.
         THEMES = {
-          "default" => "#18181b", "stone" => "#78716c", "rose" => "#e11d48", "blue" => "#2563eb",
-          "green" => "#16a34a", "violet" => "#7c3aed", "yellow" => "#facc15", "orange" => "#f97316"
+          "default" => "#18181b", "stone" => "#1c1917", "rose" => "#d81c45", "blue" => "#2563eb",
+          "green" => "#11803a", "violet" => "#7c3aed", "yellow" => "#facc15", "orange" => "#be5105"
         }.freeze
 
         PEOPLE = [
