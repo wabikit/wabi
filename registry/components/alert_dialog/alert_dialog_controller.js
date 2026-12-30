@@ -75,12 +75,8 @@ export default class extends Controller {
     const api = this.api()
     if (!api) return
 
-    if (this.triggerEl) {
-      spreadProps(this.triggerEl, api.getTriggerProps())
-      // Zag hardcodes aria-haspopup="dialog" in getTriggerProps regardless of the
-      // machine role, so correct it to match the alertdialog popup.
-      this.triggerEl.setAttribute("aria-haspopup", "alertdialog")
-    }
+    // aria-haspopup stays "dialog": ARIA has no "alertdialog" value for it.
+    if (this.triggerEl) spreadProps(this.triggerEl, api.getTriggerProps())
     if (this.positionerEl)  spreadProps(this.positionerEl, api.getPositionerProps())
     if (this.titleEl)       spreadProps(this.titleEl,       api.getTitleProps())
     if (this.descriptionEl) spreadProps(this.descriptionEl, api.getDescriptionProps())

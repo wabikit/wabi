@@ -34,14 +34,31 @@ export default class extends Controller {
       onCheckedChange:   ({ checkedValue })   => this.dispatch("check",  { detail: { checkedValue } }),
     })
 
+    if (this.withCheckboxesValue && this.hasTreeTarget) {
+      this.treeEl = this.treeTarget
+      this.treeEl.addEventListener("keydown", this.toggleWithSpace, true)
+    }
+
     this.unsubscribe = this.machine.subscribe(() => this.render())
     this.machine.start()
     this.render()
   }
 
   disconnect() {
+    this.treeEl?.removeEventListener("keydown", this.toggleWithSpace, true)
     this.unsubscribe?.()
     this.machine?.stop()
+  }
+
+  // Space checks the focused node. Zag only selects it, which would leave the
+  // checkboxes to the mouse.
+  toggleWithSpace = (event) => {
+    const row = event.target.closest?.("[data-part=branch-control], [data-part=item]")
+    if (event.key !== " " || event.target !== row || row.hasAttribute("data-disabled")) return
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    const isBranch = row.dataset.part === "branch-control"
+    treeView.connect(this.machine.service, normalizeProps).toggleChecked(row.dataset.value, isBranch)
   }
 
   render() {
@@ -67,7 +84,11 @@ export default class extends Controller {
         const control = el.querySelector(SEL("branchControl"))
         if (control) spreadProps(control, api.getBranchControlProps(np))
         const trigger = el.querySelector(SEL("branchTrigger"))
-        if (trigger) spreadProps(trigger, api.getBranchTriggerProps(np))
+        if (trigger) {
+          // Mouse only: the row is the button, so this must not be another one.
+          const { role, ...props } = api.getBranchTriggerProps(np)
+          spreadProps(trigger, props)
+        }
         const indicator = el.querySelector(SEL("branchIndicator"))
         if (indicator) spreadProps(indicator, api.getBranchIndicatorProps(np))
         const text = el.querySelector(SEL("branchText"))
@@ -84,7 +105,13 @@ export default class extends Controller {
 
       if (this.withCheckboxesValue) {
         const cb = el.querySelector(SEL("nodeCheckbox"))
-        if (cb) spreadProps(cb, api.getNodeCheckboxProps(np))
+        if (cb) {
+          // The node itself is what gets the focus, so it announces the state.
+          // The box is for the mouse: a checkbox role would nest it in the row's.
+          const { role, tabindex, tabIndex, "aria-checked": checked, ...props } = api.getNodeCheckboxProps(np)
+          spreadProps(cb, props)
+          el.setAttribute("aria-checked", String(checked))
+        }
       }
     })
   }

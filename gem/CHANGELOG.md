@@ -2,6 +2,14 @@
 
 All notable changes to Wabi land here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+- **Theme contrast (WCAG AA).** Buttons in rose, green and orange, and outline and link buttons in dark violet, now reach 4.5:1. The destructive color is readable as text (form errors, destructive alerts) in the dark version of all eight themes; its buttons now have dark text there. Run `bin/rails g wabi:theme <name>` to get the new colors. In light yellow, outline and link buttons still fall short.
+- **Sidebar:** menu buttons and collapsible groups keep their accessible name when the sidebar is collapsed.
+- **TreeView:** Space checks the focused node when `with_checkboxes: true`, and the node announces its checked state. The chevron and the checkbox are no longer controls nested inside the row.
+- **AlertDialog:** the trigger uses `aria-haspopup="dialog"`; `alertdialog` is not a valid value.
+
 ## 1.0.1 - 2026-06-11
 
 ### Changed

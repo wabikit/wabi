@@ -62,7 +62,7 @@
       "defaults": {}
     },
     "menu_button": {
-      "base": "flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-1.5 text-left text-sm text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:pointer-events-none disabled:opacity-50 aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground aria-[current=page]:font-medium group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:[&>span]:hidden",
+      "base": "flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-1.5 text-left text-sm text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:pointer-events-none disabled:opacity-50 aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground aria-[current=page]:font-medium group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:[&>span]:sr-only",
       "variants": {},
       "defaults": {}
     },
@@ -72,7 +72,7 @@
       "defaults": {}
     },
     "menu_collapsible_summary": {
-      "base": "flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-1.5 text-left text-sm text-sidebar-foreground outline-none transition-colors cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:[&>span]:hidden group-data-[state=collapsed]/sidebar:[&>.chevron]:hidden",
+      "base": "flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-1.5 text-left text-sm text-sidebar-foreground outline-none transition-colors cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:[&>span]:sr-only group-data-[state=collapsed]/sidebar:[&>.chevron]:hidden",
       "variants": {},
       "defaults": {}
     },

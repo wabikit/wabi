@@ -130,9 +130,9 @@ RSpec.describe "Sidebar structural pieces" do
     expect(out).not_to include('aria-current="page"')
   end
 
-  it "SidebarMenuButton hides its label span in collapsed (icon) mode" do
+  it "SidebarMenuButton hides its label only visually in collapsed (icon) mode, so it keeps its name" do
     out = Components::UI::SidebarMenuButton.new(href: "/x").call { "Label" }
-    expect(out).to include("group-data-[state=collapsed]/sidebar:[&>span]:hidden")
+    expect(out).to include("group-data-[state=collapsed]/sidebar:[&>span]:sr-only")
   end
 
   it "SidebarTrigger is a button wired to toggle with an aria-label" do

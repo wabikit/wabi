@@ -126,8 +126,20 @@ describe("wabi--tree-view", () => {
     treeView.connect(ctrl.machine.service, normalizeProps).setChecked(["app.rb"])
     await tick()
     const cb = sub(byValue("app.rb"), "nodeCheckbox")
-    expect(cb.getAttribute("role")).toBe("checkbox")
+    expect(cb.hasAttribute("role")).toBe(false)
     expect(cb.getAttribute("data-state")).toBe("checked")
+    expect(seen[seen.length - 1]).toContain("app.rb")
+
+    // The focusable node announces the state; the box is only for the mouse.
+    expect(byValue("app.rb").getAttribute("aria-checked")).toBe("true")
+
+    // Space on the focused node unchecks it, and checks it again.
+    const press = () => byValue("app.rb").dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true }))
+    press()
+    await tick()
+    expect(seen[seen.length - 1]).toEqual([])
+    press()
+    await tick()
     expect(seen[seen.length - 1]).toContain("app.rb")
   })
 

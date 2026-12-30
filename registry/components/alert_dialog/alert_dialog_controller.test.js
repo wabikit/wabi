@@ -5,8 +5,8 @@ import { controllerFor, byTarget, root } from "../../test/support/overlay.js"
 
 // alert_dialog shares Zag's dialog machine but adds closeOnInteractOutside:false,
 // initialFocusEl → the Cancel button, and role:"alertdialog" (so Zag emits
-// role="alertdialog" on the content and the controller overrides the trigger's
-// aria-haspopup to "alertdialog"). Focus behavior is NOT faithfully testable in
+// role="alertdialog" on the content; the trigger keeps aria-haspopup="dialog",
+// the only valid value for it). Focus behavior is NOT faithfully testable in
 // jsdom; we assert config intent (the controller captures cancelEl) + the emitted
 // role + state wiring. jsdom asserts wiring only — NOT focus-trap / positioning.
 const ID = "wabi--alert-dialog"
@@ -37,13 +37,13 @@ describe("wabi--alert-dialog", () => {
     expect(ctrl.cancelEl.textContent).toContain("Cancel")
   })
 
-  it("content carries role=alertdialog and the trigger advertises aria-haspopup=alertdialog", () => {
+  it("content carries role=alertdialog and the trigger advertises aria-haspopup=dialog", () => {
     // The controller passes role:"alertdialog" to the machine, so Zag decorates
-    // the content with role="alertdialog"; the trigger's aria-haspopup is
-    // corrected to match (Zag hardcodes "dialog" there).
+    // the content with role="alertdialog". The trigger keeps "dialog": aria-haspopup has no
+    // "alertdialog" value.
     expect(byTarget(ID, "content").getAttribute("role")).toBe("alertdialog")
     expect(byTarget(ID, "content").id).toBeTruthy()
-    expect(byTarget(ID, "trigger").getAttribute("aria-haspopup")).toBe("alertdialog")
+    expect(byTarget(ID, "trigger").getAttribute("aria-haspopup")).toBe("dialog")
   })
 
   it("starts closed; open() → data-state=open + inert cleared; close() → closed + inert", async () => {

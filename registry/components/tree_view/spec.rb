@@ -79,15 +79,11 @@ RSpec.describe Components::UI::TreeView do
     expect(described_class.new(items: items).call).not_to include('data-wabi--tree-view-target="nodeCheckbox"')
   end
 
-  # a11y regression (axe aria-toggle-field-name, serious): the node checkbox is a
-  # role="checkbox" span with no visible text, so it must carry an aria-label.
-  # We set aria-label to the node's label text on each nodeCheckbox span.
-  it "gives each node checkbox an aria-label set to the node label" do
+  # a11y: the treeitem announces the checked state (aria-checked, set by the
+  # controller); a focusable checkbox inside the row would be nested-interactive.
+  it "hides the node checkbox from assistive technology" do
     out = described_class.new(items: items, with_checkboxes: true).call
-    checkbox_tag = out[/<span[^>]*data-wabi--tree-view-target="nodeCheckbox"[^>]*>/]
-    expect(checkbox_tag).not_to be_nil
-    expect(checkbox_tag).to include('aria-label="src"')
-    expect(out).to include('aria-label="README.md"')
+    expect(out[/<span[^>]*data-wabi--tree-view-target="nodeCheckbox"[^>]*>/]).to include('aria-hidden="true"')
   end
 
   it "renders folder and file icons from the node icon field" do
@@ -102,15 +98,11 @@ RSpec.describe Components::UI::TreeView do
     expect(out).to include('data-wabi-value="empty"')
   end
 
-  # a11y regression: branchTrigger is icon-only (chevron SVG, no visible text).
-  # Zag's getBranchTriggerProps never injects aria-label, so we add a static
-  # default in the Ruby markup to satisfy WCAG 4.1.2 (Name, Role, Value).
-  it "renders branchTrigger button with a static aria-label for accessible name" do
+  # a11y: the row is the button; its chevron must not be another one inside it.
+  it "renders branchTrigger as a decorative span" do
     out = described_class.new(items: items).call
-    # Find the branchTrigger button tag and confirm aria-label is present
-    trigger_tag = out[/<button[^>]*data-wabi--tree-view-target="branchTrigger"[^>]*>/]
-    expect(trigger_tag).not_to be_nil
-    expect(trigger_tag).to include('aria-label="Toggle branch"')
+    expect(out).not_to include("<button")
+    expect(out[/<span[^>]*data-wabi--tree-view-target="branchTrigger"[^>]*>/]).to include('aria-hidden="true"')
   end
 
   # Regression: Zag's getItemProps() returns style { --depth } and the controller

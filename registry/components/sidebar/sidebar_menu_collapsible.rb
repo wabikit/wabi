@@ -9,7 +9,7 @@ module Components
                 "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground " \
                 "focus-visible:ring-2 focus-visible:ring-sidebar-ring " \
                 "group-data-[state=collapsed]/sidebar:justify-center " \
-                "group-data-[state=collapsed]/sidebar:[&>span]:hidden " \
+                "group-data-[state=collapsed]/sidebar:[&>span]:sr-only " \
                 "group-data-[state=collapsed]/sidebar:[&>.chevron]:hidden"
 
       def initialize(label:, icon: nil, default_open: false, **attrs)

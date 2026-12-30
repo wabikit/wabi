@@ -12,7 +12,7 @@ module Components
              "aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground " \
              "aria-[current=page]:font-medium " \
              "group-data-[state=collapsed]/sidebar:justify-center " \
-             "group-data-[state=collapsed]/sidebar:[&>span]:hidden"
+             "group-data-[state=collapsed]/sidebar:[&>span]:sr-only"
       end
 
       def initialize(href: nil, active: false, tooltip: nil, **attrs)

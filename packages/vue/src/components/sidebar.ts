@@ -175,10 +175,6 @@ export const SidebarGroupLabel = part("SidebarGroupLabel", "div", { recipe: r.gr
 export const SidebarMenu = part("SidebarMenu", "ul", { recipe: r.menu })
 export const SidebarMenuItem = part("SidebarMenuItem", "li", { recipe: r.menu_item })
 
-// The recipes hide the text while collapsed, which would leave links and
-// buttons without a name. Hide it visually instead.
-const keepName = "group-data-[state=collapsed]/sidebar:[&>span]:block group-data-[state=collapsed]/sidebar:[&>span]:sr-only"
-
 const link = { href: String, active: Boolean }
 const linkRendered = (props: { href?: string; active: boolean }) => ({
   tag: props.href === undefined ? "button" : "a",
@@ -192,7 +188,6 @@ export const SidebarMenuButton = part("SidebarMenuButton", "a", {
     const { collapsed, isDesktop } = context.use()
     return () => ({
       ...linkRendered(props),
-      class: keepName,
       wrap: (el) =>
         props.tooltip
           ? h(Tooltip, { class: "w-full", openDelay: 0, closeDelay: 0, disabled: !collapsed.value || !isDesktop.value }, () => [
@@ -262,7 +257,7 @@ export const SidebarMenuCollapsible = part("SidebarMenuCollapsible", "details", 
       // Closed <details> do not render their content, so the flyout needs it open.
       attrs: { ref: root, open: props.defaultOpen || flyout.value || undefined, onMouseenter: enter, onMouseleave: leave, onFocusin: enter, onFocusout: leave },
       children: [
-        h("summary", { ref: trigger, class: cn(r.menu_collapsible_summary.base, keepName) }, [
+        h("summary", { ref: trigger, class: r.menu_collapsible_summary.base }, [
           props.icon?.(),
           h("span", props.label),
           chevronRight("chevron ml-auto h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none group-[[open]]/collapsible:rotate-90"),
