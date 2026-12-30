@@ -1,13 +1,21 @@
 @import "tailwindcss";
 @import "./wabi/tokens.css";
+@import "./site.css";
 
-/* Sticky header is 56px (h-14). Anchor-jumps to headings in /docs/* must
+/* Classes used by the Vue library and its examples. */
+@source "../../../../packages/vue/src";
+@source "../../../../packages/vue/examples";
+/* Grid classes of the home page's design kit (public/kit), not Tailwind's. */
+@source not inline("start-7");
+@source not inline("start-10");
+
+/* Sticky header is 64px. Anchor-jumps to headings in /docs/* must
    land below it, not under it. Applied to any h2/h3 with an id inside
    <main>, which covers the TOC scrollspy targets without affecting prose
    that happens to repeat heading text elsewhere on the page. */
 @layer base {
   main :is(h1, h2, h3, h4, h5, h6)[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 6rem;
   }
 }
 

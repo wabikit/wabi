@@ -5,7 +5,7 @@ module Components
     class SidebarToggle < Components::Base
       def view_template
         button(type: "button",
-               class: "lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-md " \
+               class: "site-menu-button lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-md " \
                       "text-muted-foreground hover:text-foreground hover:bg-accent",
                "aria-label": "Toggle navigation",
                data: { controller: "site--sidebar", action: "click->site--sidebar#toggle" }) do

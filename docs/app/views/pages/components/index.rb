@@ -17,29 +17,40 @@ module Views
           end
         end
 
+        def initialize(framework: ::Framework.find("rails"))
+          @framework = framework
+        end
+
         def view_template
           render ::Components::Site::Layout.new(title: "Components", chrome: :sidebar_only) do
             main(class: "container mx-auto py-12 px-4 max-w-5xl") do
               h1(class: "text-4xl font-bold mb-2") { "Components" }
               p(class: "text-muted-foreground mb-8") do
-                "All 20 components. Click any card for live previews + source + accessibility notes."
+                "#{::ComponentsController::ALL.size} components for #{@framework.name}. " \
+                "Each page has live examples, the code to copy and notes on keyboard use."
               end
 
-              div(class: "grid grid-cols-1 md:grid-cols-2 gap-4") do
-                ::ComponentsController::ALL.each do |name|
-                  a(href: "/docs/components/#{name}", class: "block") do
-                    div(class: "rounded-lg border border-border p-5 h-full hover:border-foreground transition-colors") do
-                      div(class: "flex items-baseline justify-between mb-2") do
-                        h3(class: "text-lg font-semibold text-foreground") { name.titleize }
-                        span(class: "text-xs text-muted-foreground") { "Detailed →" }
+              ::Components::Site::Sidebar::COMPONENTS.each do |group, slugs|
+                h2(id: group.parameterize, class: "text-2xl font-semibold mt-10 mb-4") { group }
+                ul(class: "component-list") do
+                  slugs.sort.each do |slug|
+                    li do
+                      a(href: @framework.component_path(slug)) do
+                        span(class: "component-list__name") { ::Components::Site::Sidebar.component_name(slug) }
+                        span(class: "component-list__text") { description(slug) }
                       end
-                      p(class: "text-sm text-muted-foreground") { self.class.descriptions.fetch(name, "") }
                     end
                   end
                 end
               end
             end
           end
+        end
+
+        private
+
+        def description(slug)
+          (@framework.id == "vue" && VueDocs.description(slug)) || self.class.descriptions.fetch(slug, "")
         end
       end
     end

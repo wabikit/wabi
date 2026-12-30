@@ -18,14 +18,14 @@ export default class extends Controller {
   }
 
   open() {
-    this.sidebar.classList.add("!block", "fixed", "inset-y-14", "left-0", "z-40", "bg-background", "border-r")
+    this.sidebar.classList.add("!block", "is-open")
     document.addEventListener("keydown", this.boundClose)
     document.body.style.overflow = "hidden"
   }
 
   close(e) {
     if (e && e.type === "keydown" && e.key !== "Escape") return
-    this.sidebar.classList.remove("!block", "fixed", "inset-y-14", "left-0", "z-40", "bg-background", "border-r")
+    this.sidebar.classList.remove("!block", "is-open")
     document.removeEventListener("keydown", this.boundClose)
     document.body.style.overflow = ""
   }

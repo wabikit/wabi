@@ -41,7 +41,7 @@ module Components
               render ::Components::UI::TabsTrigger.new(value: "preview", class: trigger_class) { "Preview" }
               render ::Components::UI::TabsTrigger.new(value: "code",    class: trigger_class) { "Code" }
             end
-            render ::Components::UI::TabsContent.new(value: "preview", class: "mt-0 p-8 bg-background") do
+            render ::Components::UI::TabsContent.new(value: "preview", class: "mt-0 p-8 preview-surface") do
               # Demos aren't real navigation: site--preview swallows link clicks so a
               # breadcrumb "Home"/pagination/sidebar link doesn't leave the docs page.
               div(data: { controller: "site--preview", action: "click->site--preview#block" }) do

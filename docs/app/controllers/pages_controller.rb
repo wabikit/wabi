@@ -23,6 +23,10 @@ class PagesController < ApplicationController
     render Views::Pages::Docs::Philosophy.new
   end
 
+  def planned_framework
+    render Views::Pages::Docs::PlannedFramework.new(framework: Framework.find(params[:framework]))
+  end
+
   def theming
     render Views::Pages::Docs::Theming.new
   end

@@ -1,0 +1,201 @@
+/* The docs site's own look. Wabi's components keep the palette the reader picks
+ * (data-theme / data-mode on <html>); the site around them uses these colors.
+ *
+ * 1. <html> copies the picked palette into --picked-*.
+ * 2. .site replaces the tokens with the brand's.
+ * 3. .preview-surface puts the picked palette back.
+ */
+@theme inline {
+  --font-sans: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    --picked-background: var(--background);
+    --picked-foreground: var(--foreground);
+    --picked-primary: var(--primary);
+    --picked-primary-foreground: var(--primary-foreground);
+    --picked-secondary: var(--secondary);
+    --picked-secondary-foreground: var(--secondary-foreground);
+    --picked-muted: var(--muted);
+    --picked-muted-foreground: var(--muted-foreground);
+    --picked-accent: var(--accent);
+    --picked-accent-foreground: var(--accent-foreground);
+    --picked-destructive: var(--destructive);
+    --picked-destructive-foreground: var(--destructive-foreground);
+    --picked-border: var(--border);
+    --picked-input: var(--input);
+    --picked-ring: var(--ring);
+    --picked-radius: var(--radius);
+    --picked-card: var(--card);
+    --picked-card-foreground: var(--card-foreground);
+    --picked-popover: var(--popover);
+    --picked-popover-foreground: var(--popover-foreground);
+  }
+
+  .site {
+    --background: 40 14% 98%;
+    --foreground: 220 6% 10%;
+    --primary: 12 85% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 8% 93%;
+    --secondary-foreground: 220 6% 10%;
+    --muted: 40 10% 95%;
+    --muted-foreground: 220 4% 36%;
+    --accent: 40 9% 92%;
+    --accent-foreground: 220 6% 10%;
+    --border: 40 7% 87%;
+    --input: 40 7% 82%;
+    --ring: 12 85% 40%;
+    --radius: 0.375rem;
+    --card: 0 0% 100%;
+    --card-foreground: 220 6% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 6% 10%;
+    --code-key: 12 85% 38%;
+    --code-string: 150 60% 25%;
+    --code-name: 212 75% 38%;
+  }
+  [data-mode="dark"] .site {
+    --background: 220 6% 10%;
+    --foreground: 210 7% 94%;
+    --primary: 12 100% 60%;
+    --primary-foreground: 220 6% 10%;
+    --secondary: 216 6% 17%;
+    --secondary-foreground: 210 7% 94%;
+    --muted: 216 7% 14%;
+    --muted-foreground: 223 5% 70%;
+    --accent: 216 6% 19%;
+    --accent-foreground: 210 7% 94%;
+    --border: 220 5% 22%;
+    --input: 220 5% 28%;
+    --ring: 12 100% 60%;
+    --card: 216 7% 14%;
+    --card-foreground: 210 7% 94%;
+    --popover: 216 7% 14%;
+    --popover-foreground: 210 7% 94%;
+    --code-key: 14 100% 70%;
+    --code-string: 145 40% 68%;
+    --code-name: 208 85% 74%;
+  }
+
+  .site .preview-surface {
+    --background: var(--picked-background);
+    --foreground: var(--picked-foreground);
+    --primary: var(--picked-primary);
+    --primary-foreground: var(--picked-primary-foreground);
+    --secondary: var(--picked-secondary);
+    --secondary-foreground: var(--picked-secondary-foreground);
+    --muted: var(--picked-muted);
+    --muted-foreground: var(--picked-muted-foreground);
+    --accent: var(--picked-accent);
+    --accent-foreground: var(--picked-accent-foreground);
+    --destructive: var(--picked-destructive);
+    --destructive-foreground: var(--picked-destructive-foreground);
+    --border: var(--picked-border);
+    --input: var(--picked-input);
+    --ring: var(--picked-ring);
+    --radius: var(--picked-radius);
+    --card: var(--picked-card);
+    --card-foreground: var(--picked-card-foreground);
+    --popover: var(--picked-popover);
+    --popover-foreground: var(--picked-popover-foreground);
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  /* These follow the tokens above; <html> already resolved them. */
+  .site .preview-surface, .site [data-theme] {
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+  }
+}
+
+@layer components {
+  .site-header { position: sticky; top: 0; z-index: 30; background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); }
+  .site-header__bar { display: flex; align-items: center; gap: 2rem; height: 4rem; max-width: 90rem; margin-inline: auto; padding-inline: 1.5rem; }
+  .site-logo { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+  .site-nav { display: flex; gap: 1.5rem; font-size: .9375rem; font-weight: 500; }
+  .site-nav a { color: hsl(var(--muted-foreground)); padding-block: .625rem; }
+  .site-nav a:hover { color: hsl(var(--foreground)); }
+  @media (max-width: 1023px) { .site-nav { display: none; } .site-header__bar { gap: 1rem; padding-inline: 1rem; } }
+
+  .site-columns { display: flex; max-width: 90rem; margin-inline: auto; }
+  .site-sidebar { width: 17rem; flex-shrink: 0; height: calc(100vh - 4rem); position: sticky; top: 4rem; overflow-y: auto; padding: 1.5rem 1rem 3rem 1.5rem; border-right: 1px solid hsl(var(--border)); }
+  .site-sidebar.is-open { position: fixed; left: 0; z-index: 40; background: hsl(var(--background)); }
+  .site-content { flex: 1; min-width: 0; }
+
+  .fw-picker { position: relative; margin-bottom: 1.75rem; }
+  .fw-picker summary, .fw-picker a { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; padding: .5rem .75rem; border-radius: var(--radius); }
+  .fw-picker summary { list-style: none; cursor: pointer; border: 1px solid hsl(var(--input)); background: hsl(var(--card)); }
+  .fw-picker summary::-webkit-details-marker { display: none; }
+  .fw-picker summary:hover { border-color: hsl(var(--muted-foreground)); }
+  .fw-picker img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+  .fw-picker__name { font-weight: 600; }
+  .fw-picker__chevron { width: .875rem; margin-left: .25rem; transition: transform .15s; }
+  .fw-picker[open] .fw-picker__chevron { transform: rotate(180deg); }
+  .fw-picker ul { position: absolute; inset: calc(100% + .375rem) 0 auto; z-index: 20; padding: .375rem; border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) + 2px); background: hsl(var(--popover)); box-shadow: 0 12px 32px -12px rgb(0 0 0 / .45); }
+  .fw-picker a:hover, .fw-picker a[aria-current] { background: hsl(var(--accent)); }
+  .fw-status { margin-left: auto; font-size: .8125rem; color: hsl(var(--muted-foreground)); }
+  .fw-status[data-status="stable"]::before, .fw-status[data-status="alpha"]::before { content: ""; display: inline-block; width: .4375rem; height: .4375rem; margin-right: .375rem; border-radius: 50%; background: hsl(150 55% 42%); vertical-align: .0625rem; }
+  .fw-status[data-status="alpha"]::before { background: hsl(var(--primary)); }
+  [data-mode="dark"] .fw-icon--ink { filter: invert(1); }
+
+  .fw-tabs { display: flex; width: fit-content; gap: .25rem; max-width: 48rem; margin: 2.5rem 0 0 2.5rem; padding: .25rem; border-radius: calc(var(--radius) + 2px); background: hsl(var(--muted)); }
+  .fw-tabs a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.25rem; padding-inline: .875rem; border-radius: var(--radius); font-size: .9375rem; font-weight: 500; color: hsl(var(--muted-foreground)); }
+  .fw-tabs a:hover { color: hsl(var(--foreground)); }
+  .fw-tabs a[aria-current] { background: hsl(var(--background)); color: hsl(var(--foreground)); box-shadow: 0 1px 2px rgb(0 0 0 / .14); }
+  .fw-tabs + main { padding-top: 1.5rem !important; }
+
+  .component-list { display: grid; gap: 1px; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) + 2px); background: hsl(var(--border)); overflow: hidden; }
+  .component-list li { background: hsl(var(--background)); }
+  .component-list li:last-child { box-shadow: 0 0 0 100vmax hsl(var(--background)); clip-path: inset(0 -100vmax 0 0); }
+  .component-list a { display: grid; align-content: start; gap: .25rem; height: 100%; padding: 1.125rem 1.25rem; transition: background .15s; }
+  .component-list a:hover { background: hsl(var(--muted)); }
+  .component-list__name { font-weight: 600; }
+  .component-list__text { font-size: .9375rem; line-height: 1.45; color: hsl(var(--muted-foreground)); }
+
+  .docs-callout { margin-block: 1.5rem; padding: 1rem 1.25rem; border: 1px solid hsl(var(--primary) / .5); border-radius: var(--radius); background: hsl(var(--primary) / .07); line-height: 1.6; }
+  .docs-table { overflow-x: auto; margin-block: .75rem 1rem; }
+  .docs-table table { width: 100%; font-size: .9375rem; border-collapse: collapse; }
+  .docs-table th { text-align: left; font-weight: 500; color: hsl(var(--muted-foreground)); }
+  .docs-table :is(th, td) { padding: .625rem 1rem .625rem 0; border-bottom: 1px solid hsl(var(--border)); vertical-align: top; }
+  .vue-example { min-height: 2.5rem; }
+}
+
+/* Every page writes the same elements; this is their one style. Unlayered on
+ * purpose: the Rails pages carry older size utilities on the same elements. */
+.site .site-content > main { margin: 0; max-width: 54rem; padding: 3rem 2.5rem 6rem; }
+.site .site-content > main > h1 { font-size: clamp(2.25rem, 1.6rem + 1.9vw, 3rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; }
+.site .site-content > main > h1 + p { margin-top: .875rem; max-width: 40rem; font-size: 1.1875rem; line-height: 1.5; }
+.site .site-content > main > h2 { font-weight: 500; font-size: 1.625rem; letter-spacing: -.02em; margin-top: 3rem; }
+.site .site-content > main > :is(p, ul):not(.component-list) { font-size: 1.0625rem; line-height: 1.6; }
+.site .site-content > main > ul:not(.component-list, .grid) { color: hsl(var(--foreground)); }
+.site main :is(p, li, td, .docs-callout) > code { padding: .1em .35em; border-radius: .25rem; background: hsl(var(--muted)); font-family: var(--font-mono); font-size: .875em; }
+.site main > :is(p, ul, .docs-callout):not(.component-list) a:not([class]) { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: hsl(var(--primary)); }
+.site main > :is(p, ul) a:not([class]):hover { color: hsl(var(--primary)); }
+@media (max-width: 639px) { .site .site-content > main { padding: 2rem 1.25rem 4rem; } .fw-tabs { margin: 1.5rem 0 0 1.25rem; } }
+
+/* Rouge */
+.site pre { font-family: var(--font-mono); }
+.site pre :is(.k, .kd, .kn, .kr, .kc, .nt, .o.k) { color: hsl(var(--code-key)); }
+.site pre :is(.s, .s1, .s2, .sb, .sx, .ss, .sr, .se, .dl) { color: hsl(var(--code-string)); }
+.site pre :is(.nc, .no, .nn, .na, .nf, .nx.nc, .py) { color: hsl(var(--code-name)); }
+.site pre :is(.c, .c1, .cm, .ch) { color: hsl(var(--muted-foreground)); }
+
+/* Pagefind's own stylesheet loads later and fades the placeholder. */
+.site #search .pagefind-ui__search-input::placeholder { color: hsl(var(--muted-foreground)); opacity: 1; }
+
+/* Unlayered, to win over the utilities on these elements. */
+@media (max-width: 639px) {
+  .site-header__bar > :last-child > :not(#search, [aria-label="Toggle dark mode"]) { display: none; }
+  .site-header__bar > :last-child { flex: 1; justify-content: flex-end; min-width: 0; }
+  .site-header #search { position: static; flex: 0 1 11rem; width: auto; min-width: 0; }
+  #search .pagefind-ui__form { position: relative; }
+  .site-header #search .pagefind-ui__drawer { left: 1rem; }
+}
