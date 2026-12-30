@@ -1,0 +1,27 @@
+import AxeBuilder from "@axe-core/playwright"
+import { expect, type Locator, type Page } from "@playwright/test"
+
+export const violations = async (page: Page) =>
+  (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations.map(
+    (v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`,
+  )
+
+// Closed content stays in the DOM (inert) so it can fade out, and Playwright's
+// role queries still match inert elements.
+export const expectClosed = async (overlay: Locator) => {
+  await expect(overlay).toHaveAttribute("data-state", "closed")
+  await expect(overlay).toHaveAttribute("inert")
+  await expect(overlay).toHaveCSS("opacity", "0")
+}
+
+/** Opens a playground page and returns the console problems, collected until the test ends. */
+export const open = async (page: Page, name: string) => {
+  // Fades would make axe measure half-transparent colors.
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const problems: string[] = []
+  page.on("console", (m) => ["error", "warning"].includes(m.type()) && problems.push(m.text()))
+  page.on("pageerror", (e) => problems.push(String(e)))
+  await page.goto(`/?page=${name}`)
+  await expect(page.getByRole("heading", { name: "Wabi for Vue" })).toBeVisible()
+  return problems
+}

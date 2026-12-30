@@ -1,0 +1,81 @@
+{
+  "name": "@wabikit/vue",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "description": "Wabi UI components for Vue 3.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.1",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./themes/*.css": "./dist/themes/*.css"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-core.mjs",
+    "dev": "vite --config vite.playground.config.ts",
+    "examples": "node scripts/api.mjs && vite build --config vite.examples.config.ts",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.2",
+    "@zag-js/accordion": "1.41.2",
+    "@zag-js/carousel": "1.41.2",
+    "@zag-js/checkbox": "1.41.2",
+    "@zag-js/collapsible": "1.41.2",
+    "@zag-js/color-picker": "1.41.2",
+    "@zag-js/combobox": "1.41.2",
+    "@zag-js/core": "1.41.2",
+    "@zag-js/date-picker": "1.41.2",
+    "@zag-js/dialog": "1.41.2",
+    "@zag-js/file-upload": "1.41.2",
+    "@zag-js/hover-card": "1.41.2",
+    "@zag-js/menu": "1.41.2",
+    "@zag-js/navigation-menu": "1.41.2",
+    "@zag-js/number-input": "1.41.2",
+    "@zag-js/pin-input": "1.41.2",
+    "@zag-js/popover": "1.41.2",
+    "@zag-js/radio-group": "1.41.2",
+    "@zag-js/rating-group": "1.41.2",
+    "@zag-js/select": "1.41.2",
+    "@zag-js/slider": "1.41.2",
+    "@zag-js/splitter": "1.41.2",
+    "@zag-js/switch": "1.41.2",
+    "@zag-js/tabs": "1.41.2",
+    "@zag-js/tags-input": "1.41.2",
+    "@zag-js/toggle": "1.41.2",
+    "@zag-js/toggle-group": "1.41.2",
+    "@zag-js/tooltip": "1.41.2",
+    "@zag-js/tree-view": "1.41.2",
+    "@zag-js/vue": "1.41.2",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/server-renderer": "^3.5.48",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.5"
+  }
+}
