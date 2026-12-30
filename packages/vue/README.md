@@ -1,8 +1,14 @@
 # Wabi for Vue (experimental)
 
-Vue 3 version of [Wabi](../../README.md), with all 49 components. Not published
-yet. Behavior comes from Zag.js, styles from the same recipes and themes as the
-Rails gem.
+Vue 3 version of [Wabi](https://github.com/wabikit/wabi), with all 49 components.
+Behavior comes from Zag.js, styles from the same recipes and themes as the Rails
+gem. This is an alpha: names and props may still change.
+
+```bash
+npm install @wabikit/vue
+```
+
+It needs Vue 3.5 and Tailwind CSS 4.
 
 ```css
 @import "tailwindcss";
@@ -31,7 +37,7 @@ Rails gem.
 ## Conventions
 
 - Parts keep their Rails names: `Accordion`, `AccordionItem`... `playground/pages`
-  has a working example of each component.
+  in the repository has a working example of each component.
 - State uses `v-model`: `v-model` for values, `v-model:open` for overlays,
   `v-model:checked`, `v-model:selected`, `v-model:page`, `v-model:size` where they
   apply. Without it components keep their own state, starting at `default-value`,
@@ -52,5 +58,5 @@ Differences from Rails: `ToggleGroup` and `Accordion` take `multiple` instead of
 pnpm install
 pnpm dev         # playground at http://localhost:5188
 pnpm typecheck && pnpm test && pnpm test:e2e && pnpm build
-pnpm sync        # after core/recipes changes, see core/README.md
+pnpm sync        # after core/recipes changes, see core/README.md in the repository
 ```

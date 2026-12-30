@@ -1,9 +1,26 @@
 {
   "name": "@wabikit/vue",
   "version": "0.1.0-alpha.0",
-  "private": true,
   "description": "Wabi UI components for Vue 3.",
   "license": "MIT",
+  "homepage": "https://wabikit.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wabikit/wabi.git",
+    "directory": "packages/vue"
+  },
+  "bugs": "https://github.com/wabikit/wabi/issues",
+  "keywords": [
+    "vue",
+    "components",
+    "ui",
+    "tailwindcss",
+    "zag-js",
+    "accessibility"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "packageManager": "pnpm@10.34.1",
   "sideEffects": [
@@ -29,7 +46,8 @@
     "typecheck": "vue-tsc --noEmit",
     "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {
     "@internationalized/date": "3.12.2",
@@ -63,6 +81,10 @@
     "@zag-js/tree-view": "1.41.2",
     "@zag-js/vue": "1.41.2",
     "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
