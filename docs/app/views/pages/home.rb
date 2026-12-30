@@ -14,7 +14,7 @@ module Views
       QUESTIONS = [
         ["Are the components free?", "Yes. Wabi is open source under the MIT license, for personal and commercial work."],
         ["Do I own the component code?", "In Rails, yes: a generator copies each component into your app and you edit it there. In Vue, the components stay in a package and you change them with classes and themes."],
-        ["Is the Vue package on npm?", "Not yet. It is an alpha with all 49 components, and you can run it from the repository."],
+        ["Is the Vue package on npm?", "Yes, as @wabikit/vue. It is an alpha with all 49 components, so names and props may still change."],
         ["When do the Rust and Angular versions arrive?", "There is no date. Leptos is next, Dioxus follows, and Angular starts if people ask for it."],
         ["Do the components work with a keyboard?", "Yes. Menus, dialogs, dates and the rest can be used without a mouse, and each page lists its keys."],
       ].freeze
@@ -217,7 +217,7 @@ module Views
                   render TooltipContent.new { "Downloads a CSV" }
                 end
               RUBY
-              ready("vue", "Components with v-model and types, in one package. Not on npm yet.", <<~VUE, Rouge::Lexers::HTML.new)
+              ready("vue", "Components with v-model and types, in one package. Alpha on npm.", <<~VUE, Rouge::Lexers::HTML.new)
                 <!-- import from "@wabikit/vue" -->
                 <Tooltip>
                   <TooltipTrigger>Export</TooltipTrigger>

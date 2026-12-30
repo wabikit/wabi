@@ -13,8 +13,8 @@ module Views
               p(class: "text-muted-foreground mb-8") { "Add Wabi to a Vue 3.5 app that uses Tailwind CSS 4." }
 
               callout do
-                strong { "Not on npm yet. " }
-                rich "The package is an alpha (`0.1.0-alpha.0`). All 49 components work, but the install command below only works after the first release. Until then, run it from the repository."
+                strong { "This is an alpha. " }
+                rich "All 49 components work, but names and props may still change before 1.0."
               end
 
               section "1. Install the package"
