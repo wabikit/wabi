@@ -30,11 +30,16 @@ function loadPagefindUI() {
 }
 
 export default class extends Controller {
+  static values = { framework: String }
+
   async connect() {
     try {
       const PagefindUI = await loadPagefindUI()
-      new PagefindUI({
+      this.element.replaceChildren()
+      const search = new PagefindUI({
         element: this.element,
+        showImages: false,
+        translations: { placeholder: `Search ${this.frameworkValue} docs`, clear_search: "Clear" },
         showSubResults: true,
         resetStyles: false,
         // Pagefind builds URLs from file paths under the crawl input dir
@@ -50,6 +55,8 @@ export default class extends Controller {
           return result
         },
       })
+      // Only this framework's pages: both document the same components.
+      if (this.frameworkValue) search.triggerFilters({ framework: [this.frameworkValue] })
     } catch (err) {
       console.error("[site--search] PagefindUI failed to load:", err)
     }
