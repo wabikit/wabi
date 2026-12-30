@@ -14,6 +14,11 @@ RSpec.describe "Docs smoke", type: :request do
     end
   end
 
+  it "shows the code of both frameworks on the home page" do
+    get "/"
+    expect(response.body).to include('data-framework="rails"', 'data-framework="vue"', "/docs/vue/components")
+  end
+
   describe "chrome: :sidebar_only routes" do
     %w[/docs/themes /docs/components].each do |path|
       it "GET #{path} returns 200 with sidebar but no TOC" do
