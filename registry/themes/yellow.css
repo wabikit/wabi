@@ -3,6 +3,7 @@
   --foreground: 240 10% 3.9%;
   --primary: 47.9 95.8% 53.1%;
   --primary-foreground: 26 83.3% 14.1%;
+  --primary-text: 26 83.3% 14.1%;
   --secondary: 47.9 96% 92%;
   --secondary-foreground: 26 83.3% 18%;
   --muted: 240 4.8% 95.9%;
@@ -27,6 +28,7 @@
   --foreground: 60 9.1% 97.8%;
   --primary: 47.9 95.8% 53.1%;
   --primary-foreground: 26 83.3% 14.1%;
+  --primary-text: initial;
   --secondary: 26 40% 18%;
   --secondary-foreground: 47.9 96% 90%;
   --muted: 12 6.5% 15.1%;

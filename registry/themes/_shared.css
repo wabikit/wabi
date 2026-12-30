@@ -66,6 +66,13 @@
   --sidebar: 240 5.9% 10%;
 }
 
+/* Color of text-primary: outline and link buttons, underline tabs. Unset,
+ * they use --primary; a theme sets it when --primary is too light to read as
+ * text (yellow). */
+:root, [data-theme] {
+  --primary-text: initial;
+}
+
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -75,6 +82,7 @@
   --color-popover-foreground: hsl(var(--popover-foreground));
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
+  --text-color-primary: hsl(var(--primary-text, var(--primary)));
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
   --color-muted: hsl(var(--muted));

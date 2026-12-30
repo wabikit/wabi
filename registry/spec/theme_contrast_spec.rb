@@ -3,14 +3,11 @@
 # Every theme keeps WCAG AA (4.5:1) for the color pairs the components use as text.
 RSpec.describe "Theme contrast" do
   pairs = [
-    %w[foreground background], %w[primary-foreground primary], %w[primary background],
+    %w[foreground background], %w[primary-foreground primary], %w[primary-text background],
     %w[secondary-foreground secondary], %w[accent-foreground accent], %w[muted-foreground background],
     %w[destructive-foreground destructive], %w[destructive background],
     %w[card-foreground card], %w[popover-foreground popover],
   ]
-  # Yellow text on white cannot reach it without turning brown.
-  known = [["yellow", "light", "primary", "background"]]
-
   def luminance(hsl)
     h, s, l = hsl.scan(/[\d.]+/).map(&:to_f)
     s /= 100
@@ -37,9 +34,8 @@ RSpec.describe "Theme contrast" do
     blocks.each do |selector, body|
       mode = selector.include?('data-mode="dark"') ? "dark" : "light"
       tokens = body.scan(/--([\w-]+):\s*([^;]+);/).to_h
+      tokens["primary-text"] = tokens["primary"] if tokens.fetch("primary-text", "initial") == "initial"
       pairs.each do |text, ground|
-        next if known.include?([theme, mode, text, ground])
-
         it "#{theme} #{mode}: #{text} on #{ground}" do
           expect(contrast(tokens.fetch(text), tokens.fetch(ground))).to be >= 4.5
         end
