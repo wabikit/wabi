@@ -53,3 +53,6 @@ docs/superpowers/
 # Pagefind
 docs/tmp/pagefind-input/
 docs/package-lock.json
+
+# Design checks (local)
+docs/.taste-skill/
