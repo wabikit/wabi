@@ -8,6 +8,8 @@ export async function mount(el: HTMLElement, id: string): Promise<App> {
   const load = examples[`./${id}.vue`]
   if (!load) throw new Error(`[wabi] There is no example "${id}"`)
   const app = createApp(await load())
+  // Each example is its own app: without a prefix their useId() values repeat.
+  app.config.idPrefix = id.replace("/", "-")
   app.mount(el)
   return app
 }
