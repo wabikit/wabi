@@ -1,0 +1,29 @@
+[package]
+name = "wabikit-leptos"
+version = "0.1.0-alpha.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Wabi UI components for Leptos."
+license = "MIT"
+homepage = "https://wabikit.dev"
+repository = "https://github.com/wabikit/wabi"
+readme = "README.md"
+keywords = ["leptos", "components", "ui", "tailwindcss", "accessibility"]
+categories = ["gui", "web-programming", "wasm"]
+include = ["/src/**", "/js/wabi.js", "/styles/**", "/README.md", "/LICENSE"]
+publish = false
+
+[features]
+csr = ["leptos/csr"]
+hydrate = ["leptos/hydrate"]
+ssr = ["leptos/ssr"]
+
+[dependencies]
+js-sys = "0.3"
+leptos = "0.8.23"
+tw_merge = "0.1.22"
+wasm-bindgen = "0.2.132"
+web-sys = { version = "0.3", features = ["Element"] }
+
+[workspace]
+members = ["playground"]
