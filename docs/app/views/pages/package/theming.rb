@@ -6,7 +6,11 @@ module Views
       class Theming < Views::Base
         include Docs::Prose
 
-        def initialize(framework:) = @package = "@wabikit/#{framework.id}"
+        # Leptos apps keep the CSS files in the project: a crate cannot serve them to Tailwind.
+        def initialize(framework:)
+          @leptos = framework.id == "leptos"
+          @styles, @themes = @leptos ? ["./wabi.css", "."] : ["@wabikit/#{framework.id}/styles.css", "@wabikit/#{framework.id}/themes"]
+        end
 
         def view_template
           render ::Components::Site::Layout.new(title: "Theming", chrome: :full) do
@@ -19,11 +23,15 @@ module Views
               end
 
               section "Change the theme"
+              if @leptos
+                para "Copy the theme next to `wabi.css`:"
+                snippet "curl -o rose.css #{Leptos::GettingStarted::STYLES}/themes/rose.css", language: "shell"
+              end
               para "Import the theme after the styles, then name it on the `html` element."
               snippet <<~CSS, language: "css"
                 @import "tailwindcss";
-                @import "#{@package}/styles.css";
-                @import "#{@package}/themes/rose.css";
+                @import "#{@styles}";
+                @import "#{@themes}/rose.css";
               CSS
               snippet '<html data-theme="rose">', language: "html"
               para "You can import several themes and change `data-theme` while the app runs."
@@ -31,7 +39,7 @@ module Views
               section "Dark mode"
               para "Every theme has a dark version. Set `data-mode` on the same element:"
               snippet 'document.documentElement.dataset.mode = "dark"', language: "javascript"
-              para "Tailwind's `dark:` variant follows `data-mode` too. The package does not store the choice, so save it where you keep other preferences."
+              para "Tailwind's `dark:` variant follows `data-mode` too. Wabi does not store the choice, so save it where you keep other preferences."
 
               section "Your own colors"
               para "Colors are CSS variables with HSL values. Override the ones you need after the imports:"

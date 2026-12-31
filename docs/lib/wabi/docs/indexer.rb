@@ -18,7 +18,7 @@ module Wabi
         "/docs/components",
         "/docs/themes",
         *ComponentsController::ALL.map { |n| "/docs/components/#{n}" },
-        *%w[vue angular].flat_map do |framework|
+        *Framework.packages.map(&:id).flat_map do |framework|
           %w[getting-started conventions theming components].map { |page| "/docs/#{framework}/#{page}" } +
             ComponentsController::ALL.map { |n| "/docs/#{framework}/components/#{n}" }
         end,

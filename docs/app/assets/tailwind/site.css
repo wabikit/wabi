@@ -169,6 +169,7 @@
   .docs-table table { width: 100%; font-size: .9375rem; border-collapse: collapse; }
   .docs-table th { text-align: left; font-weight: 500; color: hsl(var(--muted-foreground)); }
   .docs-table :is(th, td) { padding: .625rem 1rem .625rem 0; border-bottom: 1px solid hsl(var(--border)); vertical-align: top; }
+  .docs-table td p { margin-top: .25rem; color: hsl(var(--muted-foreground)); }
   .live-example { min-height: 2.5rem; }
 }
 
@@ -183,7 +184,7 @@
 .site main :is(p, li, td, .docs-callout) > code { padding: .1em .35em; border-radius: .25rem; background: hsl(var(--muted)); font-family: var(--font-mono); font-size: .875em; }
 .site main > :is(p, ul, .docs-callout):not(.component-list) a:not([class]) { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: hsl(var(--primary)); }
 .site main > :is(p, ul) a:not([class]):hover { color: hsl(var(--primary)); }
-@media (max-width: 639px) { .site .site-content > main { padding: 2rem 1.25rem 4rem; } .fw-tabs { margin: 1.5rem 0 0 1.25rem; } }
+@media (max-width: 639px) { .site .site-content > main { padding: 2rem 1.25rem 4rem; } .fw-tabs { margin: 1.5rem 0 0 1.25rem; } .fw-tabs a { gap: .375rem; padding-inline: .625rem; font-size: .875rem; } }
 
 /* Rouge */
 .site pre { font-family: var(--font-mono); }

@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-// Mounts one Vue or Angular example. The page preloads the scripts; if the server fails
+// Mounts one Vue, Angular or Leptos example. The page preloads the scripts; if the server fails
 // to send one, the import is tried again.
 export default class extends Controller {
   static values = { id: String, src: String }

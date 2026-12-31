@@ -7,8 +7,8 @@ require "yaml"
 # the generated prop tables (api.json).
 class FrameworkDocs
   Example = Data.define(:id, :title, :source, :language, :bundle_url)
-  EXTENSIONS = { "vue" => "vue", "angular" => "ts" }.freeze
-  LANGUAGES = { "vue" => "vue", "angular" => "angular" }.freeze
+  EXTENSIONS = { "vue" => "vue", "angular" => "ts", "leptos" => "rs" }.freeze
+  LANGUAGES = { "vue" => "vue", "angular" => "angular", "leptos" => "leptos" }.freeze
   ENTRY = "examples/mount.ts"
 
   def self.for(id) = (@all ||= {})[id] ||= new(id)
@@ -49,7 +49,7 @@ class FrameworkDocs
   # Every script an example needs. Without this list the browser would find them
   # one level of imports at a time.
   def files(id)
-    pending = ["examples/#{id}.#{@extension}", *manifest.fetch(ENTRY).fetch("imports", [])]
+    pending = [*example_file(id), *manifest.fetch(ENTRY).fetch("imports", [])]
     seen = []
     while (key = pending.shift)
       next if seen.include?(key)
@@ -60,7 +60,13 @@ class FrameworkDocs
     [bundle_url, *seen.map { |key| "/#{@id}-examples/#{manifest.fetch(key).fetch('file')}" }]
   end
 
+  # What the scripts load besides scripts: the WebAssembly of the Leptos examples.
+  def assets = manifest.fetch(ENTRY).fetch("assets", []).map { |file| "/#{@id}-examples/#{file}" }
+
   private
+
+  # Vue and Angular load each example on its own. Leptos compiles all of them into one file.
+  def example_file(id) = ["examples/#{id}.#{@extension}"].select { |key| manifest.key?(key) }
 
   def manifest = load_file(@bundle.join("manifest.json")) { |path| JSON.parse(path.read) }
 

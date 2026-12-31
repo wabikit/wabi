@@ -2,7 +2,7 @@
 
 module Components
   module Site
-    # Rails | Vue | Angular links above a page that every framework documents.
+    # Rails | Vue | Angular | Leptos links above a page that every framework documents.
     class FrameworkTabs < Components::Base
       def self.for?(path)
         framework = ::Framework.for_path(path)

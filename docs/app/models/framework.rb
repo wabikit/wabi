@@ -21,8 +21,8 @@ class Framework
     new(id: "rails",   name: "Rails",   status: :stable,  icon: "ruby",    note: "Phlex and Stimulus"),
     new(id: "vue",     name: "Vue",     status: :alpha,   icon: "vue",     note: "Vue 3.5"),
     new(id: "angular", name: "Angular", status: :alpha,   icon: "angular", note: "Angular 22"),
-    new(id: "leptos",  name: "Leptos",  status: :planned, icon: "leptos",  note: "Rust, the next one"),
-    new(id: "dioxus",  name: "Dioxus",  status: :planned, icon: "rust",    note: "Rust, after Leptos"),
+    new(id: "leptos",  name: "Leptos",  status: :alpha,   icon: "leptos",  note: "Leptos 0.8, in Rust"),
+    new(id: "dioxus",  name: "Dioxus",  status: :planned, icon: "rust",    note: "Rust, the next one"),
   ].freeze
 
   # Pages that exist in every available framework. The picker keeps you on the
@@ -35,6 +35,9 @@ class Framework
     def available = ALL.select(&:available?)
 
     def planned = ALL.reject(&:available?)
+
+    # The ones that ship as a package, documented by FrameworkDocs.
+    def packages = available.reject { |f| f.id == "rails" }
 
     def for_path(path)
       ALL.find { |f| f.id != "rails" && (path == f.base || path.start_with?("#{f.base}/")) } || find("rails")

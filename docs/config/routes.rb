@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   get "/docs/components/:name",                to: "components#show",  as: :component_doc,
       constraints: { name: /[a-z][a-z0-9_]*/ }
 
-  %w[vue angular].each do |framework|
+  Framework.packages.map(&:id).each do |framework|
     scope "/docs/#{framework}", controller: "framework_docs", defaults: { framework: framework } do
       get "/",                 to: redirect("/docs/#{framework}/getting-started")
       get "/getting-started",  action: :getting_started

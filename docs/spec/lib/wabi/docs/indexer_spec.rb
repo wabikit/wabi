@@ -6,7 +6,7 @@ require "fileutils"
 RSpec.describe Wabi::Docs::Indexer do
   describe "::ROUTES_TO_INDEX" do
     it "covers the guides and every component page of every framework" do
-      expect(described_class::ROUTES_TO_INDEX.size).to eq(6 + 2 * 4 + 3 * ComponentsController::ALL.size)
+      expect(described_class::ROUTES_TO_INDEX.size).to eq(6 + 3 * 4 + 4 * ComponentsController::ALL.size)
     end
 
     it "includes every component detail page from ComponentsController::ALL" do

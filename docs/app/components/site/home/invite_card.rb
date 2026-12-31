@@ -16,6 +16,8 @@ module Components
 
         def self.angular_source = FrameworkDocs.for("angular").source("card/invite")[/template: `\n(.*?)^  `/m, 1].gsub(/^    /, "")
 
+        def self.leptos_source = FrameworkDocs.for("leptos").source("card/invite")[/view! \{\n(.*?)^    \}/m, 1].gsub(/^        /, "")
+
         def view_template
           # code
           render Card.new do

@@ -7,8 +7,7 @@ module Views
         include Prose
 
         ORDER = {
-          "leptos"  => "Leptos is the next one, after Rails, Vue and Angular.",
-          "dioxus"  => "Dioxus comes after Leptos. Both use Rust, so much of the work carries over.",
+          "dioxus"  => "Dioxus is the next one. It uses Rust, like Leptos, so much of the work carries over.",
         }.freeze
 
         def initialize(framework:) = @framework = framework
@@ -26,7 +25,7 @@ module Views
               section "What will be the same"
               bullets [
                 "The names of the components and their parts: `Dialog`, `DialogTrigger`, `DialogContent`.",
-                "The class names, which are already shared between Rails, Vue and Angular.",
+                "The class names, which are already shared between Rails, Vue, Angular and Leptos.",
                 "The eight themes and dark mode.",
               ]
 

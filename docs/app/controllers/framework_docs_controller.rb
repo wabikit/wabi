@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
-# The docs of the frameworks that ship as a package: /docs/vue, /docs/angular.
+# The docs of the frameworks that ship as a package: /docs/vue, /docs/angular, /docs/leptos.
 class FrameworkDocsController < ApplicationController
   layout false
 
   PAGES = {
     "vue"     => { getting_started: Views::Pages::Vue::GettingStarted, conventions: Views::Pages::Vue::Conventions },
     "angular" => { getting_started: Views::Pages::Angular::GettingStarted, conventions: Views::Pages::Angular::Conventions },
+    "leptos"  => { getting_started: Views::Pages::Leptos::GettingStarted, conventions: Views::Pages::Leptos::Conventions },
   }.freeze
 
   def getting_started = render(PAGES.dig(framework.id, :getting_started).new)

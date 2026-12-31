@@ -11,7 +11,7 @@ module Components
       include Phlex::Rails::Helpers::Request
 
       CHROME_VALUES = [:bare, :sidebar_only, :full].freeze
-      DESCRIPTION = "Documentation for Wabi, a library of 49 accessible UI components for Rails, Vue and Angular."
+      DESCRIPTION = "Documentation for Wabi, a library of 49 accessible UI components for Rails, Vue, Angular and Leptos."
 
       def initialize(title:, chrome: :bare, description: DESCRIPTION)
         raise ArgumentError, "chrome must be one of #{CHROME_VALUES}" unless CHROME_VALUES.include?(chrome)

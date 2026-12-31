@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Frameworks", type: :request do
-  { "vue" => "Props and events", "angular" => "Inputs and outputs" }.each do |id, table_heading|
+  { "vue" => "Props and events", "angular" => "Inputs and outputs", "leptos" => "Props" }.each do |id, table_heading|
     framework = Framework.find(id)
     docs = FrameworkDocs.for(id)
 
@@ -27,7 +27,7 @@ RSpec.describe "Frameworks", type: :request do
           expect(response).to have_http_status(:ok)
           docs.examples(slug).each do |example|
             expect(response.body).to include(%(id-value="#{example.id}"))
-            docs.files(example.id).each do |file|
+            [*docs.files(example.id), *docs.assets].each do |file|
               expect(response.body).to include(%(href="#{file}"))
               expect(Rails.public_path.join(file.delete_prefix("/").split("?").first)).to exist
             end
@@ -61,6 +61,7 @@ RSpec.describe "Frameworks", type: :request do
     expect(Framework.find("angular").counterpart("/docs/vue/components/dialog")).to eq("/docs/angular/components/dialog")
     expect(Framework.find("rails").counterpart("/docs/vue/components/dialog")).to eq("/docs/components/dialog")
     expect(Framework.find("rails").counterpart("/docs/vue/conventions")).to eq("/docs/getting-started")
-    expect(Framework.find("leptos").counterpart("/docs/components/dialog")).to eq("/docs/leptos")
+    expect(Framework.find("leptos").counterpart("/docs/angular/components/dialog")).to eq("/docs/leptos/components/dialog")
+    expect(Framework.find("dioxus").counterpart("/docs/components/dialog")).to eq("/docs/dioxus")
   end
 end

@@ -15,6 +15,9 @@ module Views
           "angular" => { section: "Inputs and outputs", prop: "Input", events: "Outputs",
                          intro: "Each part is an attribute on your own element, which keeps its classes, attributes and listeners. Names in `[( )]` are two-way.",
                          plain: "Without inputs of their own" },
+          "leptos"  => { section: "Props", prop: "Prop", events: "Events",
+                         intro: "A `Model` is two-way: pass an `RwSignal`, or a plain value to only set the start. A `Signal` or a `MaybeProp` takes a value or any signal, and `OneOrMany` one value or a `Vec`. The rest do not change once the part is on the page. Every part also takes `class`.",
+                         plain: "Without props of their own" },
         }.freeze
 
         def initialize(framework:, slug:)
@@ -39,7 +42,7 @@ module Views
               end
 
               section "Import"
-              snippet import_line, language: "javascript"
+              snippet import_line, language: (@framework.id == "leptos" ? "rust" : "javascript")
 
               if @docs.notes(@slug).any?
                 section "Good to know"
@@ -66,11 +69,14 @@ module Views
         def preload_examples
           files = @docs.examples(@slug).flat_map { |example| @docs.files(example.id) }.uniq
           [asset_path("controllers/site/live_example_controller.js"), *files].each { |file| link(rel: "modulepreload", href: file) }
+          @docs.assets.each { |file| link(rel: "preload", href: file, as: "fetch", type: "application/wasm", crossorigin: "anonymous") }
         end
 
         def description = @docs.description(@slug) || Components::Index.descriptions.fetch(@slug)
 
         def import_line
+          return "use wabikit_leptos::*;" if @framework.id == "leptos"
+
           names = @api.keys
           names += [@framework.id == "vue" ? "toast" : "WabiToast"] if @slug == "toast"
           line = "import { #{names.join(', ')} } from \"@wabikit/#{@framework.id}\""
@@ -87,7 +93,11 @@ module Views
                   details["props"].each do |prop|
                     tr do
                       td { code { prop["model"] ? "[(#{prop['name']})]" : prop["name"] } }
-                      td { code { prop["type"] } }
+                      td do
+                        code { prop["type"] }
+                        p { prop["values"].to_sentence(last_word_connector: " or ", two_words_connector: " or ") } if prop["values"]
+                        p { rich(prop["text"]) } if prop["text"]
+                      end
                       td { prop["required"] ? plain("Required") : default(prop["default"]) }
                     end
                   end
