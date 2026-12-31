@@ -6,5 +6,5 @@
     "paths": { "@wabikit/angular": ["./src/index.ts"] }
   },
   "angularCompilerOptions": { "strictTemplates": true, "strictInjectionParameters": true },
-  "include": ["src", "playground", "e2e", "*.config.ts"]
+  "include": ["src", "examples", "playground", "e2e", "*.config.ts"]
 }

@@ -31,5 +31,7 @@ jobs:
       - run: pnpm sync && git diff --exit-code src/generated
       - run: pnpm typecheck
       - run: pnpm build
+      - run: node scripts/api.mjs --check
+      - run: pnpm examples && git diff --exit-code ../../docs/public/angular-examples examples
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e

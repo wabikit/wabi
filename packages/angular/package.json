@@ -15,6 +15,7 @@
   "scripts": {
     "sync": "node scripts/sync-core.mjs",
     "dev": "ng serve playground --port 5189",
+    "examples": "node scripts/api.mjs && node scripts/examples.mjs",
     "typecheck": "ngc -p tsconfig.json --noEmit",
     "build": "ng build angular && node scripts/copy-styles.mjs",
     "test:e2e": "playwright test"

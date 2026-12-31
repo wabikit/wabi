@@ -67,6 +67,28 @@
           }
         }
       }
+    },
+    "examples": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "examples",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "examples/mount.ts",
+            "index": false,
+            "tsConfig": "tsconfig.json",
+            "outputPath": {
+              "base": "../../docs/public/angular-examples",
+              "browser": ""
+            },
+            "outputHashing": "all",
+            "statsJson": true,
+            "namedChunks": true
+          }
+        }
+      }
     }
   }
 }

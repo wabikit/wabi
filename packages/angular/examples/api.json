@@ -1,0 +1,2762 @@
+{
+ "accordion": {
+  "WabiAccordion": {
+   "selector": "wabiAccordion",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "default": "[]",
+     "model": true
+    },
+    {
+     "name": "multiple",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "collapsible",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiAccordionItem": {
+   "selector": "wabiAccordionItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiAccordionHeader": {
+   "selector": "wabiAccordionHeader",
+   "props": [],
+   "events": []
+  },
+  "WabiAccordionTrigger": {
+   "selector": "wabiAccordionTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiAccordionContent": {
+   "selector": "wabiAccordionContent",
+   "props": [],
+   "events": []
+  }
+ },
+ "collapsible": {
+  "WabiCollapsible": {
+   "selector": "wabiCollapsible",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiCollapsibleTrigger": {
+   "selector": "wabiCollapsibleTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiCollapsibleContent": {
+   "selector": "wabiCollapsibleContent",
+   "props": [],
+   "events": []
+  }
+ },
+ "alert": {
+  "WabiAlert": {
+   "selector": "wabiAlert",
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'default' | 'destructive'"
+    }
+   ],
+   "events": []
+  },
+  "WabiAlertTitle": {
+   "selector": "wabiAlertTitle",
+   "props": [],
+   "events": []
+  },
+  "WabiAlertDescription": {
+   "selector": "wabiAlertDescription",
+   "props": [],
+   "events": []
+  }
+ },
+ "avatar": {
+  "WabiAvatar": {
+   "selector": "wabiAvatar",
+   "props": [],
+   "events": []
+  },
+  "WabiAvatarImage": {
+   "selector": "wabiAvatarImage",
+   "props": [],
+   "events": []
+  },
+  "WabiAvatarFallback": {
+   "selector": "wabiAvatarFallback",
+   "props": [],
+   "events": []
+  }
+ },
+ "badge": {
+  "WabiBadge": {
+   "selector": "wabiBadge",
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'primary' | 'destructive' | 'secondary' | 'outline'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "breadcrumb": {
+  "WabiBreadcrumb": {
+   "selector": "wabiBreadcrumb",
+   "props": [],
+   "events": []
+  },
+  "WabiBreadcrumbList": {
+   "selector": "wabiBreadcrumbList",
+   "props": [],
+   "events": []
+  },
+  "WabiBreadcrumbItem": {
+   "selector": "wabiBreadcrumbItem",
+   "props": [],
+   "events": []
+  },
+  "WabiBreadcrumbLink": {
+   "selector": "wabiBreadcrumbLink",
+   "props": [],
+   "events": []
+  },
+  "WabiBreadcrumbPage": {
+   "selector": "wabiBreadcrumbPage",
+   "props": [],
+   "events": []
+  },
+  "WabiBreadcrumbSeparator": {
+   "selector": "wabiBreadcrumbSeparator",
+   "props": [],
+   "events": []
+  },
+  "WabiBreadcrumbEllipsis": {
+   "selector": "wabiBreadcrumbEllipsis",
+   "props": [],
+   "events": []
+  }
+ },
+ "button": {
+  "WabiButton": {
+   "selector": "wabiButton",
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost' | 'link'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "card": {
+  "WabiCard": {
+   "selector": "wabiCard",
+   "props": [],
+   "events": []
+  },
+  "WabiCardHeader": {
+   "selector": "wabiCardHeader",
+   "props": [],
+   "events": []
+  },
+  "WabiCardTitle": {
+   "selector": "wabiCardTitle",
+   "props": [],
+   "events": []
+  },
+  "WabiCardDescription": {
+   "selector": "wabiCardDescription",
+   "props": [],
+   "events": []
+  },
+  "WabiCardContent": {
+   "selector": "wabiCardContent",
+   "props": [
+    {
+     "name": "padding",
+     "type": "'with_header' | 'standalone'"
+    }
+   ],
+   "events": []
+  },
+  "WabiCardFooter": {
+   "selector": "wabiCardFooter",
+   "props": [],
+   "events": []
+  }
+ },
+ "carousel": {
+  "WabiCarousel": {
+   "selector": "wabiCarousel",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "slideCount",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "slidesPerPage",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "slidesPerMove",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "loop",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "autoplay",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "page",
+     "type": "number",
+     "default": "0",
+     "model": true
+    }
+   ],
+   "events": []
+  },
+  "WabiCarouselItemGroup": {
+   "selector": "wabiCarouselItemGroup",
+   "props": [],
+   "events": []
+  },
+  "WabiCarouselItem": {
+   "selector": "wabiCarouselItem",
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "WabiCarouselControl": {
+   "selector": "wabiCarouselControl",
+   "props": [],
+   "events": []
+  },
+  "WabiCarouselPrevTrigger": {
+   "selector": "wabiCarouselPrevTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiCarouselNextTrigger": {
+   "selector": "wabiCarouselNextTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiCarouselIndicatorGroup": {
+   "selector": "wabiCarouselIndicatorGroup",
+   "props": [],
+   "events": []
+  },
+  "WabiCarouselIndicator": {
+   "selector": "wabiCarouselIndicator",
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "checkbox": {
+  "WabiCheckbox": {
+   "selector": "label[wabiCheckbox]",
+   "props": [
+    {
+     "name": "checked",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "indeterminate",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "default": "'1'"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "switch": {
+  "WabiSwitch": {
+   "selector": "label[wabiSwitch]",
+   "props": [
+    {
+     "name": "checked",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "color_picker": {
+  "WabiColorPicker": {
+   "selector": "wabiColorPicker",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "default": "'#000000'",
+     "model": true
+    },
+    {
+     "name": "format",
+     "type": "'rgba' | 'hsla' | 'hsba'",
+     "default": "'rgba'"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiColorPickerLabel": {
+   "selector": "wabiColorPickerLabel",
+   "props": [],
+   "events": []
+  },
+  "WabiColorPickerControl": {
+   "selector": "wabiColorPickerControl",
+   "props": [],
+   "events": []
+  },
+  "WabiColorPickerTrigger": {
+   "selector": "wabiColorPickerTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiColorPickerValueSwatch": {
+   "selector": "wabiColorPickerValueSwatch",
+   "props": [],
+   "events": []
+  },
+  "WabiColorPickerValueText": {
+   "selector": "wabiColorPickerValueText",
+   "props": [],
+   "events": []
+  },
+  "WabiColorPickerContent": {
+   "selector": "wabiColorPickerContent",
+   "props": [],
+   "events": []
+  },
+  "WabiColorPickerArea": {
+   "selector": "wabiColorPickerArea",
+   "props": [],
+   "events": []
+  },
+  "WabiColorPickerChannelSlider": {
+   "selector": "wabiColorPickerChannelSlider",
+   "props": [
+    {
+     "name": "channel",
+     "type": "'hue' | 'saturation' | 'brightness' | 'lightness' | 'red' | 'green' | 'blue' | 'alpha'",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "WabiColorPickerChannelInput": {
+   "selector": "input[wabiColorPickerChannelInput]",
+   "props": [
+    {
+     "name": "channel",
+     "type": "ColorChannel | 'hex' | 'css'",
+     "default": "'hex'"
+    }
+   ],
+   "events": []
+  },
+  "WabiColorPickerSwatchGroup": {
+   "selector": "wabiColorPickerSwatchGroup",
+   "props": [],
+   "events": []
+  },
+  "WabiColorPickerSwatch": {
+   "selector": "wabiColorPickerSwatch",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "combobox": {
+  "WabiCombobox": {
+   "selector": "wabiCombobox",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "items",
+     "type": "readonly ComboboxOption[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "model": true
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "default": "'Select an option...'"
+    },
+    {
+     "name": "filter",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "search"
+   ]
+  },
+  "WabiComboboxLabel": {
+   "selector": "wabiComboboxLabel",
+   "props": [],
+   "events": []
+  },
+  "WabiComboboxControl": {
+   "selector": "wabiComboboxControl",
+   "props": [],
+   "events": []
+  },
+  "WabiComboboxInput": {
+   "selector": "input[wabiComboboxInput]",
+   "props": [],
+   "events": []
+  },
+  "WabiComboboxTrigger": {
+   "selector": "wabiComboboxTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiComboboxItem": {
+   "selector": "wabiComboboxItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "WabiComboboxContent": {
+   "selector": "wabiComboboxContent",
+   "props": [],
+   "events": []
+  },
+  "WabiComboboxLoading": {
+   "selector": "wabiComboboxLoading",
+   "props": [],
+   "events": []
+  },
+  "WabiComboboxError": {
+   "selector": "wabiComboboxError",
+   "props": [],
+   "events": []
+  }
+ },
+ "command": {
+  "WabiCommand": {
+   "selector": "wabiCommand",
+   "props": [
+    {
+     "name": "modal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "WabiCommandTrigger": {
+   "selector": "wabiCommandTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiCommandDialog": {
+   "selector": "wabiCommandDialog",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "default": "'Command palette'"
+    }
+   ],
+   "events": [
+    "selected"
+   ]
+  },
+  "WabiCommandInput": {
+   "selector": "input[wabiCommandInput]",
+   "props": [],
+   "events": []
+  },
+  "WabiCommandList": {
+   "selector": "wabiCommandList",
+   "props": [],
+   "events": []
+  },
+  "WabiCommandGroup": {
+   "selector": "wabiCommandGroup",
+   "props": [
+    {
+     "name": "heading",
+     "type": "string"
+    }
+   ],
+   "events": []
+  },
+  "WabiCommandItem": {
+   "selector": "wabiCommandItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string"
+    },
+    {
+     "name": "shortcut",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "selected"
+   ]
+  },
+  "WabiCommandEmpty": {
+   "selector": "wabiCommandEmpty",
+   "props": [],
+   "events": []
+  }
+ },
+ "data_table": {
+  "WabiDataTable": {
+   "selector": "wabiDataTable",
+   "props": [
+    {
+     "name": "selected",
+     "type": "string[]",
+     "default": "[]",
+     "model": true
+    }
+   ],
+   "events": []
+  },
+  "WabiDataTableCheckbox": {
+   "selector": "input[wabiDataTableCheckbox]",
+   "props": [
+    {
+     "name": "value",
+     "type": "string"
+    },
+    {
+     "name": "selectAll",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "rowLabel",
+     "type": "string"
+    }
+   ],
+   "events": []
+  },
+  "WabiDataTableColumnHeader": {
+   "selector": "wabiDataTableColumnHeader",
+   "props": [
+    {
+     "name": "sorted",
+     "type": "'asc' | 'desc'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "date_picker": {
+  "WabiCalendar": {
+   "selector": "wabiCalendar",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string | string[]",
+     "model": true
+    },
+    {
+     "name": "selectionMode",
+     "type": "'single' | 'multiple' | 'range'",
+     "default": "'single'"
+    },
+    {
+     "name": "min",
+     "type": "string"
+    },
+    {
+     "name": "max",
+     "type": "string"
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "default": "'en-US'"
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiDatePicker": {
+   "selector": "wabiDatePicker",
+   "props": [
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "placeholder",
+     "type": "string"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string | string[]",
+     "model": true
+    },
+    {
+     "name": "selectionMode",
+     "type": "'single' | 'multiple' | 'range'",
+     "default": "'single'"
+    },
+    {
+     "name": "min",
+     "type": "string"
+    },
+    {
+     "name": "max",
+     "type": "string"
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "default": "'en-US'"
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "dialog": {
+  "WabiDialog": {
+   "selector": "wabiDialog",
+   "props": [
+    {
+     "name": "modal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "WabiDialogTrigger": {
+   "selector": "wabiDialogTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiDialogContent": {
+   "selector": "wabiDialogContent",
+   "props": [
+    {
+     "name": "alert",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiDialogHeader": {
+   "selector": "wabiDialogHeader",
+   "props": [],
+   "events": []
+  },
+  "WabiDialogFooter": {
+   "selector": "wabiDialogFooter",
+   "props": [],
+   "events": []
+  },
+  "WabiDialogTitle": {
+   "selector": "wabiDialogTitle",
+   "props": [],
+   "events": []
+  },
+  "WabiDialogDescription": {
+   "selector": "wabiDialogDescription",
+   "props": [],
+   "events": []
+  },
+  "WabiDialogCancel": {
+   "selector": "wabiDialogCancel",
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost' | 'link'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  },
+  "WabiDialogAction": {
+   "selector": "wabiDialogAction",
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost' | 'link'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "alert_dialog": {
+  "WabiAlertDialog": {
+   "selector": "wabiAlertDialog",
+   "props": [
+    {
+     "name": "modal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "WabiAlertDialogTrigger": {
+   "selector": "wabiAlertDialogTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiAlertDialogContent": {
+   "selector": "wabiAlertDialogContent",
+   "props": [],
+   "events": []
+  },
+  "WabiAlertDialogHeader": {
+   "selector": "wabiAlertDialogHeader",
+   "props": [],
+   "events": []
+  },
+  "WabiAlertDialogFooter": {
+   "selector": "wabiAlertDialogFooter",
+   "props": [],
+   "events": []
+  },
+  "WabiAlertDialogTitle": {
+   "selector": "wabiAlertDialogTitle",
+   "props": [],
+   "events": []
+  },
+  "WabiAlertDialogDescription": {
+   "selector": "wabiAlertDialogDescription",
+   "props": [],
+   "events": []
+  },
+  "WabiAlertDialogCancel": {
+   "selector": "wabiAlertDialogCancel",
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost' | 'link'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  },
+  "WabiAlertDialogAction": {
+   "selector": "wabiAlertDialogAction",
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost' | 'link'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "drawer": {
+  "WabiDrawer": {
+   "selector": "wabiDrawer",
+   "props": [
+    {
+     "name": "modal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "WabiDrawerTrigger": {
+   "selector": "wabiDrawerTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiDrawerContent": {
+   "selector": "wabiDrawerContent",
+   "props": [
+    {
+     "name": "side",
+     "type": "'top' | 'right' | 'bottom' | 'left'",
+     "default": "'right'"
+    }
+   ],
+   "events": []
+  },
+  "WabiDrawerHeader": {
+   "selector": "wabiDrawerHeader",
+   "props": [],
+   "events": []
+  },
+  "WabiDrawerFooter": {
+   "selector": "wabiDrawerFooter",
+   "props": [],
+   "events": []
+  },
+  "WabiDrawerTitle": {
+   "selector": "wabiDrawerTitle",
+   "props": [],
+   "events": []
+  },
+  "WabiDrawerDescription": {
+   "selector": "wabiDrawerDescription",
+   "props": [],
+   "events": []
+  },
+  "WabiDrawerClose": {
+   "selector": "wabiDrawerClose",
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost' | 'link'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "file_upload": {
+  "WabiFileUpload": {
+   "selector": "wabiFileUpload",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "files",
+     "type": "File[]",
+     "default": "[]",
+     "model": true
+    },
+    {
+     "name": "accept",
+     "type": "string | string[]"
+    },
+    {
+     "name": "maxFiles",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "maxSize",
+     "type": "number"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "rejected"
+   ]
+  },
+  "WabiFileUploadTrigger": {
+   "selector": "wabiFileUploadTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiFileUploadDropzone": {
+   "selector": "wabiFileUploadDropzone",
+   "props": [],
+   "events": []
+  },
+  "WabiFileUploadList": {
+   "selector": "wabiFileUploadList",
+   "props": [],
+   "events": []
+  }
+ },
+ "form": {
+  "WabiForm": {
+   "selector": "wabiForm",
+   "props": [],
+   "events": []
+  },
+  "WabiFormField": {
+   "selector": "wabiFormField",
+   "props": [],
+   "events": []
+  },
+  "WabiFormLabel": {
+   "selector": "wabiFormLabel",
+   "props": [],
+   "events": []
+  },
+  "WabiFormDescription": {
+   "selector": "wabiFormDescription",
+   "props": [],
+   "events": []
+  },
+  "WabiFormMessage": {
+   "selector": "wabiFormMessage",
+   "props": [
+    {
+     "name": "text",
+     "type": "string"
+    }
+   ],
+   "events": []
+  }
+ },
+ "input": {
+  "WabiInput": {
+   "selector": "input[wabiInput]",
+   "props": [
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "textarea": {
+  "WabiTextarea": {
+   "selector": "textarea[wabiTextarea]",
+   "props": [
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "label": {
+  "WabiLabel": {
+   "selector": "wabiLabel",
+   "props": [],
+   "events": []
+  }
+ },
+ "dropdown_menu": {
+  "WabiDropdownMenu": {
+   "selector": "wabiDropdownMenu",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "selected"
+   ]
+  },
+  "WabiDropdownMenuTrigger": {
+   "selector": "wabiDropdownMenuTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiDropdownMenuItem": {
+   "selector": "wabiDropdownMenuItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "selected"
+   ]
+  },
+  "WabiDropdownMenuCheckboxItem": {
+   "selector": "wabiDropdownMenuCheckboxItem",
+   "props": [
+    {
+     "name": "checked",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiDropdownMenuRadioGroup": {
+   "selector": "wabiDropdownMenuRadioGroup",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "model": true
+    }
+   ],
+   "events": []
+  },
+  "WabiDropdownMenuRadioItem": {
+   "selector": "wabiDropdownMenuRadioItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiDropdownMenuSub": {
+   "selector": "wabiDropdownMenuSub",
+   "props": [],
+   "events": []
+  },
+  "WabiDropdownMenuSubTrigger": {
+   "selector": "wabiDropdownMenuSubTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiDropdownMenuContent": {
+   "selector": "wabiDropdownMenuContent",
+   "props": [],
+   "events": []
+  },
+  "WabiDropdownMenuSubContent": {
+   "selector": "wabiDropdownMenuSubContent",
+   "props": [],
+   "events": []
+  },
+  "WabiDropdownMenuLabel": {
+   "selector": "wabiDropdownMenuLabel",
+   "props": [],
+   "events": []
+  },
+  "WabiDropdownMenuSeparator": {
+   "selector": "wabiDropdownMenuSeparator",
+   "props": [],
+   "events": []
+  },
+  "WabiDropdownMenuShortcut": {
+   "selector": "wabiDropdownMenuShortcut",
+   "props": [],
+   "events": []
+  }
+ },
+ "context_menu": {
+  "WabiContextMenu": {
+   "selector": "wabiContextMenu",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": [
+    "selected"
+   ]
+  },
+  "WabiContextMenuTrigger": {
+   "selector": "wabiContextMenuTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiContextMenuItem": {
+   "selector": "wabiContextMenuItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "selected"
+   ]
+  },
+  "WabiContextMenuCheckboxItem": {
+   "selector": "wabiContextMenuCheckboxItem",
+   "props": [
+    {
+     "name": "checked",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiContextMenuRadioGroup": {
+   "selector": "wabiContextMenuRadioGroup",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "model": true
+    }
+   ],
+   "events": []
+  },
+  "WabiContextMenuRadioItem": {
+   "selector": "wabiContextMenuRadioItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiContextMenuSub": {
+   "selector": "wabiContextMenuSub",
+   "props": [],
+   "events": []
+  },
+  "WabiContextMenuSubTrigger": {
+   "selector": "wabiContextMenuSubTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiContextMenuContent": {
+   "selector": "wabiContextMenuContent",
+   "props": [],
+   "events": []
+  },
+  "WabiContextMenuSubContent": {
+   "selector": "wabiContextMenuSubContent",
+   "props": [],
+   "events": []
+  },
+  "WabiContextMenuLabel": {
+   "selector": "wabiContextMenuLabel",
+   "props": [],
+   "events": []
+  },
+  "WabiContextMenuSeparator": {
+   "selector": "wabiContextMenuSeparator",
+   "props": [],
+   "events": []
+  },
+  "WabiContextMenuShortcut": {
+   "selector": "wabiContextMenuShortcut",
+   "props": [],
+   "events": []
+  }
+ },
+ "navigation_menu": {
+  "WabiNavigationMenu": {
+   "selector": "wabiNavigationMenu",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    }
+   ],
+   "events": [
+    "openChange"
+   ]
+  },
+  "WabiNavigationMenuList": {
+   "selector": "wabiNavigationMenuList",
+   "props": [],
+   "events": []
+  },
+  "WabiNavigationMenuItem": {
+   "selector": "wabiNavigationMenuItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "WabiNavigationMenuTrigger": {
+   "selector": "wabiNavigationMenuTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiNavigationMenuContent": {
+   "selector": "wabiNavigationMenuContent",
+   "props": [],
+   "events": []
+  },
+  "WabiNavigationMenuLink": {
+   "selector": "a[wabiNavigationMenuLink]",
+   "props": [],
+   "events": []
+  }
+ },
+ "number_input": {
+  "WabiNumberInput": {
+   "selector": "wabiNumberInput",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "number | null",
+     "default": "null",
+     "model": true
+    },
+    {
+     "name": "min",
+     "type": "number"
+    },
+    {
+     "name": "max",
+     "type": "number"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "precision",
+     "type": "number"
+    },
+    {
+     "name": "format",
+     "type": "'decimal' | 'currency' | 'percent'",
+     "default": "'decimal'"
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "default": "'USD'"
+    },
+    {
+     "name": "locale",
+     "type": "string"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg'",
+     "default": "'md'"
+    },
+    {
+     "name": "allowMouseWheel",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "placeholder",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "input_otp": {
+  "WabiInputOTP": {
+   "selector": "wabiInputOTP",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "model": true
+    },
+    {
+     "name": "length",
+     "type": "number",
+     "default": "6"
+    },
+    {
+     "name": "type",
+     "type": "'numeric' | 'alphanumeric' | 'alphabetic'",
+     "default": "'numeric'"
+    },
+    {
+     "name": "mask",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "otp",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "default": "'○'"
+    },
+    {
+     "name": "invalid",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "required",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "completed"
+   ]
+  }
+ },
+ "pagination": {
+  "WabiPagination": {
+   "selector": "wabiPagination",
+   "props": [],
+   "events": []
+  },
+  "WabiPaginationContent": {
+   "selector": "wabiPaginationContent",
+   "props": [],
+   "events": []
+  },
+  "WabiPaginationItem": {
+   "selector": "wabiPaginationItem",
+   "props": [],
+   "events": []
+  },
+  "WabiPaginationLink": {
+   "selector": "wabiPaginationLink",
+   "props": [
+    {
+     "name": "active",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiPaginationPrevious": {
+   "selector": "wabiPaginationPrevious",
+   "props": [],
+   "events": []
+  },
+  "WabiPaginationNext": {
+   "selector": "wabiPaginationNext",
+   "props": [],
+   "events": []
+  },
+  "WabiPaginationEllipsis": {
+   "selector": "wabiPaginationEllipsis",
+   "props": [],
+   "events": []
+  }
+ },
+ "popover": {
+  "WabiPopover": {
+   "selector": "wabiPopover",
+   "props": [
+    {
+     "name": "modal",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "WabiPopoverTrigger": {
+   "selector": "wabiPopoverTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiPopoverContent": {
+   "selector": "wabiPopoverContent",
+   "props": [],
+   "events": []
+  },
+  "WabiPopoverClose": {
+   "selector": "wabiPopoverClose",
+   "props": [
+    {
+     "name": "appearance",
+     "type": "'primary' | 'destructive' | 'secondary' | 'outline' | 'ghost' | 'link'"
+    },
+    {
+     "name": "size",
+     "type": "'md' | 'sm' | 'lg' | 'icon'"
+    }
+   ],
+   "events": []
+  }
+ },
+ "tooltip": {
+  "WabiTooltip": {
+   "selector": "wabiTooltip",
+   "props": [
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "openDelay",
+     "type": "number",
+     "default": "700"
+    },
+    {
+     "name": "closeDelay",
+     "type": "number",
+     "default": "300"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "WabiTooltipTrigger": {
+   "selector": "wabiTooltipTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiTooltipContent": {
+   "selector": "wabiTooltipContent",
+   "props": [],
+   "events": []
+  }
+ },
+ "hover_card": {
+  "WabiHoverCard": {
+   "selector": "wabiHoverCard",
+   "props": [
+    {
+     "name": "openDelay",
+     "type": "number",
+     "default": "700"
+    },
+    {
+     "name": "closeDelay",
+     "type": "number",
+     "default": "300"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "WabiHoverCardTrigger": {
+   "selector": "wabiHoverCardTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiHoverCardContent": {
+   "selector": "wabiHoverCardContent",
+   "props": [],
+   "events": []
+  }
+ },
+ "progress": {
+  "WabiProgress": {
+   "selector": "wabiProgress",
+   "props": [
+    {
+     "name": "value",
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "default": "100"
+    }
+   ],
+   "events": []
+  }
+ },
+ "radio_group": {
+  "WabiRadioGroup": {
+   "selector": "wabiRadioGroup",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "model": true
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiRadioGroupItem": {
+   "selector": "label[wabiRadioGroupItem]",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "rating_group": {
+  "WabiRatingGroupItem": {
+   "selector": "wabiRatingGroupItem",
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "WabiRatingGroupControl": {
+   "selector": "wabiRatingGroupControl",
+   "props": [],
+   "events": []
+  },
+  "WabiRatingGroupLabel": {
+   "selector": "wabiRatingGroupLabel",
+   "props": [],
+   "events": []
+  },
+  "WabiRatingGroup": {
+   "selector": "wabiRatingGroup",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "default": "0",
+     "model": true
+    },
+    {
+     "name": "count",
+     "type": "number",
+     "default": "5"
+    },
+    {
+     "name": "allowHalf",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "readOnly",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "select": {
+  "WabiSelect": {
+   "selector": "wabiSelect",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "items",
+     "type": "readonly SelectOption[]",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "model": true
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "default": "'Select an option'"
+    },
+    {
+     "name": "portal",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiSelectTrigger": {
+   "selector": "wabiSelectTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiSelectValue": {
+   "selector": "wabiSelectValue",
+   "props": [],
+   "events": []
+  },
+  "WabiSelectContent": {
+   "selector": "wabiSelectContent",
+   "props": [],
+   "events": []
+  },
+  "WabiSelectItem": {
+   "selector": "wabiSelectItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "WabiSelectLabel": {
+   "selector": "wabiSelectLabel",
+   "props": [],
+   "events": []
+  }
+ },
+ "separator": {
+  "WabiSeparator": {
+   "selector": "wabiSeparator",
+   "props": [
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "decorative",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  }
+ },
+ "sidebar": {
+  "WabiSidebarProvider": {
+   "selector": "wabiSidebarProvider",
+   "props": [
+    {
+     "name": "variant",
+     "type": "'sidebar' | 'floating' | 'inset'",
+     "default": "'sidebar'"
+    },
+    {
+     "name": "collapsed",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "persistKey",
+     "type": "string",
+     "default": "'wabi-sidebar'"
+    }
+   ],
+   "events": []
+  },
+  "WabiSidebar": {
+   "selector": "wabiSidebar",
+   "props": [
+    {
+     "name": "side",
+     "type": "'right' | 'left'",
+     "default": "'left'"
+    }
+   ],
+   "events": []
+  },
+  "WabiSidebarTrigger": {
+   "selector": "wabiSidebarTrigger",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarRail": {
+   "selector": "wabiSidebarRail",
+   "props": [
+    {
+     "name": "side",
+     "type": "'right' | 'left'",
+     "default": "'left'"
+    }
+   ],
+   "events": []
+  },
+  "WabiSidebarHeader": {
+   "selector": "wabiSidebarHeader",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarContent": {
+   "selector": "wabiSidebarContent",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarFooter": {
+   "selector": "wabiSidebarFooter",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarInset": {
+   "selector": "wabiSidebarInset",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarInput": {
+   "selector": "input[wabiSidebarInput]",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarGroup": {
+   "selector": "wabiSidebarGroup",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarCollapsibleGroup": {
+   "selector": "details[wabiSidebarCollapsibleGroup]",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "WabiSidebarGroupLabel": {
+   "selector": "wabiSidebarGroupLabel",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarMenu": {
+   "selector": "wabiSidebarMenu",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarMenuItem": {
+   "selector": "wabiSidebarMenuItem",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarMenuButton": {
+   "selector": "wabiSidebarMenuButton",
+   "props": [
+    {
+     "name": "active",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "tooltip",
+     "type": "string"
+    }
+   ],
+   "events": []
+  },
+  "WabiSidebarMenuAction": {
+   "selector": "wabiSidebarMenuAction",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarMenuBadge": {
+   "selector": "wabiSidebarMenuBadge",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarMenuSkeleton": {
+   "selector": "wabiSidebarMenuSkeleton",
+   "props": [
+    {
+     "name": "showIcon",
+     "type": "boolean",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "WabiSidebarMenuCollapsible": {
+   "selector": "details[wabiSidebarMenuCollapsible]",
+   "props": [
+    {
+     "name": "label",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "open",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiSidebarMenuSub": {
+   "selector": "wabiSidebarMenuSub",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarMenuSubItem": {
+   "selector": "wabiSidebarMenuSubItem",
+   "props": [],
+   "events": []
+  },
+  "WabiSidebarMenuSubButton": {
+   "selector": "wabiSidebarMenuSubButton",
+   "props": [
+    {
+     "name": "active",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "skeleton": {
+  "WabiSkeleton": {
+   "selector": "wabiSkeleton",
+   "props": [],
+   "events": []
+  }
+ },
+ "slider": {
+  "WabiSlider": {
+   "selector": "wabiSlider",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "number | number[]",
+     "default": "0",
+     "model": true
+    },
+    {
+     "name": "min",
+     "type": "number",
+     "default": "0"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "default": "100"
+    },
+    {
+     "name": "step",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiSliderLabel": {
+   "selector": "wabiSliderLabel",
+   "props": [],
+   "events": []
+  },
+  "WabiSliderControl": {
+   "selector": "wabiSliderControl",
+   "props": [
+    {
+     "name": "marks",
+     "type": "(number | { value: number; label?: string | undefined; })[]",
+     "default": "[]"
+    }
+   ],
+   "events": []
+  },
+  "WabiSliderTrack": {
+   "selector": "wabiSliderTrack",
+   "props": [],
+   "events": []
+  },
+  "WabiSliderRange": {
+   "selector": "wabiSliderRange",
+   "props": [],
+   "events": []
+  },
+  "WabiSliderThumb": {
+   "selector": "wabiSliderThumb",
+   "props": [
+    {
+     "name": "index",
+     "type": "number",
+     "default": "0"
+    }
+   ],
+   "events": []
+  }
+ },
+ "splitter": {
+  "WabiSplitter": {
+   "selector": "wabiSplitter",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "panels",
+     "type": "PanelData[]",
+     "required": true
+    },
+    {
+     "name": "orientation",
+     "type": "'horizontal' | 'vertical'",
+     "default": "'horizontal'"
+    },
+    {
+     "name": "size",
+     "type": "number[]",
+     "default": "[]",
+     "model": true
+    }
+   ],
+   "events": []
+  },
+  "WabiSplitterPanel": {
+   "selector": "wabiSplitterPanel",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "WabiSplitterResizeTrigger": {
+   "selector": "wabiSplitterResizeTrigger",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "table": {
+  "WabiTableContainer": {
+   "selector": "wabiTableContainer",
+   "props": [],
+   "events": []
+  },
+  "WabiTable": {
+   "selector": "wabiTable",
+   "props": [],
+   "events": []
+  },
+  "WabiTableHeader": {
+   "selector": "wabiTableHeader",
+   "props": [],
+   "events": []
+  },
+  "WabiTableBody": {
+   "selector": "wabiTableBody",
+   "props": [],
+   "events": []
+  },
+  "WabiTableFooter": {
+   "selector": "wabiTableFooter",
+   "props": [],
+   "events": []
+  },
+  "WabiTableRow": {
+   "selector": "wabiTableRow",
+   "props": [
+    {
+     "name": "selected",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiTableHead": {
+   "selector": "wabiTableHead",
+   "props": [],
+   "events": []
+  },
+  "WabiTableCell": {
+   "selector": "wabiTableCell",
+   "props": [],
+   "events": []
+  },
+  "WabiTableCaption": {
+   "selector": "wabiTableCaption",
+   "props": [],
+   "events": []
+  }
+ },
+ "tabs": {
+  "WabiTabs": {
+   "selector": "wabiTabs",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "model": true
+    },
+    {
+     "name": "variant",
+     "type": "'standard' | 'pill' | 'underline'",
+     "default": "'standard'"
+    },
+    {
+     "name": "activationMode",
+     "type": "'automatic' | 'manual'",
+     "default": "'automatic'"
+    }
+   ],
+   "events": []
+  },
+  "WabiTabsList": {
+   "selector": "wabiTabsList",
+   "props": [],
+   "events": []
+  },
+  "WabiTabsTrigger": {
+   "selector": "wabiTabsTrigger",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiTabsContent": {
+   "selector": "wabiTabsContent",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "tags_input": {
+  "WabiTagsInputInput": {
+   "selector": "input[wabiTagsInputInput]",
+   "props": [],
+   "events": []
+  },
+  "WabiTagsInputControl": {
+   "selector": "wabiTagsInputControl",
+   "props": [],
+   "events": []
+  },
+  "WabiTagsInputLabel": {
+   "selector": "wabiTagsInputLabel",
+   "props": [],
+   "events": []
+  },
+  "WabiTagsInputError": {
+   "selector": "wabiTagsInputError",
+   "props": [],
+   "events": []
+  },
+  "WabiTagsInput": {
+   "selector": "wabiTagsInput",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "default": "[]",
+     "model": true
+    },
+    {
+     "name": "max",
+     "type": "number"
+    },
+    {
+     "name": "editable",
+     "type": "boolean",
+     "default": "true"
+    },
+    {
+     "name": "placeholder",
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "toast": {
+  "WabiToaster": {
+   "selector": "wabiToaster",
+   "props": [
+    {
+     "name": "id",
+     "type": "string",
+     "default": "'wabi-toaster'"
+    },
+    {
+     "name": "placement",
+     "type": "'top_left' | 'top_center' | 'top_right' | 'bottom_left' | 'bottom_center' | 'bottom_right'",
+     "default": "'top_right'"
+    },
+    {
+     "name": "visibleCount",
+     "type": "number",
+     "default": "3"
+    },
+    {
+     "name": "gap",
+     "type": "number",
+     "default": "14"
+    }
+   ],
+   "events": []
+  }
+ },
+ "toggle": {
+  "WabiToggle": {
+   "selector": "button[wabiToggle]",
+   "props": [
+    {
+     "name": "pressed",
+     "type": "boolean",
+     "default": "false",
+     "model": true
+    },
+    {
+     "name": "appearance",
+     "type": "'default' | 'outline'"
+    },
+    {
+     "name": "size",
+     "type": "'default' | 'sm' | 'lg'"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "toggle_group": {
+  "WabiToggleGroup": {
+   "selector": "wabiToggleGroup",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "type": "string[]",
+     "default": "[]",
+     "model": true
+    },
+    {
+     "name": "multiple",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "string"
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "WabiToggleGroupItem": {
+   "selector": "wabiToggleGroupItem",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "tree_view": {
+  "WabiTreeView": {
+   "selector": "wabiTreeView",
+   "props": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "items",
+     "type": "TreeNode[]",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "string"
+    },
+    {
+     "name": "selectionMode",
+     "type": "'single' | 'multiple'",
+     "default": "'single'"
+    },
+    {
+     "name": "withCheckboxes",
+     "type": "boolean",
+     "default": "false"
+    },
+    {
+     "name": "expanded",
+     "type": "string[]",
+     "default": "[]",
+     "model": true
+    },
+    {
+     "name": "selected",
+     "type": "string[]",
+     "default": "[]",
+     "model": true
+    },
+    {
+     "name": "checked",
+     "type": "string[]",
+     "default": "[]",
+     "model": true
+    }
+   ],
+   "events": []
+  }
+ }
+}

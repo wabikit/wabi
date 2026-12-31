@@ -56,5 +56,6 @@ All 49 components are here. It needs Angular 22 and Tailwind CSS 4.
 pnpm install
 pnpm dev         # playground at http://localhost:5189
 pnpm typecheck && pnpm test:e2e && pnpm build
+pnpm examples    # rebuild the examples and tables of the docs site
 pnpm sync        # after core/recipes changes, see core/README.md in the repository
 ```
