@@ -25,3 +25,12 @@ export const open = async (page: Page, name: string) => {
   await expect(page.getByRole("heading", { name: "Wabi for Vue" })).toBeVisible()
   return problems
 }
+
+/** What a click in the middle of a closed overlay would hit is the page, not the overlay. */
+export const expectClickThrough = async (overlay: Locator) => {
+  const part = await overlay.evaluate((el) => {
+    const { x, y, width, height } = el.getBoundingClientRect()
+    return document.elementFromPoint(x + width / 2, y + height / 2)?.getAttribute("data-part")
+  })
+  expect(part).not.toBe("positioner")
+}

@@ -4,7 +4,7 @@ import { computed, h, ref, type ComputedRef, type PropType } from "vue"
 import { recipes } from "../generated/recipes"
 import { createContext } from "../lib/context"
 import { checkIcon, chevronDown } from "../lib/icons"
-import { usePortal, visibility } from "../lib/overlay"
+import { positionerAttrs, usePortal, visibility } from "../lib/overlay"
 import { mergeAttrs, part } from "../lib/part"
 import { portalProp, useZag } from "../lib/zag"
 
@@ -103,7 +103,7 @@ export const ComboboxContent = part("ComboboxContent", "ul", {
       // Nothing to show while no item matches.
       attrs: { ...api.value.getContentProps(), ...visibility(api.value.open && api.value.collection.size > 0) },
       children: slot() ?? api.value.collection.items.map((item) => h(ComboboxItem, { key: item.value, value: item.value })),
-      wrap: (el) => teleport(h("div", mergeAttrs(api.value.getPositionerProps(), { class: r.positioner.base }), [el])),
+      wrap: (el) => teleport(h("div", positionerAttrs(api.value, r.positioner), [el])),
     })
   },
 })

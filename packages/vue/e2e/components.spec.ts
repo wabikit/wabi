@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { expectClosed, open, violations } from "./helpers"
+import { expectClickThrough, expectClosed, open, violations } from "./helpers"
 
 let problems: string[] = []
 test.beforeEach(async ({ page }) => { problems = await open(page, "home") })
@@ -75,6 +75,7 @@ test("select works with the keyboard, skips disabled items and submits", async (
   await expect(page.getByRole("option", { name: "Cherry" })).toHaveAttribute("data-highlighted", "")
   await page.keyboard.press("Enter")
   await expect(trigger).toHaveText("Cherry")
+  await expectClickThrough(page.locator("[role=listbox]"))
   await expect(trigger).toBeFocused()
   await page.getByRole("button", { name: "Submit" }).click()
   await expect(page.getByTestId("submitted")).toHaveText('[["fruit","cherry"]]')

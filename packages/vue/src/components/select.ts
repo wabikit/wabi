@@ -4,7 +4,7 @@ import { computed, h, ref, watchEffect, type ComputedRef, type PropType, type Re
 import { recipes } from "../generated/recipes"
 import { createContext } from "../lib/context"
 import { checkIcon, chevronDown } from "../lib/icons"
-import { usePortal, visibility } from "../lib/overlay"
+import { positionerAttrs, usePortal, visibility } from "../lib/overlay"
 import { mergeAttrs, part } from "../lib/part"
 import { portalProp, useZag } from "../lib/zag"
 
@@ -94,7 +94,7 @@ export const SelectContent = part("SelectContent", "div", {
       // The parent is the listbox and holds focus. A focusable <ul> with list
       // semantics in between would cut the options off from it.
       children: [h("ul", { "data-scope": "select", "data-part": "list", role: "presentation", class: r.list.base }, slot() as any)],
-      wrap: (el) => teleport(h("div", mergeAttrs(api.value.getPositionerProps(), { class: r.positioner.base }), [el])),
+      wrap: (el) => teleport(h("div", positionerAttrs(api.value, r.positioner), [el])),
     })
   },
 })

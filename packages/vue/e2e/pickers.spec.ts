@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { expectClosed, open, violations } from "./helpers"
+import { expectClickThrough, expectClosed, open, violations } from "./helpers"
 
 let problems: string[] = []
 test.beforeEach(async ({ page }) => { problems = await open(page, "pickers") })
@@ -24,6 +24,7 @@ test("combobox filters, selects with the keyboard and submits", async ({ page })
   await page.keyboard.press("Enter")
   await expect(input).toHaveValue("Costa Rica")
   await expectClosed(page.getByRole("listbox"))
+  await expectClickThrough(page.getByRole("listbox"))
   expect((await submit(page))[0]).toEqual(["country", "cr"])
   await page.getByRole("button", { name: "Toggle options" }).click()
   await expect(page.getByRole("option")).toHaveCount(4)

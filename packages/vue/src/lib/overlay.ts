@@ -16,6 +16,13 @@ export function usePortal(enabled: () => boolean) {
  */
 export const visibility = (open: boolean) => ({ hidden: false, inert: !open, "data-state": open ? "open" : "closed" })
 
+/**
+ * Positioner of a select or combobox. Unlike the other machines, theirs leave it
+ * clickable when closed, and it would swallow clicks meant for what it covers.
+ */
+export const positionerAttrs = (api: { open: boolean; getPositionerProps: () => object }, recipe: Recipe) =>
+  mergeAttrs(api.getPositionerProps(), { class: recipe.base, style: api.open ? undefined : { pointerEvents: "none" } })
+
 interface PopupContext {
   api: { value: { open: boolean; getPositionerProps: () => object; getContentProps: () => object } }
   portal: { value: boolean }
