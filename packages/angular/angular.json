@@ -61,6 +61,7 @@
             "compilationMode": "partial",
             "allowedNonPeerDependencies": [
               "^@zag-js/",
+              "^@internationalized/date$",
               "^tailwind-merge$"
             ]
           }

@@ -20,14 +20,14 @@ export abstract class DialogRoot extends OverlayRoot {
 }
 
 @Directive()
-abstract class DialogPart extends Part {
+export abstract class DialogPart extends Part {
   private readonly root = injectRoot(DialogRoot, "wabiDialog, wabiAlertDialog or wabiDrawer")
   protected abstract get(api: dialog.Api<PropTypes>): object
   protected override attrs() { return this.get(this.root.api()) }
 }
 
 @Directive()
-abstract class DialogOverlay extends Overlay {
+export abstract class DialogOverlay extends Overlay {
   protected readonly root = injectRoot(DialogRoot, "wabiDialog, wabiAlertDialog or wabiDrawer")
   protected role() { return "dialog" }
   protected portal() { return this.root.portal() }

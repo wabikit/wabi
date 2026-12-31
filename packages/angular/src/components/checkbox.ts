@@ -1,4 +1,5 @@
 import * as checkbox from "@zag-js/checkbox"
+import * as zagSwitch from "@zag-js/switch"
 import { afterNextRender, booleanAttribute, ChangeDetectionStrategy, Component, computed, Directive, type ElementRef, input, model, signal, viewChild } from "@angular/core"
 import { recipes } from "../generated/recipes"
 import { cn } from "../lib/cn"
@@ -11,7 +12,8 @@ const r = recipes.checkbox
 
 /** A box and its label in one <label>. Classes and aria-label go to the control. */
 @Directive({ host: { "[attr.aria-label]": "null", "[attr.id]": "null" } })
-export abstract class BoxControl<T> extends Control<T> {
+export abstract class BoxControl extends Control<boolean> {
+  protected readonly empty = false
   /** The id of the input, for a separate <label for>. */
   readonly id = input<string>()
   readonly required = input(false, { transform: booleanAttribute })
@@ -49,16 +51,20 @@ export abstract class BoxControl<T> extends Control<T> {
     <span #label [wabiSpread]="api().getLabelProps()" [class]="labelClass" [hidden]="!hasLabel()"><ng-content /></span>
   `,
 })
-export class WabiCheckbox extends BoxControl<boolean | "indeterminate"> {
-  readonly checked = model<boolean | "indeterminate">(false)
+export class WabiCheckbox extends BoxControl {
+  readonly checked = model(false)
+  /** Neither on nor off, until the next click. Use [(indeterminate)]. */
+  readonly indeterminate = model(false)
   readonly value = input("1")
 
-  protected readonly empty = false
   protected readonly api = injectZag(checkbox.machine, checkbox.connect, () => ({
     ids: this.id() ? { hiddenInput: this.id() } : undefined,
     name: this.name(), value: this.value(), disabled: this.isDisabled(), required: this.required(),
-    checked: this.checked(),
-    onCheckedChange: ({ checked }) => this.change(checked === true),
+    checked: this.indeterminate() ? "indeterminate" as const : this.checked(),
+    onCheckedChange: ({ checked }) => {
+      this.indeterminate.set(false)
+      this.change(checked === true)
+    },
   })).api
   protected readonly inputProps = computed(() => ({ ...this.api().getHiddenInputProps(), indeterminate: this.api().indeterminate, ...this.naming() }))
   protected readonly box = computed(() => cn(r.root.base, this.class()))
@@ -66,5 +72,36 @@ export class WabiCheckbox extends BoxControl<boolean | "indeterminate"> {
 
   protected override model() { return this.checked }
   protected override recipe() { return r.wrapper }
+  protected override attrs() { return this.api().getRootProps() }
+}
+
+const w = recipes.switch
+
+/** Use [(checked)] or a form. Label it like wabiCheckbox. */
+@Component({
+  selector: "label[wabiSwitch]",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Spread],
+  providers: [accessor(() => WabiSwitch)],
+  template: `
+    <input [wabiSpread]="inputProps()" />
+    <span [wabiSpread]="api().getControlProps()" [class]="track()"><span [wabiSpread]="api().getThumbProps()" [class]="thumb"></span></span>
+    <span #label [wabiSpread]="api().getLabelProps()" [class]="labelClass" [hidden]="!hasLabel()"><ng-content /></span>
+  `,
+})
+export class WabiSwitch extends BoxControl {
+  readonly checked = model(false)
+  protected readonly api = injectZag(zagSwitch.machine, zagSwitch.connect, () => ({
+    ids: this.id() ? { hiddenInput: this.id() } : undefined,
+    name: this.name(), disabled: this.isDisabled(), required: this.required(), checked: this.checked(),
+    onCheckedChange: ({ checked }) => this.change(checked),
+  })).api
+  protected readonly inputProps = computed(() => ({ ...this.api().getHiddenInputProps(), role: "switch", ...this.naming() }))
+  protected readonly track = computed(() => cn(w.root.base, this.class()))
+  protected readonly thumb = w.thumb.base
+  protected readonly labelClass = w.label.base
+
+  protected override model() { return this.checked }
+  protected override recipe() { return w.wrapper }
   protected override attrs() { return this.api().getRootProps() }
 }

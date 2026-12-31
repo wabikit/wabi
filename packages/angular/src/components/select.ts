@@ -32,21 +32,21 @@ export interface SelectOption { value: string; label: string; disabled?: boolean
     <ng-content />
   `,
 })
-export class WabiSelect extends Control<string> {
+export class WabiSelect<T extends string = string> extends Control<T> {
   readonly id = input<string>()
   readonly items = input.required<readonly SelectOption[]>()
-  readonly value = model("")
+  readonly value = model<T>("" as T)
   readonly placeholder = input("Select an option")
   /** Moves the content under <body>. Read once, when the content first renders. */
   readonly portal = input(true, { transform: booleanAttribute })
 
-  protected readonly empty = ""
+  protected readonly empty = "" as T
   private readonly collection = computed(() => select.collection({ items: this.items() }))
   /** @internal */
   readonly api = injectZag(select.machine, select.connect<any, SelectOption>, () => ({
     id: this.id(), collection: this.collection(), name: this.name(), disabled: this.isDisabled(),
     value: this.value() ? [this.value()] : [],
-    onValueChange: ({ value }: { value: string[] }) => this.change(value[0] ?? ""),
+    onValueChange: ({ value }: { value: string[] }) => this.change((value[0] ?? "") as T),
   })).api
   /** @internal The trigger's aria-label, reused to name the listbox. */
   readonly label = signal<string | undefined>(undefined)

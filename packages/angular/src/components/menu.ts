@@ -86,9 +86,9 @@ abstract class CheckboxItem extends MenuOption {
 }
 
 @Directive({ host: { role: "group" } })
-export abstract class MenuRadioGroup extends Part {
+export abstract class MenuRadioGroup<T extends string = string> extends Part {
   /** Use [(value)] with the value of the chosen item. */
-  readonly value = model<string>()
+  readonly value = model<T>("" as T)
 }
 
 @Directive()
@@ -163,7 +163,7 @@ export class WabiDropdownMenuCheckboxItem extends CheckboxItem {
   protected override recipe() { return d.checkbox_item }
 }
 @Directive({ selector: "[wabiDropdownMenuRadioGroup]", providers: [provideRoot(MenuRadioGroup, () => WabiDropdownMenuRadioGroup)] })
-export class WabiDropdownMenuRadioGroup extends MenuRadioGroup {}
+export class WabiDropdownMenuRadioGroup<T extends string = string> extends MenuRadioGroup<T> {}
 @Component({ selector: "[wabiDropdownMenuRadioItem]", changeDetection, imports: [Icon], template: `<span [hidden]="!isChecked()" [class]="indicator"><svg wabiIcon="dot" class="h-4 w-4"></svg></span><ng-content />` })
 export class WabiDropdownMenuRadioItem extends RadioItem {
   protected readonly indicator = d.item_indicator.base
@@ -222,7 +222,7 @@ export class WabiContextMenuCheckboxItem extends CheckboxItem {
   protected override recipe() { return c.checkbox_item }
 }
 @Directive({ selector: "[wabiContextMenuRadioGroup]", providers: [provideRoot(MenuRadioGroup, () => WabiContextMenuRadioGroup)] })
-export class WabiContextMenuRadioGroup extends MenuRadioGroup {}
+export class WabiContextMenuRadioGroup<T extends string = string> extends MenuRadioGroup<T> {}
 @Component({ selector: "[wabiContextMenuRadioItem]", changeDetection, imports: [Icon], template: `<span [hidden]="!isChecked()" [class]="indicator"><svg wabiIcon="dot" class="h-4 w-4"></svg></span><ng-content />` })
 export class WabiContextMenuRadioItem extends RadioItem {
   protected readonly indicator = c.item_indicator.base

@@ -1,5 +1,7 @@
 import { isPlatformBrowser } from "@angular/common"
-import { APP_ID, afterNextRender, computed, DestroyRef, effect, inject, Injectable, Injector, PLATFORM_ID, signal, untracked, type Signal } from "@angular/core"
+import {
+  APP_ID, afterNextRender, ApplicationRef, computed, DestroyRef, effect, ErrorHandler, inject, Injectable, Injector, PLATFORM_ID, signal, untracked, type Signal,
+} from "@angular/core"
 import {
   createScope, findTransition, getExitEnterStates, hasTag, INIT_STATE, MachineStatus, matchesState, resolveStateValue,
   type Machine, type MachineSchema, type Service,
@@ -19,6 +21,32 @@ export class IdGenerator {
   private readonly prefix = inject(APP_ID)
   private count = 0
   next = () => `wabi-${this.prefix}-${this.count++}`
+}
+
+/**
+ * Renders in a microtask once a machine changes. Angular would wait for a timer or
+ * a frame, and a key pressed before that would meet the previous render's handlers.
+ */
+@Injectable({ providedIn: "root" })
+class Renderer {
+  private readonly app = inject(ApplicationRef)
+  private readonly errors = inject(ErrorHandler)
+  private readonly inBrowser = isPlatformBrowser(inject(PLATFORM_ID))
+  private scheduled = false
+
+  schedule = () => {
+    if (this.scheduled || !this.inBrowser) return
+    this.scheduled = true
+    queueMicrotask(() => {
+      this.scheduled = false
+      if (this.app.destroyed) return
+      try {
+        this.app.tick()
+      } catch (error) {
+        this.errors.handleError(error)
+      }
+    })
+  }
 }
 
 export interface Zag<T extends MachineSchema, Api> {
@@ -60,6 +88,7 @@ function createService<T extends MachineSchema>(machine: Machine<T>, userProps: 
   const props = computed(() => machine.props?.({ props: compact(userProps() as any), scope: scope() } as any) ?? userProps())
   const prop = (key: string) => (props() as Attrs)[key]
   const flush = (fn: () => void) => { afterNextRender(fn, { injector }) }
+  const { schedule } = injector.get(Renderer)
   const inBrowser = isPlatformBrowser(injector.get(PLATFORM_ID))
   const track = (deps: (() => unknown)[], fn: () => void) => {
     // On the server the machine never starts and there is no document to act on.
@@ -80,7 +109,10 @@ function createService<T extends MachineSchema>(machine: Machine<T>, userProps: 
   }) ?? {}
   const ctx = {
     get: (key: string) => context[key]?.get(),
-    set: (key: string, value: unknown) => context[key]?.set(value),
+    set: (key: string, value: unknown) => {
+      context[key]?.set(value)
+      schedule()
+    },
     initial: (key: string) => context[key]?.initial,
     hash: (key: string) => context[key]?.hash(context[key]?.get()),
   }
@@ -163,6 +195,7 @@ function createService<T extends MachineSchema>(machine: Machine<T>, userProps: 
     if (target !== current) state.set(target)
     else if (chosen.reenter) state.invoke(current, current)
     else action(chosen.actions)
+    schedule()
   })
 
   machine.watch?.(params())
