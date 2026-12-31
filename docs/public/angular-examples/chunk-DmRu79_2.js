@@ -1,0 +1,1 @@
+import{t as $e}from"./chunk-Cj9kNVlO.js";import{Ot as mx,X as Zm,_ as Hn,a as D,ut as el}from"./chunk-DKHizUoT.js";var c=class e{wabiSpread=mx.required();constructor(){let t=$e(D(Hn).nativeElement);el(()=>t(this.wabiSpread()))}static ɵfac=function(s){return new(s||e)};static ɵdir=Zm({type:e,selectors:[[``,`wabiSpread`,``]],inputs:{wabiSpread:[1,`wabiSpread`]}})};export{c as t};

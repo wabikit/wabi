@@ -155,6 +155,8 @@ test("a toast can be swiped away", async ({ page }) => {
   await page.mouse.move(box.x + 60, box.y + 20)
   await page.mouse.up()
   await expect(toast).toHaveCount(1)
+  // Selected text would turn the next swipe into a native drag.
+  expect(await page.evaluate(() => String(getSelection()))).toBe("")
   await page.mouse.move(box.x + 20, box.y + 20)
   await page.mouse.down()
   await page.mouse.move(box.x + 140, box.y + 20, { steps: 4 })

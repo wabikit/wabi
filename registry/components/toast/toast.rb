@@ -12,7 +12,8 @@ module Components
     # visible, advanced stacking) is a v0.2 follow-up.
     class Toast < Wabi::Base
       variants do
-        base "pointer-events-auto w-full overflow-hidden rounded-md border border-input p-4 shadow-md " \
+        # select-none: dragging selected text would start a native drag and cancel the swipe.
+        base "pointer-events-auto w-full select-none overflow-hidden rounded-md border border-input p-4 shadow-md " \
              "transition-all duration-300 ease-out motion-reduce:transition-none motion-reduce:opacity-100 " \
              "data-[state=open]:opacity-100 data-[state=closed]:opacity-0"
 

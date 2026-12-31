@@ -1430,7 +1430,7 @@ export const recipes = {
       "defaults": {}
     },
     "root": {
-      "base": "pointer-events-auto w-full overflow-hidden rounded-md border border-input p-4 shadow-md transition-all duration-300 ease-out motion-reduce:transition-none motion-reduce:opacity-100 data-[state=open]:opacity-100 data-[state=closed]:opacity-0",
+      "base": "pointer-events-auto w-full select-none overflow-hidden rounded-md border border-input p-4 shadow-md transition-all duration-300 ease-out motion-reduce:transition-none motion-reduce:opacity-100 data-[state=open]:opacity-100 data-[state=closed]:opacity-0",
       "variants": {
         "appearance": {
           "info": "bg-background text-foreground",
