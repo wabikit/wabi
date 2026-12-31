@@ -1,0 +1,35 @@
+name: angular-ci
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "core/**"
+      - "packages/angular/**"
+      - "registry/themes/**"
+      - ".github/workflows/angular-ci.yml"
+  pull_request:
+    paths: *paths
+
+jobs:
+  angular:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: packages/angular
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: packages/angular/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+          cache-dependency-path: packages/angular/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm sync && git diff --exit-code src/generated
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e

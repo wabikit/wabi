@@ -1,0 +1,71 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "pnpm",
+    "analytics": false
+  },
+  "projects": {
+    "playground": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "playground",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "playground/main.ts",
+            "index": "playground/index.html",
+            "tsConfig": "tsconfig.json",
+            "styles": [
+              "playground/style.css"
+            ],
+            "outputPath": ".angular/playground",
+            "optimization": false,
+            "sourceMap": true
+          },
+          "configurations": {
+            "ssr": {
+              "browser": "playground/main.hydrate.ts",
+              "server": "playground/main.server.ts",
+              "outputMode": "server",
+              "ssr": {
+                "entry": "playground/server.ts"
+              }
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "playground:build"
+          },
+          "configurations": {
+            "ssr": {
+              "buildTarget": "playground:build:ssr"
+            }
+          }
+        }
+      }
+    },
+    "angular": {
+      "projectType": "library",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "tsconfig.lib.json",
+            "outputPath": "dist",
+            "compilationMode": "partial",
+            "allowedNonPeerDependencies": [
+              "^@zag-js/",
+              "^tailwind-merge$"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

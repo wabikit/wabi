@@ -1,0 +1,5 @@
+dist/
+.angular/
+test-results/
+playwright-report/
+*.tgz

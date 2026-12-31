@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "../../../registry/themes/_shared.css";
+@import "../../../registry/themes/default.css";
+@import "../../../registry/themes/rose.css";
+@source "../src";

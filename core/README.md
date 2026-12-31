@@ -13,5 +13,6 @@ After changing a component's classes in `registry/`:
 
 ```bash
 BUNDLE_GEMFILE=registry/Gemfile bundle exec ruby core/bin/extract
-cd packages/vue && pnpm sync
+(cd packages/vue && pnpm sync)
+(cd packages/angular && pnpm sync)
 ```
