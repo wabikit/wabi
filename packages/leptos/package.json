@@ -1,0 +1,35 @@
+{
+  "name": "wabikit-leptos-dev",
+  "private": true,
+  "description": "Builds the Zag.js bridge and runs the browser tests of the wabikit-leptos crate.",
+  "type": "module",
+  "packageManager": "pnpm@10.34.1",
+  "scripts": {
+    "sync": "node scripts/sync-core.mjs && cargo fmt && node scripts/build-css.mjs && node scripts/build-js.mjs",
+    "playground": "node scripts/build-playground.mjs",
+    "dev": "node scripts/build-playground.mjs && node scripts/serve.mjs dist/client 5191",
+    "test:e2e": "node scripts/build-playground.mjs && playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/node": "^4.3.5",
+    "@tailwindcss/oxide": "^4.3.5",
+    "@zag-js/checkbox": "1.41.2",
+    "@zag-js/dialog": "1.41.2",
+    "@zag-js/menu": "1.41.2",
+    "@zag-js/select": "1.41.2",
+    "@zag-js/switch": "1.41.2",
+    "@zag-js/types": "1.41.2",
+    "@zag-js/vanilla": "1.41.2",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@parcel/watcher"
+    ]
+  }
+}
