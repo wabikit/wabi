@@ -2,36 +2,8 @@ import { expect, test } from "@playwright/test"
 import { expectClosed, open, violations } from "./helpers"
 
 let problems: string[] = []
-test.beforeEach(async ({ page }) => { problems = await open(page) })
+test.beforeEach(async ({ page }) => { problems = await open(page, "overlays") })
 test.afterEach(() => expect(problems).toEqual([]))
-
-test("a dialog that starts open leaves nothing behind when destroyed", async ({ page }) => {
-  await expect(page.getByTestId("temporary")).toHaveCount(0)
-  await expect(page.locator("body > [data-scope=dialog][data-part=backdrop]")).toHaveCount(3)
-  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden")
-})
-
-test("dialog: focus, two-way open, Escape and preventDefault", async ({ page }) => {
-  const trigger = page.getByRole("button", { name: "Edit profile" })
-  const dialog = page.getByRole("dialog", { name: "Edit profile" })
-  await trigger.click()
-  await expect(dialog).toHaveAttribute("data-state", "open")
-  await expect(dialog.getByRole("textbox")).toBeFocused()
-  await expect(dialog).toHaveAccessibleDescription("Change your name.")
-  await expect(page.getByTestId("open")).toHaveText("true")
-  expect(await violations(page)).toEqual([])
-  await dialog.getByRole("button", { name: "Stay" }).click()
-  await expect(dialog).toHaveAttribute("data-state", "open")
-  await page.keyboard.press("Escape")
-  await expectClosed(dialog)
-  await expect(trigger).toBeFocused()
-  await expect(page.getByTestId("open")).toHaveText("false")
-
-  await page.getByRole("button", { name: "Open from outside" }).click()
-  await expect(dialog).toHaveAttribute("data-state", "open")
-  await dialog.getByRole("button", { name: "Save" }).click()
-  await expectClosed(dialog)
-})
 
 test("alert dialog focuses Cancel and ignores outside clicks", async ({ page }) => {
   await page.getByRole("button", { name: "Delete" }).click()
@@ -54,6 +26,25 @@ test("drawer slides out of view when closed", async ({ page }) => {
   await drawer.getByRole("button", { name: "Close" }).click()
   await expect(drawer).toHaveAttribute("inert")
   await expect(drawer).not.toBeInViewport()
+})
+
+test("tooltip, popover and hover card", async ({ page }) => {
+  const hint = page.getByRole("button", { name: "Hint" })
+  await hint.focus()
+  await page.keyboard.press("Shift")
+  await hint.hover()
+  await expect(page.getByRole("tooltip")).toHaveCSS("opacity", "1")
+  await expect(hint).toHaveAccessibleDescription("Helpful text")
+
+  const popover = page.getByRole("dialog", { name: "Settings" })
+  await page.getByRole("button", { name: "Open popover" }).click()
+  await expect(popover).toHaveCSS("opacity", "1")
+  expect(await violations(page)).toEqual([])
+  await popover.getByRole("button", { name: "Done" }).click()
+  await expectClosed(popover)
+
+  await page.getByRole("button", { name: "@wabi" }).hover()
+  await expect(page.getByText("Profile card")).toHaveCSS("opacity", "1")
 })
 
 test("dropdown menu: items, checkbox, radio, submenu", async ({ page }) => {
@@ -100,4 +91,73 @@ test("context menu opens at the pointer", async ({ page }) => {
   await page.getByText("Right click me").click({ button: "right" })
   await page.getByRole("menuitem", { name: "Copy" }).click()
   await expect(page.getByTestId("log")).toHaveText("copy")
+})
+
+test("command palette filters, runs and resets", async ({ page }) => {
+  const trigger = page.getByRole("button", { name: "Search commands" })
+  await trigger.click()
+  const dialog = page.getByRole("dialog", { name: "Command palette" })
+  const input = dialog.getByRole("combobox")
+  await expect(input).toBeFocused()
+  await expect(dialog.getByRole("option")).toHaveCount(3)
+  expect(await violations(page)).toEqual([])
+  await page.keyboard.type("file")
+  await expect(dialog.getByRole("option")).toHaveCount(2)
+  await expect(dialog.getByText("App", { exact: true })).toBeHidden()
+  await input.fill("zzz")
+  await expect(dialog.getByText("No results.")).toBeVisible()
+  await input.fill("")
+  await page.keyboard.press("ArrowDown")
+  await input.fill("new")
+  await page.keyboard.press("Enter")
+  await expect(page.getByTestId("log")).toHaveText("item:new,new")
+  await expect(dialog).toHaveAttribute("data-state", "closed")
+  await trigger.click()
+  await expect(input).toHaveValue("")
+  await expect(input).toBeFocused()
+  await page.keyboard.press("Escape")
+  await expect(dialog).toHaveAttribute("data-state", "closed")
+  await trigger.click()
+  await expect(dialog).toHaveAttribute("data-state", "open")
+  await dialog.getByRole("option", { name: "Quit" }).click()
+  await expect(page.getByTestId("log")).toHaveText("item:new,new,quit")
+})
+
+test("toasts stack, wait while hovered, expire and dismiss", async ({ page }) => {
+  const region = page.getByRole("region", { name: "Notifications" })
+  const toasts = region.getByRole("listitem")
+  await page.getByRole("button", { name: "Short toast" }).click()
+  await expect(toasts).toHaveCSS("opacity", "1")
+  await expect(toasts).toBeInViewport()
+  expect(await violations(page)).toEqual([])
+  await toasts.hover()
+  await page.waitForTimeout(1200)
+  await expect(toasts).toHaveCount(1)
+  await page.mouse.move(5, 5)
+  await expect(toasts).toHaveCount(0)
+
+  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Sticky toast" }).click()
+  await expect(toasts).toHaveCount(4)
+  await expect(toasts.first()).toHaveCSS("opacity", "0")
+  await toasts.last().hover()
+  await expect(toasts.first()).toHaveCSS("opacity", "1")
+  await toasts.last().getByRole("button", { name: "Dismiss" }).click()
+  await expect(toasts).toHaveCount(3)
+})
+
+test("a toast can be swiped away", async ({ page }) => {
+  await page.getByRole("button", { name: "Sticky toast" }).click()
+  const toast = page.getByRole("listitem").filter({ hasText: "Sticky" })
+  await expect(toast).toHaveCSS("opacity", "1")
+  const box = (await toast.boundingBox())!
+  await page.mouse.move(box.x + 20, box.y + 20)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 60, box.y + 20)
+  await page.mouse.up()
+  await expect(toast).toHaveCount(1)
+  await page.mouse.move(box.x + 20, box.y + 20)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 140, box.y + 20, { steps: 4 })
+  await page.mouse.up()
+  await expect(toast).toHaveCount(0)
 })

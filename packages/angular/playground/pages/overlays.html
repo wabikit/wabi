@@ -1,0 +1,58 @@
+<div class="flex flex-wrap items-start gap-4">
+  <div wabiAlertDialog>
+    <button wabiAlertDialogTrigger wabiButton appearance="destructive">Delete</button>
+    <div wabiAlertDialogContent>
+      <div wabiAlertDialogHeader><h2 wabiAlertDialogTitle>Are you sure?</h2><p wabiAlertDialogDescription>No way back.</p></div>
+      <div wabiAlertDialogFooter><button wabiAlertDialogCancel>Cancel</button><button wabiAlertDialogAction>Continue</button></div>
+    </div>
+  </div>
+  <div wabiDrawer>
+    <button wabiDrawerTrigger wabiButton appearance="outline">Open drawer</button>
+    <div wabiDrawerContent side="left"><h2 wabiDrawerTitle>Filters</h2><p wabiDrawerDescription>Narrow it down.</p><button wabiDrawerClose>×</button></div>
+  </div>
+  <div wabiTooltip [openDelay]="0"><button wabiTooltipTrigger wabiButton appearance="outline">Hint</button><div wabiTooltipContent>Helpful text</div></div>
+  <div wabiPopover>
+    <button wabiPopoverTrigger wabiButton appearance="outline">Open popover</button>
+    <div wabiPopoverContent aria-label="Settings">Popover body <button wabiPopoverClose>Done</button></div>
+  </div>
+  <div wabiHoverCard [openDelay]="0"><button wabiHoverCardTrigger>&#64;wabi</button><div wabiHoverCardContent>Profile card</div></div>
+  <div wabiDropdownMenu (selected)="add($event)">
+    <button wabiDropdownMenuTrigger wabiButton appearance="outline">Open menu</button>
+    <div wabiDropdownMenuContent>
+      <div wabiDropdownMenuLabel>Actions</div>
+      <div wabiDropdownMenuItem value="edit" (selected)="add('item:edit')">Edit <span wabiDropdownMenuShortcut>⌘E</span></div>
+      <div wabiDropdownMenuItem value="nope" disabled>Disabled</div>
+      <div wabiDropdownMenuSeparator></div>
+      <div wabiDropdownMenuCheckboxItem [(checked)]="grid" value="grid">Show grid</div>
+      <div wabiDropdownMenuRadioGroup [(value)]="theme" aria-label="Theme">
+        <div wabiDropdownMenuRadioItem value="light">Light</div><div wabiDropdownMenuRadioItem value="dark">Dark mode</div>
+      </div>
+      <div wabiDropdownMenuSub>
+        <div wabiDropdownMenuSubTrigger>Share</div>
+        <div wabiDropdownMenuSubContent><div wabiDropdownMenuItem value="mail" (selected)="add('item:mail')">Email</div></div>
+      </div>
+    </div>
+  </div>
+  <div wabiContextMenu (selected)="add($event)">
+    <button wabiContextMenuTrigger class="rounded-md border border-dashed p-4 text-sm">Right click me</button>
+    <div wabiContextMenuContent><div wabiContextMenuItem value="copy">Copy</div></div>
+  </div>
+  <div wabiCommand>
+    <button wabiCommandTrigger>Search commands</button>
+    <div wabiCommandDialog (selected)="add($event)">
+      <input wabiCommandInput />
+      <div wabiCommandEmpty>No results.</div>
+      <div wabiCommandList>
+        <div wabiCommandGroup heading="Files">
+          <div wabiCommandItem value="new" shortcut="⌘N" (selected)="add('item:new')">New file</div><div wabiCommandItem value="open">Open file</div>
+        </div>
+        <div wabiCommandGroup heading="App"><div wabiCommandItem value="quit">Quit</div></div>
+      </div>
+    </div>
+  </div>
+  <button wabiButton (click)="toasts.show({ title: 'Saved', description: 'All good', duration: 800 })">Short toast</button>
+  <button wabiButton appearance="outline" (click)="toasts.show({ title: 'Sticky', appearance: 'success', duration: 0 })">Sticky toast</button>
+</div>
+<output data-testid="log">{{ log().join() }}</output>
+<output data-testid="menu-state">{{ grid() }} {{ theme() }}</output>
+<div wabiToaster placement="bottom_right"></div>

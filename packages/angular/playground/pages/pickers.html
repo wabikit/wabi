@@ -1,0 +1,27 @@
+<form class="grid gap-8" (submit)="submit($event)" ngNoForm>
+  <div wabiCombobox [(value)]="country" [items]="countries" name="country">
+    <label wabiComboboxLabel>Country</label>
+    <div wabiComboboxControl><input wabiComboboxInput /><button wabiComboboxTrigger></button></div>
+    <ul wabiComboboxContent></ul>
+  </div>
+  <div wabiDatePicker [(value)]="day" name="day" aria-label="Day" min="2026-03-03"></div>
+  <div wabiDatePicker [(value)]="trip" name="trip" aria-label="Trip" selectionMode="range"></div>
+  <div wabiCalendar name="inline" value="2026-05-05" class="w-fit"></div>
+  <div wabiColorPicker [(value)]="color" name="color">
+    <label wabiColorPickerLabel>Color</label>
+    <div wabiColorPickerControl><button wabiColorPickerTrigger><span wabiColorPickerValueSwatch></span><span wabiColorPickerValueText></span></button></div>
+    <div wabiColorPickerContent>
+      <div wabiColorPickerArea></div>
+      <div wabiColorPickerChannelSlider channel="hue"></div>
+      <input wabiColorPickerChannelInput channel="hex" aria-label="Hex" />
+      <div wabiColorPickerSwatchGroup>@for (c of ["#ff0000", "#00ff00"]; track c) { <button wabiColorPickerSwatch [value]="c"></button> }</div>
+    </div>
+  </div>
+  <div wabiFileUpload [(files)]="files" name="docs" [maxFiles]="3">
+    <div wabiFileUploadDropzone aria-label="Files">Drop files here <button wabiFileUploadTrigger>Choose files</button></div>
+    <ul wabiFileUploadList></ul>
+  </div>
+  <button wabiButton type="submit" class="w-fit">Submit</button>
+</form>
+<output data-testid="model">{{ model() }}</output>
+<output data-testid="submitted">{{ submitted() }}</output>

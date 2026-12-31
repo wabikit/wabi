@@ -1,0 +1,32 @@
+<nav wabiNavigationMenu aria-label="Main">
+  <ul wabiNavigationMenuList>
+    <li wabiNavigationMenuItem value="products">
+      <button wabiNavigationMenuTrigger>Products</button>
+      <div wabiNavigationMenuContent><a wabiNavigationMenuLink href="#wabi">Wabi</a></div>
+    </li>
+  </ul>
+</nav>
+<div wabiAccordion [value]="['a']">
+  <div wabiAccordionItem value="a"><h2 wabiAccordionHeader><button wabiAccordionTrigger>First</button></h2><div wabiAccordionContent>First body</div></div>
+  <div wabiAccordionItem value="b"><h2 wabiAccordionHeader><button wabiAccordionTrigger>Second</button></h2><div wabiAccordionContent>Second body</div></div>
+</div>
+<div wabiCollapsible><button wabiCollapsibleTrigger>More details</button><div wabiCollapsibleContent>Hidden body</div></div>
+<div wabiTabs [(value)]="tab" variant="underline">
+  <div wabiTabsList aria-label="Sections"><button wabiTabsTrigger value="one">One</button><button wabiTabsTrigger value="off" disabled>Off</button><button wabiTabsTrigger value="two">Two</button></div>
+  <div wabiTabsContent value="one">Panel one</div><div wabiTabsContent value="two">Panel two</div>
+</div>
+<div wabiTreeView [(selected)]="picked" [items]="files" label="Files"></div>
+<div wabiTreeView [(checked)]="checked" [items]="files" label="Pick files" withCheckboxes [expanded]="['src']"></div>
+<output data-testid="tree">{{ picked().join() }}|{{ checked().join() }}</output>
+<div wabiCarousel [(page)]="page" [slideCount]="3" aria-label="Photos">
+  <div wabiCarouselItemGroup>@for (i of [0, 1, 2]; track i) { <div wabiCarouselItem [index]="i"><div class="grid h-32 place-items-center bg-muted">Slide {{ i + 1 }}</div></div> }</div>
+  <div wabiCarouselControl>
+    <button wabiCarouselPrevTrigger></button>
+    <div wabiCarouselIndicatorGroup>@for (i of [0, 1, 2]; track i) { <button wabiCarouselIndicator [index]="i"></button> }</div>
+    <button wabiCarouselNextTrigger></button>
+  </div>
+</div>
+<div class="h-32"><div wabiSplitter [(size)]="sizes" [panels]="panels" class="rounded-md border border-border">
+  <div wabiSplitterPanel id="a">Left</div><div wabiSplitterResizeTrigger id="a:b"></div><div wabiSplitterPanel id="b">Right</div>
+</div></div>
+<output data-testid="nav-state">{{ page() }} {{ rounded() }}</output>

@@ -1,0 +1,22 @@
+<div wabiSidebarProvider>
+  <aside wabiSidebar>
+    <div wabiSidebarHeader><input wabiSidebarInput /></div>
+    <div wabiSidebarContent>
+      <div wabiSidebarGroup>
+        <div wabiSidebarGroupLabel>App</div>
+        <ul wabiSidebarMenu>
+          <li wabiSidebarMenuItem><a wabiSidebarMenuButton href="#home" active tooltip="Home"><b aria-hidden="true">H</b><span>Home</span></a><span wabiSidebarMenuBadge>3</span></li>
+          <li wabiSidebarMenuItem>
+            <details wabiSidebarMenuCollapsible label="Settings">
+              <ul wabiSidebarMenuSub><li wabiSidebarMenuSubItem><a wabiSidebarMenuSubButton href="#team">Team</a></li></ul>
+            </details>
+          </li>
+          <li wabiSidebarMenuItem><div wabiSidebarMenuSkeleton></div></li>
+        </ul>
+      </div>
+      <details wabiSidebarCollapsibleGroup label="Projects"><a href="#p" class="px-2 text-sm">Wabi</a></details>
+    </div>
+    <button wabiSidebarRail></button>
+  </aside>
+  <main wabiSidebarInset class="p-6"><button wabiSidebarTrigger></button><h1 class="text-2xl font-semibold">Wabi for Angular</h1><input aria-label="Notes" class="border" /></main>
+</div>

@@ -1,11 +1,10 @@
-# Wabi for Angular (in progress)
+# Wabi for Angular
 
 Angular version of [Wabi](https://github.com/wabikit/wabi). Behavior comes from
 Zag.js, styles from the same recipes and themes as the Rails gem and the Vue
 package. Not on npm yet.
 
-Ready: Button, Checkbox, Dialog, AlertDialog, Drawer, DropdownMenu, ContextMenu,
-Select. It needs Angular 22 and Tailwind CSS 4.
+All 49 components are here. It needs Angular 22 and Tailwind CSS 4.
 
 ```css
 @import "tailwindcss";
@@ -35,10 +34,16 @@ Select. It needs Angular 22 and Tailwind CSS 4.
 
 - Every part is an attribute on an element you write, named like the Rails part
   with a `wabi` prefix. Several can share one element, like the trigger above.
-- State is two-way: `[(open)]`, `[(value)]`, `[(checked)]`. Without a binding the
+- State is two-way: `[(open)]`, `[(value)]`, `[(checked)]`. A few have their own
+  name: `[(pressed)]` in Toggle, `[(files)]` in FileUpload, `[(selected)]` in
+  DataTable, `[(expanded)] [(selected)] [(checked)]` in TreeView. Without a binding the
   component keeps its own. For a fixed starting value write `[open]="true"`.
-- Checkbox and Select also work with `ngModel` and reactive forms, and submit
-  with a plain form when they have a `name`.
+- Form controls also work with `ngModel` and reactive forms, and submit with a
+  plain form when they have a `name`.
+- Several parts fill themselves in when left empty: `<ul wabiComboboxContent></ul>`
+  renders every item, `<div wabiRatingGroup></div>` every star.
+- Toasts are a service: put `<div wabiToaster></div>` near the root and call
+  `inject(WabiToast).show({ title: "Saved" })`.
 - Your classes win over the recipe. Your listeners run first: calling
   `preventDefault()` skips the built-in behavior.
 - Overlays move under `<body>` after the first render. Set `[portal]="false"` on

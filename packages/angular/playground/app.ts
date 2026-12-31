@@ -1,46 +1,47 @@
-import { ChangeDetectionStrategy, Component, signal } from "@angular/core"
-import { FormControl, FormsModule, ReactiveFormsModule, Validators } from "@angular/forms"
-import * as wabi from "@wabikit/angular"
+import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from "@angular/core"
+import { WabiButton } from "@wabikit/angular"
+import { Basics } from "./pages/basics"
+import { Forms } from "./pages/forms"
+import { Home } from "./pages/home"
+import { Navigation } from "./pages/navigation"
+import { Overlays } from "./pages/overlays"
+import { Pickers } from "./pages/pickers"
+import { Sidebar } from "./pages/sidebar"
 
 @Component({
   selector: "wabi-playground",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    FormsModule, ReactiveFormsModule,
-    wabi.WabiButton, wabi.WabiCheckbox,
-    wabi.WabiDialog, wabi.WabiDialogTrigger, wabi.WabiDialogContent, wabi.WabiDialogHeader, wabi.WabiDialogFooter,
-    wabi.WabiDialogTitle, wabi.WabiDialogDescription, wabi.WabiDialogCancel, wabi.WabiDialogAction,
-    wabi.WabiAlertDialog, wabi.WabiAlertDialogTrigger, wabi.WabiAlertDialogContent, wabi.WabiAlertDialogTitle,
-    wabi.WabiAlertDialogCancel, wabi.WabiAlertDialogAction,
-    wabi.WabiDrawer, wabi.WabiDrawerTrigger, wabi.WabiDrawerContent, wabi.WabiDrawerTitle, wabi.WabiDrawerClose,
-    wabi.WabiSelect, wabi.WabiSelectTrigger, wabi.WabiSelectValue, wabi.WabiSelectContent, wabi.WabiSelectItem, wabi.WabiSelectLabel,
-    wabi.WabiDropdownMenu, wabi.WabiDropdownMenuTrigger, wabi.WabiDropdownMenuContent, wabi.WabiDropdownMenuItem,
-    wabi.WabiDropdownMenuCheckboxItem, wabi.WabiDropdownMenuRadioGroup, wabi.WabiDropdownMenuRadioItem,
-    wabi.WabiDropdownMenuSub, wabi.WabiDropdownMenuSubTrigger, wabi.WabiDropdownMenuSubContent,
-    wabi.WabiDropdownMenuLabel, wabi.WabiDropdownMenuSeparator, wabi.WabiDropdownMenuShortcut,
-    wabi.WabiContextMenu, wabi.WabiContextMenuTrigger, wabi.WabiContextMenuContent, wabi.WabiContextMenuItem,
-  ],
-  templateUrl: "./playground.html",
+  imports: [Basics, Forms, Home, Navigation, Overlays, Pickers, Sidebar, WabiButton],
+  template: `
+    @if (page === "sidebar") {
+      <div pageSidebar></div>
+    } @else {
+      <main class="mx-auto grid max-w-3xl gap-10 p-10">
+        <header class="flex flex-wrap items-center gap-2">
+          <h1 class="mr-auto text-2xl font-semibold">Wabi for Angular</h1>
+          @for (name of pages; track name) { <a [href]="'/?page=' + name" class="text-sm underline">{{ name }}</a> }
+          <button wabiButton appearance="outline" size="sm" (click)="toggle('mode', 'dark', 'light')">Dark</button>
+          <button wabiButton appearance="outline" size="sm" (click)="toggle('theme', 'rose', 'default')">Rose</button>
+        </header>
+        @switch (page) {
+          @case ("basics") { <div pageBasics></div> }
+          @case ("forms") { <div pageForms></div> }
+          @case ("pickers") { <div pagePickers></div> }
+          @case ("overlays") { <div pageOverlays></div> }
+          @case ("navigation") { <div pageNavigation></div> }
+          @default { <div pageHome></div> }
+        }
+      </main>
+    }
+  `,
 })
 export class Playground {
-  readonly appearances = ["primary", "secondary", "outline", "ghost", "destructive", "link"] as const
-  readonly fruits = signal([
-    { value: "apple", label: "Apple" }, { value: "banana", label: "Banana" }, { value: "cherry", label: "Cherry", disabled: true },
-  ])
-  readonly fruit = signal("")
-  readonly open = signal(false)
-  readonly mounted = signal(true)
-  readonly terms = signal<boolean | "indeterminate">(false)
-  readonly grid = signal(false)
-  readonly mode = signal<string | undefined>("light")
-  readonly log = signal<string[]>([])
-  readonly submitted = signal("")
-  model = "banana"
-  readonly agree = new FormControl(false, { nonNullable: true, validators: Validators.requiredTrue })
+  private readonly document = inject(DOCUMENT)
+  readonly pages = ["home", "basics", "forms", "pickers", "overlays", "navigation", "sidebar"]
+  readonly page = new URLSearchParams(this.document.location.search).get("page") ?? "home"
 
-  add(entry: string) { this.log.update((log) => [...log, entry]) }
-  submit(event: Event) {
-    event.preventDefault()
-    this.submitted.set(new URLSearchParams(new FormData(event.target as HTMLFormElement) as never).toString())
+  toggle(key: "mode" | "theme", on: string, off: string) {
+    const { dataset } = this.document.documentElement
+    dataset[key] = dataset[key] === on ? off : on
   }
 }

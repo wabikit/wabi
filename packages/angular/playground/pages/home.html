@@ -1,0 +1,104 @@
+<section class="flex flex-wrap gap-2">
+  @for (appearance of appearances; track appearance) { <button wabiButton [appearance]="appearance">{{ appearance }}</button> }
+  <a wabiButton size="lg" class="h-20" href="#top">Tall link</a>
+  <button wabiButton disabled>Disabled</button>
+</section>
+
+<section class="flex flex-wrap gap-2">
+  <div wabiDialog #profile="wabiDialog" [(open)]="open">
+    <button wabiDialogTrigger wabiButton appearance="outline">Edit profile</button>
+    <div wabiDialogContent>
+      <div wabiDialogHeader>
+        <h2 wabiDialogTitle>Edit profile</h2>
+        <p wabiDialogDescription>Change your name.</p>
+      </div>
+      <input class="rounded border border-input px-2 py-1" aria-label="Name" value="Wabi" />
+      <div wabiDialogFooter>
+        <button wabiDialogCancel (click)="$event.preventDefault()">Stay</button>
+        <button wabiDialogCancel>Cancel</button>
+        <button wabiDialogAction (click)="profile.close()">Save</button>
+      </div>
+    </div>
+  </div>
+  <button wabiButton appearance="ghost" (click)="open.set(true)">Open from outside</button>
+  <output data-testid="open">{{ open() }}</output>
+
+  <div wabiAlertDialog>
+    <button wabiAlertDialogTrigger wabiButton appearance="destructive">Delete</button>
+    <div wabiAlertDialogContent>
+      <h2 wabiAlertDialogTitle>Are you sure?</h2>
+      <button wabiAlertDialogCancel>Cancel</button>
+      <button wabiAlertDialogAction>Continue</button>
+    </div>
+  </div>
+
+  <div wabiDrawer>
+    <button wabiDrawerTrigger wabiButton>Open drawer</button>
+    <div wabiDrawerContent side="left">
+      <h2 wabiDrawerTitle>Filters</h2>
+      <button wabiDrawerClose>X</button>
+    </div>
+  </div>
+
+  @if (mounted()) {
+    <div wabiDialog [open]="true"><div wabiDialogContent data-testid="temporary">
+      <h2 wabiDialogTitle>Starts open</h2>
+      <button wabiButton (click)="mounted.set(false)">Destroy</button>
+    </div></div>
+  }
+</section>
+
+<form class="grid max-w-sm gap-4" (submit)="submit($event)" ngNoForm>
+  <div wabiSelect [items]="fruits()" [(value)]="fruit" name="fruit">
+    <button wabiSelectTrigger aria-label="Fruit"><span wabiSelectValue></span></button>
+    <div wabiSelectContent>
+      <li wabiSelectLabel>Fruits</li>
+      @for (item of fruits(); track item.value) { <li wabiSelectItem [value]="item.value"></li> }
+    </div>
+  </div>
+  <label wabiCheckbox [(checked)]="terms" [(indeterminate)]="some" name="terms" class="size-6">Accept the <b>terms</b></label>
+  <label wabiCheckbox aria-label="No visible label" [checked]="true"></label>
+  <button wabiButton>Send</button>
+  <output data-testid="values">{{ fruit() }}|{{ terms() }}|{{ submitted() }}</output>
+</form>
+
+<section class="grid max-w-sm gap-4">
+  <div wabiSelect [items]="fruits()" [(ngModel)]="model" [portal]="false" data-testid="inline">
+    <button wabiSelectTrigger aria-label="Model fruit"><span wabiSelectValue></span></button>
+    <div wabiSelectContent>
+      @for (item of fruits(); track item.value) { <li wabiSelectItem [value]="item.value"></li> }
+    </div>
+  </div>
+  <label wabiCheckbox [formControl]="agree">Agree</label>
+  <button wabiButton size="sm" (click)="agree.disabled ? agree.enable() : agree.disable()">Toggle disabled</button>
+  <button wabiButton size="sm" (click)="agree.reset(); fruits.set([{ value: 'kiwi', label: 'Kiwi' }]); model = 'kiwi'; some.set(true)">Change from code</button>
+  <output data-testid="forms">{{ model }}|{{ agree.value }}|{{ agree.valid }}|{{ agree.touched }}</output>
+</section>
+
+<section class="flex gap-4">
+  <div wabiDropdownMenu (selected)="add($event)">
+    <button wabiDropdownMenuTrigger wabiButton appearance="outline">Open menu</button>
+    <div wabiDropdownMenuContent>
+      <div wabiDropdownMenuItem value="edit" (selected)="add('item:edit')">Edit <span wabiDropdownMenuShortcut>E</span></div>
+      <div wabiDropdownMenuCheckboxItem value="grid" [(checked)]="grid">Show grid</div>
+      <div wabiDropdownMenuSeparator></div>
+      <div wabiDropdownMenuLabel>Mode</div>
+      <div wabiDropdownMenuRadioGroup [(value)]="mode" aria-label="Mode">
+        <div wabiDropdownMenuRadioItem value="light">Light mode</div>
+        <div wabiDropdownMenuRadioItem value="dark">Dark mode</div>
+      </div>
+      <div wabiDropdownMenuSub>
+        <div wabiDropdownMenuSubTrigger>Share</div>
+        <div wabiDropdownMenuSubContent>
+          <div wabiDropdownMenuItem value="mail" (selected)="add('item:mail')">Email</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div wabiContextMenu (selected)="add($event)">
+    <button wabiContextMenuTrigger>Right click me</button>
+    <div wabiContextMenuContent><div wabiContextMenuItem value="copy">Copy</div></div>
+  </div>
+  <output data-testid="log">{{ log().join() }}</output>
+  <output data-testid="menu-state">{{ grid() }} {{ mode() }}</output>
+</section>

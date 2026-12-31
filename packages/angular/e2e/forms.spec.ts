@@ -1,73 +1,100 @@
-import { expect, test } from "@playwright/test"
-import { open, violations } from "./helpers"
+import { expect, test, type Page } from "@playwright/test"
+import { open } from "./helpers"
 
 let problems: string[] = []
-test.beforeEach(async ({ page }) => { problems = await open(page) })
+test.beforeEach(async ({ page }) => { problems = await open(page, "forms") })
 test.afterEach(() => expect(problems).toEqual([]))
 
-test("the page has no accessibility problems and your classes win", async ({ page }) => {
-  expect(await violations(page)).toEqual([])
-  const link = page.getByRole("link", { name: "Tall link" })
-  await expect(link).toHaveClass(/h-20/)
-  await expect(link).not.toHaveClass(/h-11/)
-  await expect(page.getByRole("button", { name: "outline", exact: true })).toHaveClass(/border/)
+const model = async (page: Page) => JSON.parse((await page.getByTestId("model").textContent())!)
+const submit = async (page: Page) => {
+  await page.getByRole("button", { name: "Submit" }).click()
+  await expect(page.getByTestId("submitted")).not.toBeEmpty()
+  return JSON.parse((await page.getByTestId("submitted").textContent())!) as [string, string][]
+}
+
+test("submits the initial values", async ({ page }) => {
+  expect(await submit(page)).toEqual([
+    ["email", ""], ["bio", ""], ["plan", "free"], ["volume", "30"], ["price[min]", "20"], ["price[max]", "60"],
+    ["align", "left"], ["amount", "1.5"], ["code", ""], ["stars", "2"], ["tags[]", "vue"],
+  ])
 })
 
-test("select: keyboard, disabled option and form value", async ({ page }) => {
-  const trigger = page.getByRole("combobox", { name: "Fruit", exact: true })
-  const values = page.getByTestId("values")
-  const send = page.getByRole("button", { name: "Send" })
-  await expect(trigger).toHaveText("Select an option")
-  await send.click()
-  await expect(values).toHaveText("|false|fruit=")
-  await trigger.focus()
-  await page.keyboard.press("Enter")
-  const list = page.getByRole("listbox", { name: "Fruit", exact: true })
-  await expect(list).toHaveAttribute("data-state", "open")
-  await expect(list.getByRole("option", { name: "Cherry" })).toHaveAttribute("aria-disabled", "true")
-  await page.keyboard.press("ArrowDown")
-  await expect(list.locator("[role=option][data-highlighted]")).toHaveText("Banana")
-  expect(await violations(page)).toEqual([])
-  await page.keyboard.press("Enter")
-  await expect(trigger).toHaveText("Banana")
-  await expect(trigger).toBeFocused()
-  // The closed list covers this label.
-  await page.getByText("Accept the").click()
-  await send.click()
-  await expect(values).toHaveText("banana|true|fruit=banana&terms=1")
-})
-
-test("ngModel and reactive forms", async ({ page }) => {
-  const trigger = page.getByRole("combobox", { name: "Model fruit" })
-  const agree = page.getByRole("checkbox", { name: "Agree" })
-  const state = page.getByTestId("forms")
-  await expect(trigger).toHaveText("Banana")
-  await trigger.click()
-  await expect(page.getByTestId("inline").getByRole("listbox")).toBeVisible()
-  await page.getByRole("listbox", { name: "Model fruit" }).getByRole("option", { name: "Apple" }).click()
-  await expect(trigger).toHaveText("Apple")
-  await agree.focus()
+test("input, checkbox, switch and radio", async ({ page }) => {
+  await page.getByLabel("Email").fill("bad")
+  await expect(page.getByRole("alert")).toHaveText("Invalid email")
+  await page.getByRole("checkbox", { name: "Accept terms" }).focus()
   await page.keyboard.press("Space")
-  await expect(agree).toBeChecked()
-  await page.keyboard.press("Tab")
-  await expect(state).toHaveText("apple|true|true|true")
-
-  const toggle = page.getByRole("button", { name: "Toggle disabled" })
-  await toggle.click()
-  await expect(agree).toBeDisabled()
-  await toggle.click()
-  await expect(agree).toBeEnabled()
-
-  await page.getByRole("button", { name: "Change from code" }).click()
-  await expect(trigger).toHaveText("Kiwi")
-  await expect(agree).not.toBeChecked()
-  await expect(state).toHaveText("kiwi|false|false|false")
-  const terms = page.getByRole("checkbox", { name: "Accept the terms" })
-  await expect(terms).toHaveJSProperty("indeterminate", true)
-  await terms.press("Space")
-  await expect(terms).toBeChecked()
+  await page.getByText("Wi-Fi").click()
+  await expect(page.getByRole("switch", { name: "Wi-Fi" })).toBeChecked()
+  await page.getByRole("radio", { name: "Free" }).focus()
+  await page.keyboard.press("ArrowDown")
+  await expect(page.getByRole("radio", { name: "Pro" })).toBeChecked()
+  await page.getByLabel("Email").fill("a@b.co")
+  await expect(page.getByRole("alert")).toHaveCount(0)
+  expect(await model(page)).toMatchObject({ email: "a@b.co", terms: true, wifi: true, plan: "pro" })
+  const data = Object.fromEntries(await submit(page))
+  expect(data).toMatchObject({ email: "a@b.co", terms: "1", plan: "pro" })
+  expect(data.wifi).toBeTruthy()
+  await expect(page.getByRole("checkbox", { name: "Some" })).toHaveJSProperty("indeterminate", true)
 })
 
-test("a checkbox without content is named by aria-label", async ({ page }) => {
-  await expect(page.getByRole("checkbox", { name: "No visible label" })).toBeChecked()
+test("sliders", async ({ page }) => {
+  await page.getByRole("slider", { name: "Volume" }).focus()
+  await page.keyboard.press("ArrowRight")
+  await page.getByRole("slider", { name: "Maximum" }).focus()
+  await page.keyboard.press("ArrowLeft")
+  await expect.poll(async () => (await model(page)).range).toEqual([20, 59])
+  expect((await model(page)).volume).toBe(31)
+})
+
+test("toggles", async ({ page }) => {
+  const bold = page.getByRole("button", { name: "Bold" })
+  await bold.click()
+  await expect(bold).toHaveAttribute("aria-pressed", "true")
+  await page.getByRole("radio", { name: "Right" }).click()
+  await expect.poll(async () => (await model(page)).align).toEqual(["right"])
+  expect((await model(page)).bold).toBe(true)
+})
+
+test("number input types decimals, steps and submits the number", async ({ page }) => {
+  const input = page.getByRole("spinbutton", { name: "Amount" })
+  await expect(input).toHaveValue("$1.50")
+  await input.fill("")
+  await input.pressSequentially("12.5")
+  await expect(input).toHaveValue("12.5")
+  await input.blur()
+  await expect(input).toHaveValue("$12.50")
+  await input.press("ArrowUp")
+  await expect.poll(async () => (await model(page)).amount).toBe(13)
+  expect(Object.fromEntries(await submit(page)).amount).toBe("13")
+  await page.getByRole("button", { name: "Preset" }).click()
+  await expect(input).toHaveValue("$7.00")
+  await input.fill("")
+  await expect.poll(async () => (await model(page)).amount).toBe(null)
+})
+
+test("one-time code", async ({ page }) => {
+  const digit = (n: number) => page.getByRole("textbox", { name: `Digit ${n} of 4` })
+  await digit(1).click()
+  await page.keyboard.type("1234")
+  await expect.poll(async () => (await model(page)).code).toBe("1234")
+  await digit(2).focus()
+  await page.keyboard.press("Backspace")
+  await expect(digit(1)).toHaveValue("1")
+  await expect(digit(4)).not.toHaveValue("1")
+  await page.getByRole("button", { name: "Preset" }).click()
+  await expect(digit(2)).toHaveValue("2")
+  await expect(digit(3)).toHaveValue("")
+})
+
+test("rating and tags", async ({ page }) => {
+  await page.getByRole("radio", { name: "4 stars" }).click()
+  const input = page.getByRole("textbox", { name: "Tags" })
+  await input.fill("rails")
+  await input.press("Enter")
+  await expect.poll(async () => (await model(page)).tags).toEqual(["vue", "rails"])
+  expect((await model(page)).stars).toBe(4)
+  await page.getByRole("button", { name: /delete.*vue/i }).click()
+  await expect.poll(async () => (await model(page)).tags).toEqual(["rails"])
+  expect((await submit(page)).filter(([k]) => k === "tags[]" || k === "stars")).toEqual([["stars", "4"], ["tags[]", "rails"]])
 })

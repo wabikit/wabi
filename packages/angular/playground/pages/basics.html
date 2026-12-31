@@ -1,0 +1,48 @@
+<div wabiAlert><h5 wabiAlertTitle>Heads up</h5><div wabiAlertDescription>Something happened.</div></div>
+<div class="flex items-center gap-4">
+  <span wabiAvatar><span wabiAvatarFallback>AL</span></span>
+  <div wabiBadge>New</div><div wabiBadge appearance="secondary">Beta</div>
+  <div wabiSeparator orientation="vertical" class="h-6"></div>
+  <div wabiSkeleton class="h-6 w-32"></div>
+</div>
+<nav wabiBreadcrumb>
+  <ol wabiBreadcrumbList>
+    <li wabiBreadcrumbItem><a wabiBreadcrumbLink href="#">Home</a></li><li wabiBreadcrumbSeparator></li>
+    <li wabiBreadcrumbItem><span wabiBreadcrumbEllipsis></span></li><li wabiBreadcrumbSeparator></li>
+    <li wabiBreadcrumbItem><span wabiBreadcrumbPage>Angular</span></li>
+  </ol>
+</nav>
+<div wabiCard>
+  <div wabiCardHeader><h2 wabiCardTitle>Plan</h2><p wabiCardDescription>Your usage</p></div>
+  <div wabiCardContent><div wabiProgress [value]="30" aria-label="Usage"></div></div>
+  <div wabiCardFooter><button wabiButton>Upgrade</button></div>
+</div>
+<hr wabiSeparator [decorative]="false" />
+<nav wabiPagination>
+  <ul wabiPaginationContent>
+    <li wabiPaginationItem><a wabiPaginationPrevious href="#"></a></li>
+    <li wabiPaginationItem><a wabiPaginationLink href="#">1</a></li>
+    <li wabiPaginationItem><a wabiPaginationLink href="#" active>2</a></li>
+    <li wabiPaginationItem><span wabiPaginationEllipsis></span></li>
+    <li wabiPaginationItem><a wabiPaginationNext href="#"></a></li>
+  </ul>
+</nav>
+<div wabiDataTable [(selected)]="selected">
+  <div wabiTableContainer>
+    <table wabiTable>
+      <caption wabiTableCaption>People</caption>
+      <thead wabiTableHeader>
+        <tr wabiTableRow>
+          <th wabiTableHead><input wabiDataTableCheckbox selectAll /></th>
+          <th wabiTableHead><button wabiDataTableColumnHeader [sorted]="sorted()" (click)="sorted.set(sorted() === 'asc' ? 'desc' : 'asc')">Name</button></th>
+        </tr>
+      </thead>
+      <tbody wabiTableBody>
+        @for (p of people; track p.id) {
+          <tr wabiTableRow [attr.data-testid]="'row-' + p.id"><td wabiTableCell><input wabiDataTableCheckbox [value]="p.id" [rowLabel]="p.name" /></td><td wabiTableCell>{{ p.name }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+<output data-testid="selected">{{ selected().join() }}</output>

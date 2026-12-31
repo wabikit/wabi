@@ -1,0 +1,39 @@
+<form wabiForm (submit)="submit($event)" ngNoForm>
+  <div wabiFormField>
+    <label wabiFormLabel for="email">Email</label>
+    <input wabiInput id="email" [value]="email()" (input)="email.set($any($event.target).value)" name="email" type="email" placeholder="you@example.com" />
+    <p wabiFormDescription>We never share it.</p>
+    <p wabiFormMessage [text]="email() === 'bad' ? 'Invalid email' : ''"></p>
+  </div>
+  <label wabiLabel for="bio">Bio</label><textarea wabiTextarea id="bio" name="bio" invalid></textarea>
+  <label wabiCheckbox id="terms" [(checked)]="terms" name="terms">Accept terms</label>
+  <label wabiCheckbox aria-label="Some" [indeterminate]="true"></label>
+  <label wabiSwitch [(checked)]="wifi" name="wifi">Wi-Fi</label>
+  <div wabiRadioGroup [(value)]="plan" name="plan" aria-label="Plan">
+    <label wabiRadioGroupItem value="free">Free</label><label wabiRadioGroupItem value="pro">Pro</label>
+  </div>
+  <div wabiSlider [(value)]="volume" name="volume">
+    <label wabiSliderLabel>Volume</label>
+    <div wabiSliderControl [marks]="[0, { value: 50, label: 'Half' }, 100]"><div wabiSliderTrack><div wabiSliderRange></div></div><span wabiSliderThumb></span></div>
+  </div>
+  <div wabiSlider [(value)]="range" name="price">
+    <label wabiSliderLabel>Price</label>
+    <div wabiSliderControl><div wabiSliderTrack><div wabiSliderRange></div></div><span wabiSliderThumb [index]="0" aria-label="Minimum"></span><span wabiSliderThumb [index]="1" aria-label="Maximum"></span></div>
+  </div>
+  <div class="flex gap-4">
+    <button wabiToggle [(pressed)]="bold">Bold</button>
+    <div wabiToggleGroup [(value)]="align" name="align" aria-label="Alignment">
+      <button wabiToggleGroupItem value="left">Left</button><button wabiToggleGroupItem value="right">Right</button>
+    </div>
+  </div>
+  <div wabiNumberInput [(value)]="amount" name="amount" aria-label="Amount" format="currency" [step]="0.5" [min]="0"></div>
+  <div wabiInputOTP [(value)]="code" name="code" [length]="4"></div>
+  <div wabiRatingGroup [(value)]="stars" name="stars"><label wabiRatingGroupLabel>Stars</label><div wabiRatingGroupControl></div></div>
+  <div wabiTagsInput [(value)]="tags" name="tags">
+    <label wabiTagsInputLabel>Tags</label><div wabiTagsInputControl><input wabiTagsInputInput placeholder="Add a tag" /></div>
+  </div>
+  <button wabiButton type="submit">Submit</button>
+  <button wabiButton type="button" appearance="outline" (click)="amount.set(7); code.set('12')">Preset</button>
+</form>
+<output data-testid="model">{{ model() }}</output>
+<output data-testid="submitted">{{ submitted() }}</output>
