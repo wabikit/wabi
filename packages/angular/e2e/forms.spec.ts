@@ -73,6 +73,21 @@ test("number input types decimals, steps and submits the number", async ({ page 
   await expect.poll(async () => (await model(page)).amount).toBe(null)
 })
 
+test("number input reads numbers of other locales and formats", async ({ page }) => {
+  const weight = page.getByRole("spinbutton", { name: "Weight" })
+  const discount = page.getByRole("spinbutton", { name: "Discount" })
+  await expect(weight).toHaveValue("12,5")
+  await expect(discount).toHaveValue("50%")
+  await weight.press("ArrowUp")
+  await discount.press("ArrowUp")
+  await expect(weight).toHaveValue("13,5")
+  await expect(discount).toHaveValue("60%")
+  await expect(page.getByTestId("numbers")).toHaveText("13.5 0.6")
+  await page.getByRole("button", { name: "English" }).click()
+  await expect(weight).toHaveValue("13.5")
+  await expect(page.getByTestId("numbers")).toHaveText("13.5 0.6")
+})
+
 test("one-time code", async ({ page }) => {
   const digit = (n: number) => page.getByRole("textbox", { name: `Digit ${n} of 4` })
   await digit(1).click()

@@ -11,6 +11,9 @@ const initial = {
   amount: 1.5 as number | null, code: "", stars: 2, tags: ["vue"],
 }
 const model = reactive(structuredClone(initial))
+const locale = ref("es-CO")
+const weight = ref(12.5)
+const discount = ref(0.5)
 const submitted = ref("")
 const submit = (event: Event) => {
   submitted.value = JSON.stringify([...new FormData(event.target as HTMLFormElement)])
@@ -47,6 +50,10 @@ const submit = (event: Event) => {
       </ToggleGroup>
     </div>
     <NumberInput v-model="model.amount" name="amount" aria-label="Amount" format="currency" :step="0.5" :min="0" />
+    <NumberInput v-model="weight" aria-label="Weight" :locale="locale" />
+    <Button type="button" appearance="outline" @click="locale = 'en-US'">English</Button>
+    <NumberInput v-model="discount" aria-label="Discount" format="percent" :step="0.1" />
+    <output data-testid="numbers">{{ weight }} {{ discount }}</output>
     <InputOTP v-model="model.code" name="code" :length="4" />
     <RatingGroup v-model="model.stars" name="stars"><RatingGroupLabel>Stars</RatingGroupLabel><RatingGroupControl /></RatingGroup>
     <TagsInput v-model="model.tags" name="tags">

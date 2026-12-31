@@ -27,6 +27,10 @@
     </div>
   </div>
   <div wabiNumberInput [(value)]="amount" name="amount" aria-label="Amount" format="currency" [step]="0.5" [min]="0"></div>
+  <div wabiNumberInput [(value)]="weight" aria-label="Weight" [locale]="locale()"></div>
+  <button wabiButton type="button" appearance="outline" (click)="locale.set('en-US')">English</button>
+  <div wabiNumberInput [(value)]="discount" aria-label="Discount" format="percent" [step]="0.1"></div>
+  <output data-testid="numbers">{{ weight() }} {{ discount() }}</output>
   <div wabiInputOTP [(value)]="code" name="code" [length]="4"></div>
   <div wabiRatingGroup [(value)]="stars" name="stars"><label wabiRatingGroupLabel>Stars</label><div wabiRatingGroupControl></div></div>
   <div wabiTagsInput [(value)]="tags" name="tags">

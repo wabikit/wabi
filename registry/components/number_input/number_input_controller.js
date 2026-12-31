@@ -22,7 +22,7 @@ export default class extends Controller {
       id: this.element.id || crypto.randomUUID(),
       name: this.nameValue || undefined,
       // defaultValue (not value) keeps the machine uncontrolled — it owns state.
-      defaultValue: this.valueValue !== "" ? this.valueValue : undefined,
+      defaultValue: this.valueValue !== "" ? this.formattedValue : undefined,
       // Stimulus String values default to ""; coerce to Number only when set,
       // otherwise pass undefined so Zag applies no bound (Number("") is 0, not NaN).
       min: this.minValue !== "" ? Number(this.minValue) : undefined,
@@ -42,6 +42,13 @@ export default class extends Controller {
     this.unsubscribe = this.machine.subscribe(() => this.render())
     this.machine.start()
     this.render()
+  }
+
+  // Zag reads the value as a person types it, so with percent "0.5" would be 0.5%.
+  get formattedValue() {
+    const number = Number(this.valueValue)
+    if (Number.isNaN(number) || Object.keys(this.formatOptionsValue).length === 0) return this.valueValue
+    return new Intl.NumberFormat("en-US", { ...this.formatOptionsValue, maximumFractionDigits: 20 }).format(number)
   }
 
   disconnect() {

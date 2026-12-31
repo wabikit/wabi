@@ -79,6 +79,9 @@ test("number input reads and writes numbers of another locale", async ({ page })
   await input.press("ArrowUp")
   await expect(input).toHaveValue("13,5")
   expect(Object.fromEntries(await submit(page)).weight).toBe("13.5")
+  await page.getByRole("button", { name: "English" }).click()
+  await expect(input).toHaveValue("13.5")
+  expect(Object.fromEntries(await submit(page)).weight).toBe("13.5")
 })
 
 test("one-time code", async ({ page }) => {

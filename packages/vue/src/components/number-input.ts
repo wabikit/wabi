@@ -27,7 +27,14 @@ export const NumberInput = part("NumberInput", "div", {
   setup(props, { attrs, emit }) {
     // Zag works on the text being typed ("1." on the way to "1.5"), so keep that
     // text and only replace it when the caller sets a different number.
-    const toText = (value?: number | null) => (value == null ? "" : String(value))
+    const formatOptions = computed<Intl.NumberFormatOptions>(() => ({
+      style: props.format,
+      ...(props.format === "currency" && { currency: props.currency }),
+      ...(props.precision !== undefined && { minimumFractionDigits: props.precision, maximumFractionDigits: props.precision }),
+    }))
+    // Zag reads the text as people of the locale write it: "1.5" is fifteen in German.
+    const toText = (value?: number | null) =>
+      value == null ? "" : new Intl.NumberFormat(props.locale ?? "en-US", { ...formatOptions.value, maximumFractionDigits: 20 }).format(value)
     const text = ref(toText(props.modelValue ?? props.defaultValue))
     const number = ref(props.modelValue ?? props.defaultValue ?? null)
     watch(() => props.modelValue, (value) => {
@@ -35,11 +42,7 @@ export const NumberInput = part("NumberInput", "div", {
       number.value = value
       text.value = toText(value)
     })
-    const formatOptions = computed<Intl.NumberFormatOptions>(() => ({
-      style: props.format,
-      ...(props.format === "currency" && { currency: props.currency }),
-      ...(props.precision !== undefined && { minimumFractionDigits: props.precision, maximumFractionDigits: props.precision }),
-    }))
+    watch(() => [props.locale, formatOptions.value], () => { text.value = toText(number.value) })
     const { api } = useZag(numberInput.machine, numberInput.connect, () => ({
       ids: props.id ? { input: props.id } : undefined,
       value: text.value, min: props.min, max: props.max, step: props.step, formatOptions: formatOptions.value, locale: props.locale,

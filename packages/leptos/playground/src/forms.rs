@@ -13,6 +13,7 @@ pub fn Forms() -> impl IntoView {
     let range = RwSignal::new(vec![20.0, 60.0]);
     let bold = RwSignal::new(false);
     let align = RwSignal::new(vec!["left".to_string()]);
+    let locale = RwSignal::new("es-CO".to_string());
     let amount = RwSignal::new(Some(1.5));
     let code = RwSignal::new(String::new());
     let stars = RwSignal::new(2.0);
@@ -83,7 +84,10 @@ pub fn Forms() -> impl IntoView {
                 </ToggleGroup>
             </div>
             <NumberInput value=amount name="amount" aria_label="Amount" format=NumberFormat::Currency step=0.5 min=0.0 />
-            <NumberInput value=12.5 name="weight" aria_label="Weight" locale="es-CO" />
+            <NumberInput value=12.5 name="weight" aria_label="Weight" locale />
+            <Button appearance=ButtonAppearance::Outline attr:r#type="button" on:click=move |_| locale.set("en-US".into())>
+                "English"
+            </Button>
             <InputOtp value=code name="code" length=4 />
             <RatingGroup value=stars name="stars">
                 <RatingGroupLabel>"Stars"</RatingGroupLabel>

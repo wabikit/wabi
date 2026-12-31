@@ -49,19 +49,21 @@ export class WabiNumberInput extends Control<number | null> {
   // Zag works on the text being typed ("1." on the way to "1.5"), so keep that
   // text and only replace it when the caller sets a different number.
   private typed: number | null = null
-  private readonly text = linkedSignal<number | null, string>({
-    source: this.value,
-    computation: (value, previous) => {
-      if (previous && value === this.typed) return previous.value
-      this.typed = value
-      return value == null ? "" : String(value)
-    },
-  })
   private readonly formatOptions = computed((): Intl.NumberFormatOptions => ({
     style: this.format(),
     ...(this.format() === "currency" && { currency: this.currency() }),
     ...(this.precision() !== undefined && { minimumFractionDigits: this.precision(), maximumFractionDigits: this.precision() }),
   }))
+  // Zag reads the text as people of the locale write it: "1.5" is fifteen in German.
+  private readonly formatter = computed(() => new Intl.NumberFormat(this.locale() ?? "en-US", { ...this.formatOptions(), maximumFractionDigits: 20 }))
+  private readonly text = linkedSignal<{ value: number | null; formatter: Intl.NumberFormat }, string>({
+    source: () => ({ value: this.value(), formatter: this.formatter() }),
+    computation: ({ value, formatter }, previous) => {
+      if (previous && value === this.typed && formatter === previous.source.formatter) return previous.value
+      this.typed = value
+      return value == null ? "" : formatter.format(value)
+    },
+  })
   protected readonly api = injectZag(numberInput.machine, numberInput.connect, () => ({
     ids: this.id() ? { input: this.id() } : undefined,
     value: this.text(), min: this.min(), max: this.max(), step: this.step(), formatOptions: this.formatOptions(), locale: this.locale(),

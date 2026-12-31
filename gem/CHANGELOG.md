@@ -9,6 +9,7 @@ All notable changes to Wabi land here. Format follows [Keep a Changelog](https:/
 - **Sidebar:** menu buttons and collapsible groups keep their accessible name when the sidebar is collapsed.
 - **TreeView:** Space checks the focused node when `with_checkboxes: true`, and the node announces its checked state. The chevron and the checkbox are no longer controls nested inside the row.
 - **AlertDialog:** the trigger uses `aria-haspopup="dialog"`; `alertdialog` is not a valid value.
+- **NumberInput:** with `format: :percent` the initial value is a ratio, as documented: `0.25` shows 25%, not 0%.
 - **Toast:** a toast can be swiped away again after a first short drag. Its text is no longer selectable, because dragging selected text cancelled the swipe.
 
 ## 1.0.1 - 2026-06-11

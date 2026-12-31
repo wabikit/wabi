@@ -64,6 +64,13 @@ describe("wabi--number-input", () => {
     expect(inputEl().value).toContain("1,250")
   })
 
+  it("reads the initial value as a number, whatever the format", async () => {
+    const h = mountNI(`data-wabi--number-input-value-value="0.5" data-wabi--number-input-format-options-value='{"style":"percent"}'`)
+    await tick()
+    expect(inputEl().value).toBe("50%")
+    expect(api(ctrlOf(h)).valueAsNumber).toBe(0.5)
+  })
+
   it("stays plain when no format-options attribute is set", async () => {
     const h = mountNI(`data-wabi--number-input-value-value="42"`)
     await tick()
