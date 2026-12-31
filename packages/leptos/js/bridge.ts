@@ -48,11 +48,15 @@ export class Machine {
   }
   find(name: string) { return this.all(name)[0]?.el }
 
+  /** Where the content of a portal goes. */
+  protected home(_portal: HTMLElement): Element { return document.body }
+  protected spread(el: HTMLElement, _name: string) { return createSpread(el) }
+
   /** Adds an element, or changes the props of one. */
   part(el: HTMLElement, name: string, props: Attrs) {
     const known = this.parts.get(el)
     if (known) known.props = props
-    else this.parts.set(el, { el, name, props, spread: createSpread(el), attached: false })
+    else this.parts.set(el, { el, name, props, spread: this.spread(el, name), attached: false })
     if (!this.started) return
     this.render()
     this.schedule()
@@ -124,7 +128,7 @@ export class Machine {
       if (part.name !== "portal" || this.props.portal === false || this.moved.has(part.el)) return
       const nodes = [...part.el.children]
       this.moved.set(part.el, nodes)
-      document.body.append(...nodes)
+      this.home(part.el).append(...nodes)
     } else if (part.attached) {
       this.parts.delete(part.el)
       for (const node of this.moved.get(part.el) ?? []) node.remove()

@@ -1,15 +1,16 @@
 // Writes styles/: the themes, plus the classes that the components use. Tailwind
 // cannot find those by itself, because Cargo keeps the crate outside the project.
+// node scripts/build-css.mjs [package], which is "leptos" unless you name another.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { Scanner } from "@tailwindcss/oxide"
 import { __unstable__loadDesignSystem as loadDesignSystem } from "@tailwindcss/node"
 
-const root = new URL("..", import.meta.url).pathname
+const root = new URL(`../../${process.argv[2] ?? "leptos"}/`, import.meta.url).pathname
 const theme = (name) => readFileSync(`${root}../../registry/themes/${name}.css`, "utf8").trimEnd()
 const base = `${theme("_shared")}\n\n${theme("default")}\n`
 
 const words = new Scanner({ sources: [{ base: `${root}src`, pattern: "**/*.rs", negated: false }] }).scan()
-const design = await loadDesignSystem(`@import "tailwindcss";\n${base}`, { base: root })
+const design = await loadDesignSystem(`@import "tailwindcss";\n${base}`, { base: new URL("..", import.meta.url).pathname })
 const css = design.candidatesToCss(words)
 const classes = words.filter((_, index) => css[index]).sort()
 if (classes.some((name) => /["{}\\]/.test(name))) throw new Error("A class needs escaping in @source inline()")

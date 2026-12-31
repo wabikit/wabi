@@ -1,4 +1,5 @@
 // Turns core/recipes/*.json into Rust constants and enums. Run after core/bin/extract.
+// node scripts/sync-core.mjs [package], which is "leptos" unless you name another.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 
 const recipesDir = new URL("../../../core/recipes/", import.meta.url)
@@ -24,4 +25,4 @@ for (const file of readdirSync(recipesDir).filter((f) => f.endsWith(".json")).so
   }
   out += "}\n"
 }
-writeFileSync(new URL("../src/generated/recipes.rs", import.meta.url), out)
+writeFileSync(new URL(`../../${process.argv[2] ?? "leptos"}/src/generated/recipes.rs`, import.meta.url), out)
