@@ -129,8 +129,9 @@ test("toasts stack, wait while hovered, expire and dismiss", async ({ page }) =>
   await page.getByRole("button", { name: "Short toast" }).click()
   await expect(toasts).toHaveCSS("opacity", "1")
   await expect(toasts).toBeInViewport()
-  expect(await violations(page)).toEqual([])
+  // Hover first: the check can outlast the toast on a slow machine.
   await toasts.hover()
+  expect(await violations(page)).toEqual([])
   await page.waitForTimeout(1200)
   await expect(toasts).toHaveCount(1)
   await page.mouse.move(5, 5)
