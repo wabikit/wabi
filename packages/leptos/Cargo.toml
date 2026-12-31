@@ -11,7 +11,6 @@ readme = "README.md"
 keywords = ["leptos", "components", "ui", "tailwindcss", "accessibility"]
 categories = ["gui", "web-programming", "wasm"]
 include = ["/src/**", "/js/bundle/**", "/styles/**", "/README.md", "/LICENSE"]
-publish = false
 autoexamples = false # examples/ is a crate of its own, for the docs
 
 [features]
