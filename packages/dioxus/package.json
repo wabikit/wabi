@@ -1,0 +1,24 @@
+{
+  "name": "wabikit-dioxus-dev",
+  "private": true,
+  "description": "Runs the browser tests of the wabikit-dioxus crate. The Zag.js bridge is built in ../leptos.",
+  "type": "module",
+  "packageManager": "pnpm@10.34.1",
+  "scripts": {
+    "sync": "node ../leptos/scripts/sync-core.mjs dioxus && cargo fmt && node ../leptos/scripts/build-css.mjs dioxus && node ../leptos/scripts/build-js.mjs dioxus",
+    "playground": "node scripts/build-playground.mjs",
+    "dev": "node scripts/build-playground.mjs client && node ../leptos/scripts/serve.mjs dist/client 5193",
+    "test:e2e": "node scripts/build-playground.mjs && playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+[package]
+name = "wabikit-dioxus"
+version = "0.1.0-alpha.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Wabi UI components for Dioxus."
+license = "MIT"
+homepage = "https://wabikit.dev"
+repository = "https://github.com/wabikit/wabi"
+readme = "README.md"
+keywords = ["dioxus", "components", "ui", "tailwindcss", "accessibility"]
+categories = ["gui", "web-programming", "wasm"]
+include = ["/src/**", "/js/bundle/**", "/styles/**", "/README.md", "/LICENSE"]
+publish = false # until it has every component
+
+[dependencies]
+dioxus = { version = "0.7.10", default-features = false, features = ["lib"] }
+js-sys = "0.3"
+tw_merge = "0.1.22"
+wasm-bindgen = "0.2.132"
+web-sys = { version = "0.3", features = ["Element"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+dioxus-web = { version = "0.7.10", default-features = false, features = ["mounted"] }
+
+[workspace]
+members = ["playground"]

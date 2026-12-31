@@ -1,0 +1,50 @@
+name: dioxus-ci
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "core/**"
+      - "packages/dioxus/**"
+      - "packages/leptos/js/**"
+      - "packages/leptos/scripts/**"
+      - "packages/leptos/pnpm-lock.yaml"
+      - "packages/angular/src/lib/spread.ts"
+      - "registry/themes/**"
+      - "registry/components/_shared/toast_stack.js"
+      - ".github/workflows/dioxus-ci.yml"
+  pull_request:
+    paths: *paths
+
+jobs:
+  dioxus:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: packages/dioxus
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: packages/dioxus/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+          cache-dependency-path: packages/*/pnpm-lock.yaml
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: packages/dioxus
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: dioxus-cli@0.7.12
+      - run: pnpm install --frozen-lockfile --ignore-workspace
+      - run: pnpm install --frozen-lockfile --ignore-workspace
+        working-directory: packages/leptos
+      - run: pnpm sync && git diff --exit-code .
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo clippy --target wasm32-unknown-unknown -- -D warnings
+      - run: cargo test
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e

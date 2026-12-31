@@ -1,0 +1,4 @@
+@import "tailwindcss" source(none);
+@import "../styles/wabi.css";
+@import "../styles/themes/rose.css";
+@source "./src";
