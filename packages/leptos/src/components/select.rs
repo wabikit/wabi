@@ -1,8 +1,6 @@
-use js_sys::Array;
 use leptos::{context::Provider, prelude::*};
-use wasm_bindgen::JsValue;
 
-use super::checkbox::HIDDEN;
+use super::{checkbox::HIDDEN, slider::array};
 use crate::{
     Model,
     class::merge,
@@ -27,6 +25,10 @@ impl SelectOption {
     pub fn disabled(self) -> Self {
         Self { disabled: true, ..self }
     }
+}
+
+pub(super) fn list(items: &[SelectOption]) -> js_sys::Array {
+    array(items.iter().map(|item| Props::new().set("value", &*item.value).set("label", &*item.label).set("disabled", item.disabled)))
 }
 
 #[derive(Clone, Copy)]
@@ -65,17 +67,9 @@ pub fn Select(
         "select",
         None,
         move || {
-            let list = items.with(|items| {
-                items
-                    .iter()
-                    .map(|item| {
-                        JsValue::from(Props::new().set("value", &*item.value).set("label", &*item.label).set("disabled", item.disabled))
-                    })
-                    .collect::<Array>()
-            });
             Props::new()
                 .set("id", optional(id))
-                .set("items", list)
+                .set("items", items.with(|items| list(items)))
                 .set("value", value.get())
                 .set("name", optional(name))
                 .set("disabled", disabled.get())

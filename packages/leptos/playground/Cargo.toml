@@ -11,6 +11,7 @@ ssr = ["leptos/ssr", "wabikit-leptos/ssr"]
 
 [dependencies]
 console_error_panic_hook = { version = "0.1", optional = true }
+js-sys = "0.3"
 leptos = "0.8.23"
 wabikit-leptos = { path = ".." }
-web-sys = { version = "0.3", features = ["FormData", "HtmlFormElement", "UrlSearchParams"] }
+web-sys = { version = "0.3", features = ["DomStringMap", "Element", "File", "FormData", "HtmlElement", "HtmlFormElement", "UrlSearchParams"] }

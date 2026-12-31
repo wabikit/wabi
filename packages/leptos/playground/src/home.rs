@@ -1,28 +1,19 @@
-use leptos::{ev, prelude::*};
+use leptos::prelude::*;
 use wabikit_leptos::*;
+
+use crate::encode;
 
 fn fruits() -> Vec<SelectOption> {
     vec![SelectOption::new("apple", "Apple"), SelectOption::new("banana", "Banana"), SelectOption::new("cherry", "Cherry").disabled()]
 }
 
-/// The fields a browser would send.
-fn encode(event: &ev::SubmitEvent) -> String {
-    use leptos::wasm_bindgen::JsCast;
-    let form: web_sys::HtmlFormElement = event.target().unwrap().unchecked_into();
-    let data = web_sys::FormData::new_with_form(&form).unwrap();
-    web_sys::UrlSearchParams::new_with_str_sequence_sequence(&data).unwrap().to_string().into()
-}
-
 #[component]
-pub fn App() -> impl IntoView {
+pub fn Home() -> impl IntoView {
     view! {
-        <main class="mx-auto grid max-w-3xl gap-8 p-8">
-            <h1 class="text-2xl font-bold">"Wabi for Leptos"</h1>
-            <Overlays />
-            <Forms />
-            <Menus />
-            <Content />
-        </main>
+        <Overlays />
+        <Forms />
+        <Menus />
+        <Content />
     }
 }
 

@@ -12,13 +12,13 @@ use crate::{
 };
 
 #[derive(Clone, Copy)]
-struct DialogContext {
-    zag: Zag,
+pub(super) struct DialogContext {
+    pub zag: Zag,
 }
 
 impl DialogContext {
-    fn expect() -> Self {
-        expect("Dialog, AlertDialog or Drawer")
+    pub fn expect() -> Self {
+        expect("Dialog, AlertDialog, Drawer or Command")
     }
 }
 
@@ -184,6 +184,11 @@ close_component!(AlertDialogCancel);
 action_component!(AlertDialogAction);
 
 root_component!(Drawer, false);
+root_component!(
+    /// A command palette. Holds a CommandTrigger and a CommandDialog.
+    Command,
+    false
+);
 trigger_component!(DrawerTrigger);
 #[component]
 pub fn DrawerContent(

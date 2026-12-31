@@ -22,6 +22,8 @@ export const open = async (page: Page, name: string) => {
   page.on("console", (m) => ["error", "warning"].includes(m.type()) && problems.push(m.text()))
   page.on("pageerror", (e) => problems.push(String(e)))
   await page.goto(`/?page=${name}`)
+  // The server's HTML is there before the page works.
+  await expect(page.locator("html[data-ready]")).toBeAttached()
   await expect(page.getByRole("heading", { name: "Wabi for Leptos" })).toBeVisible()
   return problems
 }
