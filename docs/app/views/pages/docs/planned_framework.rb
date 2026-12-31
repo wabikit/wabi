@@ -7,7 +7,7 @@ module Views
         include Prose
 
         ORDER = {
-          "angular" => "Angular is in progress: the first components work and the rest follow.",
+          "angular" => "Angular is in progress: all 49 components work, and the package is not published yet.",
           "leptos"  => "Leptos comes after Angular.",
           "dioxus"  => "Dioxus comes after Leptos. Both use Rust, so much of the work carries over.",
         }.freeze
