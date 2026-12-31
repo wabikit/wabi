@@ -7,9 +7,9 @@ module Views
         include Prose
 
         ORDER = {
-          "leptos"  => "Leptos is the next framework, now that Vue has every component.",
+          "angular" => "Angular is in progress: the first components work and the rest follow.",
+          "leptos"  => "Leptos comes after Angular.",
           "dioxus"  => "Dioxus comes after Leptos. Both use Rust, so much of the work carries over.",
-          "angular" => "Angular is last. It starts if people ask for it.",
         }.freeze
 
         def initialize(framework:) = @framework = framework

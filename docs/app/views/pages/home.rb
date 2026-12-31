@@ -15,13 +15,13 @@ module Views
         ["Are the components free?", "Yes. Wabi is open source under the MIT license, for personal and commercial work."],
         ["Do I own the component code?", "In Rails, yes: a generator copies each component into your app and you edit it there. In Vue, the components stay in a package and you change them with classes and themes."],
         ["Is the Vue package on npm?", "Yes, as @wabikit/vue. It is an alpha with all 49 components, so names and props may still change."],
-        ["When do the Rust and Angular versions arrive?", "There is no date. Leptos is next, Dioxus follows, and Angular starts if people ask for it."],
+        ["When do the Rust and Angular versions arrive?", "There is no date. Angular is in progress, Leptos follows, and Dioxus comes after it."],
         ["Do the components work with a keyboard?", "Yes. Menus, dialogs, dates and the rest can be used without a mouse, and each page lists its keys."],
       ].freeze
 
       DIAGRAM = {
         layout: "bowtie",
-        alt: "The class recipes, the eight themes and the Zag.js behavior feed one core, which Rails and Vue use today and Leptos will use next.",
+        alt: "The class recipes, the eight themes and the Zag.js behavior feed one core, which Rails and Vue use today and Angular will use next.",
         sources: [
           { label: "Class names", icon: "ui:shapes", sub: "49 components" },
           { label: "Themes", icon: "ui:palette", sub: "8 palettes" },
@@ -31,7 +31,7 @@ module Views
         targets: [
           { label: "Rails", icon: "ruby", sub: "Stable" },
           { label: "Vue", icon: "vue", sub: "Alpha" },
-          { label: "Leptos", icon: "leptos", sub: "Planned" },
+          { label: "Angular", icon: "angular", sub: "In progress" },
         ],
       }.freeze
 
@@ -149,7 +149,7 @@ module Views
                   plain "Rails 1.0.1 is out. Vue is in alpha."
                 end
                 h1(id: "hero-h") { "UI components for Rails and Vue" }
-                p(class: "hero__lead") { "49 accessible components with the same names, parts and themes in both. Leptos, Dioxus and Angular are planned." }
+                p(class: "hero__lead") { "49 accessible components with the same names, parts and themes in both. Angular, Leptos and Dioxus are planned." }
                 div(class: "btn-row") do
                   primary "Read the docs"
                   docs_link(:components_path, class: "btn btn--secondary") { "See 49 components" }
@@ -224,9 +224,9 @@ module Views
                   <TooltipContent>Downloads a CSV</TooltipContent>
                 </Tooltip>
               VUE
-              planned("leptos", "Rust. The next one.")
+              planned("angular", "In progress. The next one.")
+              planned("leptos", "Rust. It follows Angular.")
               planned("dioxus", "Rust. It follows Leptos.")
-              planned("angular", "Starts if people ask for it.")
             end
           end
         end

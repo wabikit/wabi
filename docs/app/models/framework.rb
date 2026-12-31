@@ -20,9 +20,9 @@ class Framework
   ALL = [
     new(id: "rails",   name: "Rails",   status: :stable,  icon: "ruby",    note: "Phlex and Stimulus"),
     new(id: "vue",     name: "Vue",     status: :alpha,   icon: "vue",     note: "Vue 3.5"),
-    new(id: "leptos",  name: "Leptos",  status: :planned, icon: "leptos",  note: "Rust, next in line"),
+    new(id: "angular", name: "Angular", status: :planned, icon: "angular", note: "In progress"),
+    new(id: "leptos",  name: "Leptos",  status: :planned, icon: "leptos",  note: "Rust, after Angular"),
     new(id: "dioxus",  name: "Dioxus",  status: :planned, icon: "rust",    note: "Rust, after Leptos"),
-    new(id: "angular", name: "Angular", status: :planned, icon: "angular", note: "If people ask for it"),
   ].freeze
 
   # Pages that exist in every available framework. The picker keeps you on the
