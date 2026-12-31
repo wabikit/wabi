@@ -10,6 +10,15 @@
     "url": "git+https://github.com/wabikit/wabi.git",
     "directory": "packages/angular"
   },
+  "bugs": "https://github.com/wabikit/wabi/issues",
+  "keywords": [
+    "angular",
+    "components",
+    "ui",
+    "tailwindcss",
+    "zag-js",
+    "accessibility"
+  ],
   "type": "module",
   "packageManager": "pnpm@10.34.1",
   "scripts": {
@@ -17,8 +26,9 @@
     "dev": "ng serve playground --port 5189",
     "examples": "node scripts/api.mjs && node scripts/examples.mjs",
     "typecheck": "ngc -p tsconfig.json --noEmit",
-    "build": "ng build angular && node scripts/copy-styles.mjs",
-    "test:e2e": "playwright test"
+    "build": "ng build angular && node scripts/finish-dist.mjs",
+    "test:e2e": "playwright test",
+    "release": "pnpm typecheck && pnpm build && pnpm test:e2e && cd dist && npm publish --tag alpha"
   },
   "devDependencies": {
     "@angular/build": "22.3.2",
@@ -76,7 +86,9 @@
     "tailwind-merge": "^3.7.3",
     "tslib": "^2.9.1"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "publishConfig": {
     "access": "public"
   },

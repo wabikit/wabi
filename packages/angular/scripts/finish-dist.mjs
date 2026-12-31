@@ -18,3 +18,9 @@ for (const file of readdirSync(themes)) {
     writeFileSync(new URL(`themes/${file}`, dist), read(file))
   }
 }
+
+// Only dist is published. The package itself stays private, because its exports
+// point at the sources.
+const manifest = new URL("package.json", dist)
+const { private: _private, packageManager: _packageManager, ...published } = JSON.parse(readFileSync(manifest, "utf8"))
+writeFileSync(manifest, JSON.stringify(published, null, 2) + "\n")

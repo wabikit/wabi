@@ -1,10 +1,16 @@
-# Wabi for Angular
+# Wabi for Angular (experimental)
 
-Angular version of [Wabi](https://github.com/wabikit/wabi). Behavior comes from
-Zag.js, styles from the same recipes and themes as the Rails gem and the Vue
-package. Not on npm yet.
+Angular version of [Wabi](https://github.com/wabikit/wabi), with all 49
+components. Behavior comes from Zag.js, styles from the same recipes and themes
+as the Rails gem and the Vue package. This is an alpha: names and inputs may
+still change.
 
-All 49 components are here. It needs Angular 22 and Tailwind CSS 4.
+```bash
+npm install @wabikit/angular
+```
+
+It needs Angular 22 and Tailwind CSS 4. The docs, with live examples, are at
+[wabikit.dev/docs/angular](https://wabikit.dev/docs/angular).
 
 ```css
 @import "tailwindcss";
@@ -56,6 +62,7 @@ All 49 components are here. It needs Angular 22 and Tailwind CSS 4.
 pnpm install
 pnpm dev         # playground at http://localhost:5189
 pnpm typecheck && pnpm test:e2e && pnpm build
+pnpm release     # check, build and publish dist to npm as an alpha
 pnpm examples    # rebuild the examples and tables of the docs site
 pnpm sync        # after core/recipes changes, see core/README.md in the repository
 ```
