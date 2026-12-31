@@ -1,0 +1,1 @@
+import{sn as ut}from"./chunk-BGfjQuOt.js";function d(s,l,u){let t=[],e;return o=>{let n=s(o);return(n.length!==t.length||n.some((h,m)=>!ut(t[m],h)))&&(t=n,e=l(n,o),u?.onChange?.(e)),e}}export{d as t};
