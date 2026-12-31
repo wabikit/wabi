@@ -3,6 +3,7 @@ use leptos::{context::Provider, prelude::*};
 use crate::{
     Model,
     class::merge,
+    kinds,
     part::{expect, options, parts},
     recipes::tabs,
     zag::{Props, Zag, attach, optional},
@@ -36,7 +37,7 @@ pub fn Tabs(
     class: MaybeProp<String>, children: Children,
 ) -> impl IntoView {
     let props = move || Props::new().set("id", optional(id)).set("value", value.get()).set("activationMode", activation.as_str());
-    let zag = Zag::new("tabs", None, props, move |_, tab| value.set(tab.as_string().unwrap_or_default()));
+    let zag = Zag::new(kinds::tabs, None, props, move |_, tab| value.set(tab.as_string().unwrap_or_default()));
     view! {
         <Provider value=TabsContext { zag, value }>
             <div use:attach=zag.part("root") data-variant=variant.as_str() class=move || merge(tabs::ROOT, class)>{children()}</div>

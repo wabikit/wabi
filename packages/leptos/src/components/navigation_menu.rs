@@ -4,6 +4,7 @@ use super::Orientation;
 use crate::{
     class::merge,
     floating::Floating,
+    kinds,
     part::{context, expect, parts},
     recipes::navigation_menu,
     zag::{Props, Zag, attach, optional},
@@ -24,7 +25,7 @@ pub fn NavigationMenu(
     class: MaybeProp<String>, children: Children,
 ) -> impl IntoView {
     let props = move || Props::new().set("id", optional(id)).set("orientation", orientation.as_str());
-    let zag = Zag::new("navigationMenu", None, props, move |_, value| {
+    let zag = Zag::new(kinds::navigation_menu, None, props, move |_, value| {
         if let Some(on_open_change) = on_open_change {
             on_open_change.run(value.as_string().unwrap_or_default());
         }

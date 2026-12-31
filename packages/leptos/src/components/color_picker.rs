@@ -4,6 +4,7 @@ use crate::{
     Model,
     class::merge,
     floating::{Floating, anchored},
+    kinds,
     part::{expect, hidden_field, options, parts},
     recipes::color_picker,
     zag::{Props, Zag, attach, optional},
@@ -58,7 +59,7 @@ pub fn ColorPicker(
             .set("portal", portal)
             .set("disabled", disabled.get())
     };
-    let zag = Zag::new("colorPicker", None, props, move |name, event| match name {
+    let zag = Zag::new(kinds::color_picker, None, props, move |name, event| match name {
         "open" => open.set(event.is_truthy()),
         "text" => _ = text.try_set(event.as_string().unwrap_or_default()),
         _ => value.set(event.as_string().unwrap_or_default()),

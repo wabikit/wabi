@@ -5,6 +5,7 @@ use crate::{
     class::merge,
     floating::anchored,
     icon::{CALENDAR, Icon},
+    kinds,
     part::{hidden_fields, options},
     recipes::date_picker,
     zag::{Props, Zag, attach, optional, strings},
@@ -43,7 +44,7 @@ impl DateControl {
                 .set("readOnly", read_only.get())
                 .set("disabled", disabled.get())
         };
-        let zag = Zag::new("datePicker", None, props, move |name, event| match name {
+        let zag = Zag::new(kinds::date_picker, None, props, move |name, event| match name {
             "open" => open.set(event.is_truthy()),
             _ => {
                 let mut dates = strings(event);

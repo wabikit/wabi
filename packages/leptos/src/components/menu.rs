@@ -8,6 +8,7 @@ use crate::{
     components::button::trigger_class,
     floating::{Floating, anchored},
     icon::{CHECK, CHEVRON_RIGHT, DOT, Icon},
+    kinds,
     part::{expect, parts},
     zag::{Props, Zag, attach, optional},
 };
@@ -57,7 +58,7 @@ fn root(
     // The machine reports to the context that holds it.
     let context = StoredValue::new(None::<MenuContext>);
     let zag = Zag::new(
-        "menu",
+        kinds::menu,
         None,
         move || Props::new().set("id", optional(id)).set("open", open.get()).set("portal", portal),
         move |name, value| match name {
@@ -83,7 +84,7 @@ fn choose(context: StoredValue<Option<MenuContext>>, value: Option<String>) {
 fn sub(class: MaybeProp<String>, children: Children) -> impl IntoView {
     let parent = MenuContext::expect();
     let zag = Zag::new(
-        "menu",
+        kinds::menu,
         Some(parent.zag),
         move || Props::new().set("portal", parent.portal),
         move |name, value| {

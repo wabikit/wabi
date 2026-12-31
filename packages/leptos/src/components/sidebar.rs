@@ -6,6 +6,7 @@ use crate::{
     class::merge,
     floating::anchored,
     icon::{CHEVRON_RIGHT, Icon, PANEL},
+    kinds,
     part::{context, options, parts},
     recipes::{
         sidebar::{self, RailSide},
@@ -31,7 +32,7 @@ pub fn SidebarProvider(
     class: MaybeProp<String>, children: Children,
 ) -> impl IntoView {
     let props = move || Props::new().set("collapsed", collapsed.get()).set("persistKey", &*persist_key);
-    let zag = Zag::new("sidebar", None, props, move |_, value| collapsed.set(value.is_truthy()));
+    let zag = Zag::new(kinds::sidebar, None, props, move |_, value| collapsed.set(value.is_truthy()));
     let recipe = format!("{}{}", sidebar::PROVIDER, if variant == SidebarVariant::Inset { " bg-sidebar" } else { "" });
     view! {
         <Provider value=SidebarContext { zag }>
@@ -186,7 +187,7 @@ pub fn SidebarMenuButton(
     let Some(text) = tooltip else { return element(children()).into_any() };
     let SidebarContext { zag: parent } = SidebarContext::expect();
     let props = || Props::new().set("open", false).set("openDelay", 0).set("closeDelay", 0);
-    let zag = Zag::new("tooltip", Some(parent), props, |_, _| {});
+    let zag = Zag::new(kinds::tooltip, Some(parent), props, |_, _| {});
     let content = view! { <div use:attach=zag.part("content") data-state="closed" inert hidden class=tooltip::CONTENT>{text}</div> };
     let content = anchored(zag, tooltip::POSITIONER, content.into_any());
     let children = view! { {children()} {content} }.into_any();

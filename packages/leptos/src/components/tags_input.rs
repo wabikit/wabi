@@ -4,6 +4,7 @@ use wasm_bindgen::JsValue;
 use crate::{
     Model,
     class::merge,
+    kinds,
     part::{expect, hidden_fields, parts},
     recipes::tags_input,
     zag::{Props, Zag, attach, optional, strings},
@@ -45,7 +46,7 @@ pub fn TagsInput(
             .set("editable", editable)
             .set("disabled", disabled.get())
     };
-    let zag = Zag::new("tagsInput", None, props, move |_, tags| value.set(strings(tags)));
+    let zag = Zag::new(kinds::tags_input, None, props, move |_, tags| value.set(strings(tags)));
     let fields = move || {
         let Some(name) = name.get() else { return Vec::new() };
         value.get().into_iter().map(|tag| (format!("{name}[]"), tag)).collect()

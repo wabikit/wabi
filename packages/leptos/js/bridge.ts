@@ -4,7 +4,7 @@
 import { VanillaMachine } from "@zag-js/vanilla"
 import { createNormalizer } from "@zag-js/types"
 import { createSpread } from "../../angular/src/lib/spread"
-import { kinds, type Attrs, type Kind } from "./kinds"
+import type { Attrs, Kind } from "./shared"
 
 const normalize = createNormalizer((props) => props as Attrs)
 
@@ -23,7 +23,6 @@ export class Machine {
   /** For what a kind has to remember. */
   readonly state: Attrs = {}
   props: Attrs = {}
-  private readonly kind: Kind
   private readonly parts = new Map<Element, Part>()
   private readonly children = new Set<Machine>()
   private readonly moved = new Map<Element, ChildNode[]>()
@@ -35,9 +34,7 @@ export class Machine {
   private stopped = false
   private scheduled = false
 
-  constructor(kind: string, private readonly send: (name: string, value: unknown) => void, readonly parent?: Machine) {
-    this.kind = kinds[kind]!
-  }
+  constructor(private readonly kind: Kind, private readonly send: (name: string, value: unknown) => void, readonly parent?: Machine) {}
 
   get service() { return this.vanilla!.service }
   get api(): any { return this.vanilla ? this.kind.connect!(this.service, normalize) : this.custom }

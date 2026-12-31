@@ -6,6 +6,7 @@ use crate::{
     class::merge,
     components::button::{button_class, trigger_class},
     floating::Floating,
+    kinds,
     part::{expect, parts},
     recipes::{alert_dialog, dialog, drawer},
     zag::{Props, Zag, attach, optional},
@@ -27,7 +28,7 @@ fn root(
     alert: bool, open: Model<bool>, modal: bool, portal: bool, id: MaybeProp<String>, class: MaybeProp<String>, children: Children,
 ) -> impl IntoView {
     let zag = Zag::new(
-        "dialog",
+        kinds::dialog,
         None,
         move || Props::new().set("id", optional(id)).set("open", open.get()).set("modal", modal).set("portal", portal).set("alert", alert),
         move |_, value| open.set(value.is_truthy()),

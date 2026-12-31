@@ -5,6 +5,7 @@ pub use crate::recipes::number_input::Size as NumberInputSize;
 use crate::{
     Model,
     class::merge,
+    kinds,
     part::{hidden_field, options},
     recipes::{input_otp, number_input},
     zag::{Props, Zag, attach, optional},
@@ -58,7 +59,7 @@ pub fn NumberInput(
             .set("invalid", invalid.get())
             .set("disabled", disabled.get())
     };
-    let zag = Zag::new("numberInput", None, props, move |_, number| value.set(number.as_f64()));
+    let zag = Zag::new(kinds::number_input, None, props, move |_, number| value.set(number.as_f64()));
     let input = move || Props::new().set("ariaLabel", optional(aria_label)).set("placeholder", optional(placeholder));
     let button = format!(
         "{} h-full shrink-0 inline-flex items-center justify-center select-none text-lg leading-none text-muted-foreground transition-colors motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground active:bg-accent/80 disabled:pointer-events-none disabled:opacity-50",
@@ -123,7 +124,7 @@ pub fn InputOtp(
             .set("required", required.get())
             .set("disabled", disabled.get())
     };
-    let zag = Zag::new("pinInput", None, props, move |name, code| {
+    let zag = Zag::new(kinds::pin_input, None, props, move |name, code| {
         let code = code.as_string().unwrap_or_default();
         match (name, on_complete) {
             ("value", _) => value.set(code),

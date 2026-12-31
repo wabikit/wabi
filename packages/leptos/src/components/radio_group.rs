@@ -4,6 +4,7 @@ use super::checkbox::HIDDEN;
 use crate::{
     Model,
     class::merge,
+    kinds,
     part::{expect, hidden_field, parts},
     recipes::{radio_group, rating_group},
     zag::{Props, Zag, attach, optional},
@@ -29,7 +30,7 @@ pub fn RadioGroup(
 ) -> impl IntoView {
     let props =
         move || Props::new().set("id", optional(id)).set("name", optional(name)).set("value", value.get()).set("disabled", disabled.get());
-    let zag = Zag::new("radioGroup", None, props, move |_, chosen| value.set(chosen.as_string().unwrap_or_default()));
+    let zag = Zag::new(kinds::radio_group, None, props, move |_, chosen| value.set(chosen.as_string().unwrap_or_default()));
     view! {
         <Provider value=RadioContext { zag, value, name }>
             <div role="radiogroup" use:attach=zag.part("root") class=move || merge(radio_group::ROOT, class)>{children()}</div>
@@ -95,7 +96,7 @@ pub fn RatingGroup(
             .set("readOnly", read_only.get())
             .set("disabled", disabled.get())
     };
-    let zag = Zag::new("ratingGroup", None, props, move |_, stars| value.set(stars.as_f64().unwrap_or_default()));
+    let zag = Zag::new(kinds::rating_group, None, props, move |_, stars| value.set(stars.as_f64().unwrap_or_default()));
     let text = move || if value.get() > 0.0 { value.get().to_string() } else { String::new() };
     view! {
         <Provider value=RatingContext { zag, count }>

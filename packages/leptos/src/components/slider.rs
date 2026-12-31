@@ -6,6 +6,7 @@ use super::Orientation;
 use crate::{
     OneOrMany,
     class::merge,
+    kinds,
     part::{expect, hidden_fields, parts},
     recipes::slider,
     zag::{Props, Zag, attach, numbers, optional},
@@ -50,7 +51,7 @@ pub fn Slider(
             .set("orientation", orientation.as_str())
             .set("disabled", disabled.get())
     };
-    let zag = Zag::new("slider", None, props, move |_, values| value.set(numbers(values)));
+    let zag = Zag::new(kinds::slider, None, props, move |_, values| value.set(numbers(values)));
     let fields = move || {
         let Some(name) = name.get() else { return Vec::new() };
         let names = if value.many { vec![format!("{name}[min]"), format!("{name}[max]")] } else { vec![name] };

@@ -8,6 +8,7 @@ on:
       - "packages/leptos/**"
       - "packages/angular/src/lib/spread.ts"
       - "registry/themes/**"
+      - "registry/components/_shared/toast_stack.js"
       - ".github/workflows/leptos-ci.yml"
   pull_request:
     paths: *paths

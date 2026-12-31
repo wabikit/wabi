@@ -5,6 +5,7 @@ use leptos::prelude::*;
 pub use crate::recipes::toast::{Appearance as ToastAppearance, ToasterPlacement};
 use crate::{
     class::merge,
+    kinds,
     recipes::toast,
     zag::{Props, Zag, attach},
 };
@@ -102,7 +103,7 @@ pub fn Toaster(
     let own = id.clone();
     let records = move || TOASTS.get().into_iter().filter(|record| record.toast.toaster == own).collect::<Vec<_>>();
     let props = move || Props::new().set("placement", placement.as_str()).set("visibleCount", visible_count).set("gap", gap);
-    let zag = Zag::new("toaster", None, props, |name, id| {
+    let zag = Zag::new(kinds::toaster, None, props, |name, id| {
         let Some(id) = id.as_f64() else { return };
         if name == "remove" {
             TOASTS.update(|toasts| toasts.retain(|record| f64::from(record.id) != id));

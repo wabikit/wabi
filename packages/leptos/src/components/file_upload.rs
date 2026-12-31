@@ -7,6 +7,7 @@ use super::slider::array;
 use crate::{
     Model,
     class::merge,
+    kinds,
     part::{expect, parts},
     recipes::file_upload,
     zag::{Props, Zag, attach, optional, strings},
@@ -61,7 +62,7 @@ pub fn FileUpload(
             .set("name", field().map_or(JsValue::UNDEFINED, JsValue::from))
             .set("disabled", disabled.get())
     };
-    let zag = Zag::new("fileUpload", None, props, move |name, event| {
+    let zag = Zag::new(kinds::file_upload, None, props, move |name, event| {
         let list = Array::from(&event).into_iter();
         if name == "files" {
             files.set(list.map(JsCast::unchecked_into).collect());

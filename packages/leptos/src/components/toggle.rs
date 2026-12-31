@@ -4,6 +4,7 @@ pub use crate::recipes::toggle::{Appearance as ToggleAppearance, Size as ToggleS
 use crate::{
     Model,
     class::merge,
+    kinds,
     part::{context, hidden_fields},
     recipes::{toggle, toggle_group},
     zag::{Props, Zag, attach, optional, strings},
@@ -19,7 +20,7 @@ pub fn Toggle(
     class: MaybeProp<String>, children: Children,
 ) -> impl IntoView {
     let props = move || Props::new().set("pressed", pressed.get()).set("disabled", disabled.get());
-    let zag = Zag::new("toggle", None, props, move |_, value| pressed.set(value.is_truthy()));
+    let zag = Zag::new(kinds::toggle, None, props, move |_, value| pressed.set(value.is_truthy()));
     let class = move || merge(&format!("{} {} {}", toggle::ROOT, appearance.get().class(), size.get().class()), class);
     let state = pressed.get_untracked();
     view! {
@@ -56,7 +57,7 @@ pub fn ToggleGroup(
 ) -> impl IntoView {
     let props =
         move || Props::new().set("id", optional(id)).set("value", value.get()).set("multiple", multiple).set("disabled", disabled.get());
-    let zag = Zag::new("toggleGroup", None, props, move |_, pressed| value.set(strings(pressed)));
+    let zag = Zag::new(kinds::toggle_group, None, props, move |_, pressed| value.set(strings(pressed)));
     let fields = move || {
         let Some(name) = name.get() else { return Vec::new() };
         let name = if multiple { format!("{name}[]") } else { name };

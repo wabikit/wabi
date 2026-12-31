@@ -6,6 +6,7 @@ use crate::{
     class::merge,
     floating::{Floating, anchored},
     icon::{CHECK, CHEVRON_DOWN, Icon},
+    kinds,
     part::{expect, hidden_field, parts},
     recipes::combobox,
     zag::{Props, Zag, attach, optional},
@@ -54,7 +55,7 @@ pub fn Combobox(
             .set("portal", portal)
             .set("disabled", disabled.get())
     };
-    let zag = Zag::new("combobox", None, props, move |name, event| {
+    let zag = Zag::new(kinds::combobox, None, props, move |name, event| {
         let text = event.as_string().unwrap_or_default();
         match (name, on_search) {
             ("value", _) => value.set(text),

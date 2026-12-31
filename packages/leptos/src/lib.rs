@@ -8,6 +8,9 @@ mod components;
 mod recipes;
 mod floating;
 mod icon;
+#[rustfmt::skip]
+#[path = "generated/kinds.rs"]
+mod kinds;
 mod model;
 mod part;
 mod zag;

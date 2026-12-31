@@ -4,6 +4,7 @@ use crate::{
     Model,
     class::merge,
     icon::{CHEVRON_DOWN, Icon},
+    kinds,
     part::{context, expect, parts},
     recipes::{accordion, collapsible},
     zag::{Props, Zag, attach, optional, strings},
@@ -32,7 +33,7 @@ pub fn Accordion(
             .set("collapsible", collapsible)
             .set("disabled", disabled.get())
     };
-    let zag = Zag::new("accordion", None, props, move |_, open| value.set(strings(open)));
+    let zag = Zag::new(kinds::accordion, None, props, move |_, open| value.set(strings(open)));
     view! {
         <Provider value=AccordionContext { zag }>
             <Provider value=value>
@@ -153,7 +154,7 @@ pub fn Collapsible(
     class: MaybeProp<String>, children: Children,
 ) -> impl IntoView {
     let props = move || Props::new().set("id", optional(id)).set("open", open.get()).set("disabled", disabled.get());
-    let zag = Zag::new("collapsible", None, props, move |_, value| open.set(value.is_truthy()));
+    let zag = Zag::new(kinds::collapsible, None, props, move |_, value| open.set(value.is_truthy()));
     view! {
         <Provider value=CollapsibleContext { zag, open: open.get_untracked() }>
             <div use:attach=zag.part("root") class=move || merge(collapsible::ROOT, class)>{children()}</div>

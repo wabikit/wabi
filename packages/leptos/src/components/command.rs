@@ -6,6 +6,7 @@ use super::dialog::DialogContext;
 use crate::{
     class::merge,
     floating::Floating,
+    kinds,
     part::{expect, parts},
     recipes::command,
     zag::{Props, Zag, attach, optional},
@@ -41,7 +42,7 @@ pub fn CommandDialog(
 ) -> impl IntoView {
     let dialog = DialogContext::expect().zag;
     let handlers = StoredValue::new(HashMap::<String, Callback<()>>::new());
-    let zag = Zag::new("command", Some(dialog), Props::new, move |_, value| {
+    let zag = Zag::new(kinds::command, Some(dialog), Props::new, move |_, value| {
         let value = value.as_string().unwrap_or_default();
         if let Some(run) = handlers.try_with_value(|handlers| handlers.get(&value).copied()).flatten() {
             run.run(());

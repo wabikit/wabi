@@ -6,6 +6,7 @@ use crate::{
     class::merge,
     floating::{Floating, anchored},
     icon::{CHECK, CHEVRON_DOWN, Icon},
+    kinds,
     part::expect,
     recipes::select,
     zag::{Props, Zag, attach, optional},
@@ -64,7 +65,7 @@ pub fn Select(
     class: MaybeProp<String>, children: Children,
 ) -> impl IntoView {
     let zag = Zag::new(
-        "select",
+        kinds::select,
         None,
         move || {
             Props::new()

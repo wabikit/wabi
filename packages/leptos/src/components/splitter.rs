@@ -5,6 +5,7 @@ use super::{Orientation, slider::array};
 use crate::{
     Model,
     class::merge,
+    kinds,
     part::context,
     recipes::splitter,
     zag::{Props, Zag, attach, numbers, optional},
@@ -51,7 +52,7 @@ pub fn Splitter(
             .set("size", array(size.get()))
             .set("orientation", orientation.as_str())
     };
-    let zag = Zag::new("splitter", None, props, move |_, sizes| size.set(numbers(sizes)));
+    let zag = Zag::new(kinds::splitter, None, props, move |_, sizes| size.set(numbers(sizes)));
     view! {
         <Provider value=SplitterContext { zag }>
             <div use:attach=zag.part("root") class=move || class.get()>{children()}</div>

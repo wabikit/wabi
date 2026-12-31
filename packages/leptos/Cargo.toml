@@ -10,7 +10,7 @@ repository = "https://github.com/wabikit/wabi"
 readme = "README.md"
 keywords = ["leptos", "components", "ui", "tailwindcss", "accessibility"]
 categories = ["gui", "web-programming", "wasm"]
-include = ["/src/**", "/js/wabi.js", "/styles/**", "/README.md", "/LICENSE"]
+include = ["/src/**", "/js/bundle/**", "/styles/**", "/README.md", "/LICENSE"]
 publish = false
 
 [features]

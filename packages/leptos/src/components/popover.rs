@@ -5,6 +5,7 @@ use crate::{
     class::merge,
     components::button::{button_class, trigger_class},
     floating::{Floating, anchored},
+    kinds,
     part::context,
     recipes::{hover_card, popover, tooltip},
     zag::{Props, Zag, attach, optional},
@@ -13,7 +14,7 @@ use crate::{
 /// A root, and its content next to the trigger.
 macro_rules! anchored_overlay {
     (
-        $kind:literal, $context:ident, $root_name:literal, $recipe:ident, $(#[$doc:meta])* $root:ident, $content:ident,
+        $kind:ident, $context:ident, $root_name:literal, $recipe:ident, $(#[$doc:meta])* $root:ident, $content:ident,
         { $($(#[$prop_doc:meta])* $prop:ident: $type:ty = $default:expr => $key:literal),* $(,)? }
     ) => {
         context!($context, $root_name);
@@ -31,7 +32,7 @@ macro_rules! anchored_overlay {
             children: Children,
         ) -> impl IntoView {
             let props = move || Props::new().set("id", optional(id)).set("open", open.get()).set("portal", portal)$(.set($key, $prop))*;
-            let zag = Zag::new($kind, None, props, move |_, value| open.set(value.is_truthy()));
+            let zag = Zag::new(kinds::$kind, None, props, move |_, value| open.set(value.is_truthy()));
             view! {
                 <Provider value=$context { zag }>
                     <div class=move || merge("inline-block", class)>{children()}</div>
@@ -79,7 +80,7 @@ macro_rules! trigger {
 }
 
 anchored_overlay!(
-    "popover", PopoverContext, "Popover", popover,
+    popover, PopoverContext, "Popover", popover,
     /// Name its content with an `attr:aria-label`.
     Popover, PopoverContent,
     {
@@ -109,7 +110,7 @@ pub fn PopoverClose(
 }
 
 anchored_overlay!(
-    "tooltip", TooltipContext, "Tooltip", tooltip,
+    tooltip, TooltipContext, "Tooltip", tooltip,
     /// Describes its trigger on hover and focus.
     Tooltip, TooltipContent,
     {
@@ -123,7 +124,7 @@ anchored_overlay!(
 trigger!(TooltipTrigger, TooltipContext, "");
 
 anchored_overlay!(
-    "hoverCard", HoverCardContext, "HoverCard", hover_card,
+    hover_card, HoverCardContext, "HoverCard", hover_card,
     /// More about its trigger, on hover.
     HoverCard, HoverCardContent,
     {

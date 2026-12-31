@@ -2,12 +2,10 @@
 
 Leptos version of [Wabi](https://github.com/wabikit/wabi). Styles come from the
 same recipes and themes as the Rails gem and the Vue and Angular packages.
-Behavior comes from Zag.js: the crate includes it as one JavaScript file, which
-Trunk and cargo-leptos pick up by themselves.
+Behavior comes from Zag.js: the crate includes it as one JavaScript file per
+component, and the browser loads only those that your app uses.
 
-Not published yet. It has Button, Dialog, AlertDialog, Drawer, Select, Checkbox,
-Switch, DropdownMenu, ContextMenu, Card, Badge, Alert, Input and Label. The rest
-of the 49 components are on their way, and names may still change.
+It has the 49 components. It is not published yet, and names may still change.
 
 It needs Leptos 0.8, Rust 1.88 and Tailwind CSS 4. Turn on the same feature as in
 Leptos: `csr`, `hydrate` or `ssr`.
@@ -53,10 +51,23 @@ fn Profile() -> impl IntoView {
 }
 ```
 
+## With Trunk
+
+Trunk builds the files in, but it also preloads the ones your app does not use.
+Say in `Trunk.toml` what to preload:
+
+```toml
+[build]
+pattern_preload = '<link rel="modulepreload" href="{base}{js}"><link rel="preload" href="{base}{wasm}" as="fetch" type="application/wasm" crossorigin>'
+```
+
 ## Conventions
 
 - `open`, `value` and `checked` are two-way. Pass an `RwSignal`, a
   `(ReadSignal, WriteSignal)` pair, or a plain value to only set the start.
+- `Slider`, `Calendar` and `DatePicker` take one value or a `Vec` of them.
+- Dates are ISO strings: `"2026-01-31"`.
+- `show_toast("Saved")` works anywhere in the browser once the page has a `<Toaster />`.
 - `class` wins over the built-in classes. Other attributes go on with `attr:`,
   and on an overlay's content part they land on the content itself.
 - Your `on:` listeners run first: `prevent_default()` skips the built-in behavior.

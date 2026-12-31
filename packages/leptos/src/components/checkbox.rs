@@ -4,6 +4,7 @@ use crate::{
     Model,
     class::merge,
     icon::{CHECK, Icon},
+    kinds,
     recipes::{checkbox, switch},
     zag::{Props, Zag, attach, optional},
 };
@@ -32,7 +33,7 @@ pub fn Checkbox(
 ) -> impl IntoView {
     let has_label = children.is_some();
     let zag = Zag::new(
-        "checkbox",
+        kinds::checkbox,
         None,
         move || {
             Props::new()
@@ -98,7 +99,7 @@ pub fn Switch(
     let has_label = children.is_some();
     let state = if checked.get_untracked() { "checked" } else { "unchecked" };
     let zag = Zag::new(
-        "switch",
+        kinds::switch_,
         None,
         move || {
             Props::new()

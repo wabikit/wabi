@@ -5,6 +5,7 @@ use crate::{
     Model,
     class::merge,
     icon::{CHECK, CHEVRON_RIGHT, FILE, FOLDER, FOLDER_OPEN, Icon},
+    kinds,
     recipes::tree_view,
     zag::{Attach, Props, Zag, attach, optional, strings},
 };
@@ -74,7 +75,7 @@ pub fn TreeView(
             .set("selected", selected.get())
             .set("checked", checked.get())
     };
-    let zag = Zag::new("treeView", None, props, move |name, values| {
+    let zag = Zag::new(kinds::tree_view, None, props, move |name, values| {
         let model = match name {
             "expanded" => expanded,
             "selected" => selected,

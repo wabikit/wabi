@@ -4,13 +4,13 @@ use js_sys::{Object, Reflect};
 use leptos::{prelude::*, tachys::renderer::types::Element};
 use wasm_bindgen::prelude::*;
 
-#[wasm_bindgen(module = "/js/wabi.js")]
+#[wasm_bindgen(module = "/js/bundle/core.js")]
 extern "C" {
     #[derive(Clone)]
     type Machine;
 
     #[wasm_bindgen(constructor)]
-    fn new(kind: &str, emit: &Closure<dyn Fn(String, JsValue)>, parent: Option<Machine>) -> Machine;
+    fn new(kind: &JsValue, emit: &Closure<dyn Fn(String, JsValue)>, parent: Option<Machine>) -> Machine;
     #[wasm_bindgen(method)]
     fn part(this: &Machine, el: &Element, name: &str, props: &Object);
     #[wasm_bindgen(method)]
@@ -54,14 +54,14 @@ impl Zag {
     /// `props` is read again whenever a signal in it changes. `emit` receives the
     /// changes that the machine makes to them.
     pub fn new(
-        kind: &'static str, parent: Option<Zag>, props: impl Fn() -> Props + 'static, emit: impl Fn(&str, JsValue) + 'static,
+        kind: fn() -> JsValue, parent: Option<Zag>, props: impl Fn() -> Props + 'static, emit: impl Fn(&str, JsValue) + 'static,
     ) -> Self {
         if cfg!(feature = "ssr") {
             return Self(StoredValue::new_local(None));
         }
         let emit = Closure::new(move |name: String, value: JsValue| emit(&name, value));
         let parent = parent.and_then(|parent| parent.machine());
-        let machine = Machine::new(kind, &emit, parent);
+        let machine = Machine::new(&kind(), &emit, parent);
         let zag = Self(StoredValue::new_local(Some(Running { machine, _emit: emit })));
         // Effects run once the elements are on the page, parents first.
         Effect::new(move |_| {

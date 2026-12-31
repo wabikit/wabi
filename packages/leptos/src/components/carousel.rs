@@ -5,6 +5,7 @@ use crate::{
     Model,
     class::merge,
     icon::{CHEVRON_LEFT, CHEVRON_RIGHT, Icon},
+    kinds,
     part::{context, parts},
     recipes::carousel,
     zag::{Props, Zag, attach, optional},
@@ -40,7 +41,7 @@ pub fn Carousel(
             .set("orientation", orientation.as_str())
             .set("page", page.get())
     };
-    let zag = Zag::new("carousel", None, props, move |_, value| {
+    let zag = Zag::new(kinds::carousel, None, props, move |_, value| {
         let index = value.as_f64().unwrap_or_default() as u32;
         let pages = slide_count.get_untracked().div_ceil(slides_per_page.get_untracked().max(1));
         announcement.set(format!("Slide {} of {pages}", index + 1));
