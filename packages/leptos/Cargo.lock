@@ -966,6 +966,7 @@ name = "playground"
 version = "0.0.0"
 dependencies = [
  "console_error_panic_hook",
+ "js-sys",
  "leptos",
  "wabikit-leptos",
  "web-sys",

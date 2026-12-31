@@ -16,6 +16,8 @@ extern "C" {
     #[wasm_bindgen(method)]
     fn update(this: &Machine, props: &Object);
     #[wasm_bindgen(method)]
+    fn schedule(this: &Machine);
+    #[wasm_bindgen(method)]
     fn stop(this: &Machine);
 }
 
@@ -105,14 +107,24 @@ pub(crate) fn attach(el: Element, Attach { zag, name, props }: Attach) {
         }
     };
     untrack(&register);
-    Effect::new(move |previous: Option<()>| {
-        // The first run only finds out which signals to follow.
-        let _ = previous;
-        register();
+    // Again on the page, and whenever a signal in the props changes.
+    Effect::new(move |_| register());
+    on_cleanup(move || {
+        if let Some(machine) = zag.machine() {
+            machine.schedule();
+        }
     });
 }
 
-/// The id of an element, when the caller sets one.
+/// `undefined` in JavaScript for a value the caller did not give.
 pub(crate) fn optional(value: MaybeProp<String>) -> JsValue {
     value.get().map_or(JsValue::UNDEFINED, JsValue::from)
+}
+
+/// Reads what a machine emits.
+pub(crate) fn strings(value: JsValue) -> Vec<String> {
+    js_sys::Array::from(&value).iter().filter_map(|item| item.as_string()).collect()
+}
+pub(crate) fn numbers(value: JsValue) -> Vec<f64> {
+    js_sys::Array::from(&value).iter().filter_map(|item| item.as_f64()).collect()
 }
