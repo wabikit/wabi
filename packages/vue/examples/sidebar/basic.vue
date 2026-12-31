@@ -25,7 +25,7 @@ import {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
-      <SidebarInset class="min-h-0 p-4">
+      <SidebarInset as="div" class="min-h-0 p-4">
         <SidebarTrigger />
         <p class="mt-4 text-sm">Your page goes here.</p>
       </SidebarInset>
