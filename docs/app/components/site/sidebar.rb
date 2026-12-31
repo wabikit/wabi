@@ -6,6 +6,7 @@ module Components
       GUIDES = {
         "rails" => [["Introduction", "getting-started"], ["Theming", "theming"], ["Theme gallery", "themes"], ["Philosophy", "philosophy"]],
         "vue"   => [["Introduction", "getting-started"], ["Conventions", "conventions"], ["Theming", "theming"]],
+        "angular" => [["Introduction", "getting-started"], ["Conventions", "conventions"], ["Theming", "theming"]],
       }.freeze
 
       COMPONENTS = {

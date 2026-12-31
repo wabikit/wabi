@@ -5,23 +5,23 @@ module Views
     # type: software. deal: hero split, nav mega, close word, footer statement, rhythm surface pairs,
     # buttons pill, palette graphite-safety-orange, Urbanist + DM Mono. moment: iris-opens (#frameworks).
     class Home < Views::Base
-      TITLE = "Wabi: UI components for Rails and Vue"
-      DESCRIPTION = "49 accessible components with the same names, parts and eight themes in Rails and Vue. Free and open source."
+      TITLE = "Wabi: UI components for Rails, Vue and Angular"
+      DESCRIPTION = "49 accessible components with the same names, parts and eight themes in Rails, Vue and Angular. Free and open source."
       REPO = ::Components::Site::GithubStar::REPO_URL
       ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
       CHEVRON = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
       QUESTIONS = [
         ["Are the components free?", "Yes. Wabi is open source under the MIT license, for personal and commercial work."],
-        ["Do I own the component code?", "In Rails, yes: a generator copies each component into your app and you edit it there. In Vue, the components stay in a package and you change them with classes and themes."],
-        ["Is the Vue package on npm?", "Yes, as @wabikit/vue. It is an alpha with all 49 components, so names and props may still change."],
-        ["When do the Rust and Angular versions arrive?", "There is no date. Angular is in progress, Leptos follows, and Dioxus comes after it."],
+        ["Do I own the component code?", "In Rails, yes: a generator copies each component into your app and you edit it there. In Vue and Angular, the components stay in a package and you change them with classes and themes."],
+        ["Are the Vue and Angular packages on npm?", "Yes, as @wabikit/vue and @wabikit/angular. Both are alphas with all 49 components, so names may still change."],
+        ["When do the Rust versions arrive?", "There is no date. Leptos is next, and Dioxus comes after it."],
         ["Do the components work with a keyboard?", "Yes. Menus, dialogs, dates and the rest can be used without a mouse, and each page lists its keys."],
       ].freeze
 
       DIAGRAM = {
         layout: "bowtie",
-        alt: "The class recipes, the eight themes and the Zag.js behavior feed one core, which Rails and Vue use today and Angular will use next.",
+        alt: "The class recipes, the eight themes and the Zag.js behavior feed one core, which Rails, Vue and Angular use.",
         sources: [
           { label: "Class names", icon: "ui:shapes", sub: "49 components" },
           { label: "Themes", icon: "ui:palette", sub: "8 palettes" },
@@ -31,7 +31,7 @@ module Views
         targets: [
           { label: "Rails", icon: "ruby", sub: "Stable" },
           { label: "Vue", icon: "vue", sub: "Alpha" },
-          { label: "Angular", icon: "angular", sub: "In progress" },
+          { label: "Angular", icon: "angular", sub: "Alpha" },
         ],
       }.freeze
 
@@ -74,7 +74,7 @@ module Views
 
       # A link that follows the chosen framework.
       def docs_link(kind, **attrs, &)
-        paths = %w[rails vue].to_h { |id| [id.to_sym, ::Framework.find(id).public_send(kind)] }
+        paths = ::Framework.available.to_h { |fw| [fw.id.to_sym, fw.public_send(kind)] }
         a(href: paths[:rails], data: { "site--home-target": "link", **paths }, **attrs, &)
       end
 
@@ -129,7 +129,7 @@ module Views
           div(class: "menu-col span-3") do
             p(class: "t-label") { group }
             items.each do |slug, text|
-              paths = %w[rails vue].to_h { |id| [id.to_sym, ::Framework.find(id).component_path(slug)] }
+              paths = ::Framework.available.to_h { |fw| [fw.id.to_sym, fw.component_path(slug)] }
               a(href: paths[:rails], data: { "site--home-target": "link", **paths }) do
                 plain ::Components::Site::Sidebar.component_name(slug)
                 span { text }
@@ -146,10 +146,10 @@ module Views
               div(class: "hero__text span-5") do
                 p(class: "hero__kicker") do
                   span(class: "dot", "aria-hidden": "true")
-                  plain "Rails 1.0.1 is out. Vue is in alpha."
+                  plain "Rails 1.0.1 is out. Vue and Angular are in alpha."
                 end
-                h1(id: "hero-h") { "UI components for Rails and Vue" }
-                p(class: "hero__lead") { "49 accessible components with the same names, parts and themes in both. Angular, Leptos and Dioxus are planned." }
+                h1(id: "hero-h") { "UI components for Rails, Vue and Angular" }
+                p(class: "hero__lead") { "49 accessible components with the same names, parts and themes in all three. Leptos and Dioxus are planned." }
                 div(class: "btn-row") do
                   primary "Read the docs"
                   docs_link(:components_path, class: "btn btn--secondary") { "See 49 components" }
@@ -172,6 +172,7 @@ module Views
                 end
                 source_pane("rails", ::Components::Site::Home::InviteCard.rails_source, Rouge::Lexers::Ruby.new)
                 source_pane("vue", ::Components::Site::Home::InviteCard.vue_source, Rouge::Lexers::HTML.new, hidden: true)
+                source_pane("angular", ::Components::Site::Home::InviteCard.angular_source, Rouge::Lexers::AngularTemplate.new, hidden: true)
               end
             end
           end
@@ -208,24 +209,30 @@ module Views
         section(class: "section ground-surface", id: "frameworks", "aria-labelledby": "frameworks-h",
                 data: { moment: "iris-opens", "moment-opts": '{"from":"base"}' }) do
           div(class: "wrap") do
-            div(class: "section-head") { heading("frameworks", "Two frameworks today, three planned.", "Each one has its own docs.") }
+            div(class: "section-head") { heading("frameworks", "Three frameworks today, two planned.", "Each one has its own docs.") }
             div(class: "fw-grid fill") do
               ready("rails", "A generator copies the Phlex components into your app, with Stimulus for the behavior.", <<~RUBY, Rouge::Lexers::Ruby.new)
                 # bin/rails g wabi:add tooltip
                 render Tooltip.new do
-                  render TooltipTrigger.new { "Export" }
-                  render TooltipContent.new { "Downloads a CSV" }
+                  render TooltipTrigger.new { "Save" }
+                  render TooltipContent.new { "As CSV" }
                 end
               RUBY
               ready("vue", "Components with v-model and types, in one package. Alpha on npm.", <<~VUE, Rouge::Lexers::HTML.new)
                 <!-- import from "@wabikit/vue" -->
                 <Tooltip>
-                  <TooltipTrigger>Export</TooltipTrigger>
-                  <TooltipContent>Downloads a CSV</TooltipContent>
+                  <TooltipTrigger>Save</TooltipTrigger>
+                  <TooltipContent>As CSV</TooltipContent>
                 </Tooltip>
               VUE
-              planned("angular", "In progress. The next one.")
-              planned("leptos", "Rust. It follows Angular.")
+              ready("angular", "Directives for your own elements, with signals and forms. Alpha on npm.", <<~HTML, Rouge::Lexers::AngularTemplate.new)
+                <!-- import from "@wabikit/angular" -->
+                <div wabiTooltip>
+                  <button wabiTooltipTrigger>Save</button>
+                  <div wabiTooltipContent>As CSV</div>
+                </div>
+              HTML
+              planned("leptos", "Rust. The next one.")
               planned("dioxus", "Rust. It follows Leptos.")
             end
           end
@@ -257,9 +264,9 @@ module Views
         section(class: "section", id: "how", "aria-labelledby": "how-h") do
           div(class: "wrap grid grid--middle") do
             div(class: "span-5 stack-5") do
-              heading("how", "Rails and Vue share their class names and themes")
-              p(class: "t-lead") { "Both live in one place, and Zag.js handles keys and focus. A fix to a color reaches both frameworks." }
-              p { "Each framework gets components written its own way: Phlex classes in Rails, single components with v-model in Vue." }
+              heading("how", "Rails, Vue and Angular share class names and themes")
+              p(class: "t-lead") { "Both live in one place, and Zag.js handles keys and focus. A fix to a color reaches all three." }
+              p { "Each framework gets components written its own way: Phlex classes in Rails, single components with v-model in Vue, directives with signals in Angular." }
               p { a(class: "link", href: "#{REPO}") { "Browse the repository" } }
             end
             div(class: "span-6 start-7") do
@@ -281,6 +288,7 @@ module Views
               ul(class: "needs") do
                 need("ruby", "Rails", "Rails 8, Phlex and Tailwind CSS 4")
                 need("vue", "Vue", "Vue 3.5 and Tailwind CSS 4")
+                need("angular", "Angular", "Angular 22 and Tailwind CSS 4")
               end
               p { a(class: "link", href: "#{REPO}/issues") { "Open an issue" } }
             end
@@ -319,12 +327,13 @@ module Views
             end
             div(class: "closing__links") do
               div(class: "grid") do
-                div(class: "span-6 stack-4") do
+                div(class: "span-4 stack-4") do
                   logo
                   p(class: "footer__lede") { "Open source UI components, MIT license." }
                 end
                 footer_column("Rails", ["Getting started", "/docs/getting-started"], ["Components", "/docs/components"], ["Themes", "/docs/themes"])
                 footer_column("Vue", ["Getting started", "/docs/vue/getting-started"], ["Components", "/docs/vue/components"], ["Theming", "/docs/vue/theming"])
+                footer_column("Angular", ["Getting started", "/docs/angular/getting-started"], ["Components", "/docs/angular/components"], ["Theming", "/docs/angular/theming"])
                 footer_column("Project", ["GitHub", REPO], ["Issues", "#{REPO}/issues"], ["Philosophy", "/docs/philosophy"])
               end
               div(class: "footer__legal") do

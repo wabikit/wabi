@@ -10,13 +10,15 @@ Rails.application.routes.draw do
   get "/docs/components/:name",                to: "components#show",  as: :component_doc,
       constraints: { name: /[a-z][a-z0-9_]*/ }
 
-  scope "/docs/vue", as: :vue do
-    get "/",                to: redirect("/docs/vue/getting-started"), as: :docs
-    get "/getting-started", to: "vue_docs#getting_started"
-    get "/conventions",     to: "vue_docs#conventions"
-    get "/theming",         to: "vue_docs#theming"
-    get "/components",      to: "vue_docs#components"
-    get "/components/:name", to: "vue_docs#component", constraints: { name: /[a-z][a-z0-9_]*/ }
+  %w[vue angular].each do |framework|
+    scope "/docs/#{framework}", controller: "framework_docs", defaults: { framework: framework } do
+      get "/",                 to: redirect("/docs/#{framework}/getting-started")
+      get "/getting-started",  action: :getting_started
+      get "/conventions",      action: :conventions
+      get "/theming",          action: :theming
+      get "/components",       action: :components
+      get "/components/:name", action: :component, constraints: { name: /[a-z][a-z0-9_]*/ }
+    end
   end
   # Frameworks without a library yet
   get "/docs/:framework", to: "pages#planned_framework",

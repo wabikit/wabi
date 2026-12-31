@@ -55,7 +55,7 @@ module Views
               section "Differences from Rails"
               div(class: "docs-table", tabindex: "0", role: "region", "aria-label": "Differences from Rails") do
                 table do
-                  thead { tr { ["", "Rails", "Vue"].each { |head| th(scope: "col") { head } } } }
+                  thead { tr { ["Topic", "Rails", "Vue"].each { |head| th(scope: "col") { head } } } }
                   tbody do
                     DIFFERENCES.each { |row| tr { row.each { |cell| td { rich(cell) } } } }
                   end

@@ -7,8 +7,7 @@ module Views
         include Prose
 
         ORDER = {
-          "angular" => "Angular is in progress: all 49 components work, and the package is not published yet.",
-          "leptos"  => "Leptos comes after Angular.",
+          "leptos"  => "Leptos is the next one, after Rails, Vue and Angular.",
           "dioxus"  => "Dioxus comes after Leptos. Both use Rust, so much of the work carries over.",
         }.freeze
 
@@ -27,7 +26,7 @@ module Views
               section "What will be the same"
               bullets [
                 "The names of the components and their parts: `Dialog`, `DialogTrigger`, `DialogContent`.",
-                "The class names, which are already shared between Rails and Vue.",
+                "The class names, which are already shared between Rails, Vue and Angular.",
                 "The eight themes and dark mode.",
               ]
 

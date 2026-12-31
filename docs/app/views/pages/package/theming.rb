@@ -2,9 +2,11 @@
 
 module Views
   module Pages
-    module Vue
+    module Package
       class Theming < Views::Base
         include Docs::Prose
+
+        def initialize(framework:) = @package = "@wabikit/#{framework.id}"
 
         def view_template
           render ::Components::Site::Layout.new(title: "Theming", chrome: :full) do
@@ -20,8 +22,8 @@ module Views
               para "Import the theme after the styles, then name it on the `html` element."
               snippet <<~CSS, language: "css"
                 @import "tailwindcss";
-                @import "@wabikit/vue/styles.css";
-                @import "@wabikit/vue/themes/rose.css";
+                @import "#{@package}/styles.css";
+                @import "#{@package}/themes/rose.css";
               CSS
               snippet '<html data-theme="rose">', language: "html"
               para "You can import several themes and change `data-theme` while the app runs."

@@ -11,7 +11,7 @@ module Components
       include Phlex::Rails::Helpers::Request
 
       CHROME_VALUES = [:bare, :sidebar_only, :full].freeze
-      DESCRIPTION = "Documentation for Wabi, a library of 49 accessible UI components for Rails and Vue."
+      DESCRIPTION = "Documentation for Wabi, a library of 49 accessible UI components for Rails, Vue and Angular."
 
       def initialize(title:, chrome: :bare, description: DESCRIPTION)
         raise ArgumentError, "chrome must be one of #{CHROME_VALUES}" unless CHROME_VALUES.include?(chrome)
@@ -40,7 +40,7 @@ module Components
 
       def framework = ::Framework.for_path(request.path)
 
-      # "Button in Vue": two frameworks document the same component.
+      # "Button in Vue": every framework documents the same component.
       def page_title
         @chrome == :bare ? "#{@title} — Wabi" : "#{@title} in #{framework.name} — Wabi"
       end

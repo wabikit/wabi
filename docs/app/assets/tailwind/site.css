@@ -169,7 +169,7 @@
   .docs-table table { width: 100%; font-size: .9375rem; border-collapse: collapse; }
   .docs-table th { text-align: left; font-weight: 500; color: hsl(var(--muted-foreground)); }
   .docs-table :is(th, td) { padding: .625rem 1rem .625rem 0; border-bottom: 1px solid hsl(var(--border)); vertical-align: top; }
-  .vue-example { min-height: 2.5rem; }
+  .live-example { min-height: 2.5rem; }
 }
 
 /* Every page writes the same elements; this is their one style. Unlayered on

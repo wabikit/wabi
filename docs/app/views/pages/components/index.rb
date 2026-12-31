@@ -50,7 +50,7 @@ module Views
         private
 
         def description(slug)
-          (@framework.id == "vue" && VueDocs.description(slug)) || self.class.descriptions.fetch(slug, "")
+          (@framework.id != "rails" && FrameworkDocs.for(@framework.id).description(slug)) || self.class.descriptions.fetch(slug, "")
         end
       end
     end

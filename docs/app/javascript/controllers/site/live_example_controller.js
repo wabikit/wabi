@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-// Mounts one Vue example. The page preloads the scripts; if the server fails
+// Mounts one Vue or Angular example. The page preloads the scripts; if the server fails
 // to send one, the import is tried again.
 export default class extends Controller {
   static values = { id: String, src: String }
@@ -18,7 +18,7 @@ export default class extends Controller {
           continue
         }
         this.element.textContent = "This example could not be loaded. The Code tab still has its source."
-        console.error("[site--vue-example]", error)
+        console.error("[site--live-example]", error)
         return
       }
     }

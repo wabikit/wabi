@@ -2,9 +2,11 @@
 @import "./wabi/tokens.css";
 @import "./site.css";
 
-/* Classes used by the Vue library and its examples. */
+/* Classes used by the Vue and Angular libraries and their examples. */
 @source "../../../../packages/vue/src";
 @source "../../../../packages/vue/examples";
+@source "../../../../packages/angular/src";
+@source "../../../../packages/angular/examples";
 /* Grid classes of the home page's design kit (public/kit), not Tailwind's. */
 @source not inline("start-7");
 @source not inline("start-10");

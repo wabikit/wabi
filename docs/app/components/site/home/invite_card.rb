@@ -4,17 +4,17 @@ module Components
   module Site
     module Home
       # The card on the home page. The code beside it is read from this file and
-      # from the Vue example, so it is always the code that runs.
+      # from the examples of each package, so it is always the code that runs.
       class InviteCard < Components::Base
         include Components::UI
-
-        VUE_FILE = VueDocs::ROOT.join("card/invite.vue")
 
         def self.rails_source
           File.read(__FILE__)[/# code\n(.*?)^\s*# end code/m, 1].gsub("::Components", "Components").then { |code| code.gsub(/^ {10}/, "") }
         end
 
-        def self.vue_source = VUE_FILE.read[%r{<template>\n(.*?)</template>}m, 1].gsub(/^  /, "")
+        def self.vue_source = FrameworkDocs.for("vue").source("card/invite")[%r{<template>\n(.*?)</template>}m, 1].gsub(/^  /, "")
+
+        def self.angular_source = FrameworkDocs.for("angular").source("card/invite")[/template: `\n(.*?)^  `/m, 1].gsub(/^    /, "")
 
         def view_template
           # code

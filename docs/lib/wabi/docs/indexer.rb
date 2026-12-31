@@ -18,11 +18,10 @@ module Wabi
         "/docs/components",
         "/docs/themes",
         *ComponentsController::ALL.map { |n| "/docs/components/#{n}" },
-        "/docs/vue/getting-started",
-        "/docs/vue/conventions",
-        "/docs/vue/theming",
-        "/docs/vue/components",
-        *ComponentsController::ALL.map { |n| "/docs/vue/components/#{n}" },
+        *%w[vue angular].flat_map do |framework|
+          %w[getting-started conventions theming components].map { |page| "/docs/#{framework}/#{page}" } +
+            ComponentsController::ALL.map { |n| "/docs/#{framework}/components/#{n}" }
+        end,
       ].freeze
 
       def self.crawl(output_dir:)
