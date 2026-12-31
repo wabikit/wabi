@@ -6,6 +6,8 @@
   "packageManager": "pnpm@10.34.1",
   "scripts": {
     "sync": "node scripts/sync-core.mjs && cargo fmt && node scripts/build-css.mjs && node scripts/build-js.mjs",
+    "examples": "node scripts/api.mjs && node scripts/examples.mjs",
+    "examples:check": "node scripts/api.mjs --check && node scripts/examples.mjs --check",
     "playground": "node scripts/build-playground.mjs",
     "dev": "node scripts/build-playground.mjs && node scripts/serve.mjs dist/client 5191",
     "test:e2e": "node scripts/build-playground.mjs && playwright test"

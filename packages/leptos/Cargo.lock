@@ -336,6 +336,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "examples"
+version = "0.0.0"
+dependencies = [
+ "leptos",
+ "wabikit-leptos",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "form_urlencoded"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"

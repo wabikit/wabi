@@ -1,0 +1,152 @@
+# Text of the Leptos component pages on the docs site.
+#   examples: file name (without .rs) => heading, in page order. Default: basic => Example.
+#   description: replaces the one in registry/components when that one is about Rails.
+#   notes:    what a reader needs to know before using it.
+#   keyboard: keyboard and screen reader behavior.
+accordion:
+  notes: ["One item opens at a time. Set `multiple=true` to keep several open."]
+  keyboard: ["Up and Down move between triggers, Home and End jump to the first and last, Enter or Space opens and closes.", "The trigger announces whether its panel is open, and the panel is named after the trigger.", "The header is an `h3`. Set `level` to the one that fits your page."]
+alert:
+  keyboard: ["It has `role=\"alert\"`, so screen readers announce it as soon as it appears. For news that can wait, add `attr:role=\"status\"`.", "`AlertAppearance::Destructive` only changes the color: say what went wrong in the text."]
+alert_dialog:
+  notes: ["Use it when the user has to decide. For anything else, `Dialog` is easier to leave."]
+  keyboard: ["A click outside does not close it. Escape and the cancel button do.", "Focus starts on the cancel button, stays inside while it is open and returns to the trigger.", "The page behind does not scroll and is hidden from screen readers."]
+avatar:
+  keyboard: ["Write the person's name in `alt`, and leave it out when the name is already next to the picture.", "The fallback shows while the image loads and when it fails."]
+badge:
+  keyboard: ["Its text is read as normal text. Do not rely on the color alone to give the meaning."]
+breadcrumb:
+  keyboard: ["It is a `nav` with an ordered list. The current page has `aria-current=\"page\"`, and separators are not read out."]
+button:
+  examples: { basic: Appearances, sizes: Sizes }
+  notes: ["With an `href` it is a link that looks like a button."]
+  keyboard: ["It is a native `button`. With `ButtonSize::Icon` there is no visible text, so add an `attr:aria-label`."]
+card:
+  examples: { basic: Example, invite: With a form }
+  notes: ["Without a header above, set `padding=CardPadding::Standalone` on the content."]
+  keyboard: ["The title is an `h3`, so put the card under an `h2`."]
+carousel:
+  notes: ["`slide_count` has to match the number of slides, and each slide's `index` starts at 0."]
+  keyboard: ["Previous, next and the dots are buttons.", "With `autoplay`, it pauses while the pointer or the focus is on it."]
+checkbox:
+  notes: ["Without text inside, pass an `aria_label`. `indeterminate` shows the mixed state until the next click."]
+  keyboard: ["Space changes it. A click on the text does too."]
+collapsible:
+  keyboard: ["The trigger is a button that announces whether the content is open.", "The height animation stops when the user asks for less motion."]
+color_picker:
+  notes: ["The value is a CSS color. `format` sets how it is written: `ColorFormat::Rgba`, `Hsla` or `Hsba`."]
+  keyboard: ["Arrow keys move the area and the hue slider. The hex field takes a typed color."]
+combobox:
+  description: Text field with a list of options that narrows as you type.
+  examples: { basic: Example, remote: Search on the server }
+  notes: ["`filter=false` turns off the built-in filter. Update `items` yourself in `on_search`."]
+  keyboard: ["Up and Down move through the options, Enter picks one, Escape closes the list.", "The number of the active option and the expanded state are announced by the field."]
+command:
+  notes: ["There is no global shortcut. To open it with ⌘K, listen for the key and set `open` to true."]
+  keyboard: ["Type to filter, Up and Down to move, Enter to run, Escape to close."]
+context_menu:
+  notes: ["It takes the same items as `DropdownMenu`: checkboxes, radios and submenus."]
+  keyboard: ["It opens with a right click or a long press. Arrow keys move, Right opens a submenu, Left and Escape go back.", "Typing a letter jumps to the item that starts with it.", "Nothing tells the user that this menu exists, so offer the same actions somewhere visible."]
+data_table:
+  notes: ["It handles the selection. Sorting and paging are yours: set `sorted` on the header and order the rows."]
+  keyboard: ["Each checkbox is named after its row through `row_label`.", "Set `attr:aria-sort` on the `TableHead` so the order is announced."]
+date_picker:
+  description: Date field with a calendar, plus the calendar on its own. One day or a range.
+  examples: { basic: One day, range: A range of days, calendar: Calendar without a field }
+  notes: ["Dates are strings such as `2026-06-15`. A range is a `Vec` with the first and the last day.", "A range named `stay` submits `stay[start]` and `stay[end]`."]
+  keyboard: ["Arrow keys move between days, Enter chooses, Escape closes."]
+dialog:
+  examples: { basic: Example, controlled: Open it from code }
+  notes: ["`DialogAction` does not close the dialog, so a failed save can keep it open. Set `open` to false when you are done."]
+  keyboard: ["Focus moves into the dialog, stays there while it is open and returns to the trigger.", "Escape and a click outside close it. `AlertDialog` ignores clicks outside.", "The title names the dialog and the description describes it."]
+drawer:
+  notes: ["`side` can be `DrawerSide::Left`, `Right`, `Top` or `Bottom`."]
+  keyboard: ["It behaves like a dialog: focus stays inside, Escape and a click outside close it."]
+dropdown_menu:
+  examples: { basic: Example, checkbox_and_radio: Checkbox and radio items }
+  notes: ["Pass `on_select` to the menu for every item, or to one item. Submenus can hold more submenus."]
+  keyboard: ["Arrow keys move, Right opens a submenu, Left and Escape go back, Enter chooses.", "Typing a letter jumps to the item that starts with it."]
+file_upload:
+  notes: ["`files` holds a `Vec` of `web_sys::File`, so add `web-sys` to your app with its `File` feature. With more than one file, the field is submitted as `documents[]`."]
+  keyboard: ["Enter or Space on the drop area opens the file window. Each file has its own remove button."]
+form:
+  description: "Layout for form fields: label, help text and error message."
+  notes: ["`Form` is a native `form`. It lays out the parts and leaves validation to you."]
+  keyboard: ["Connect the help and the error to the field with `attr:aria-describedby`, as in the example."]
+hover_card:
+  notes: ["Do not put anything essential in it: touch screens have no hover."]
+  keyboard: ["It also opens when the trigger gets the focus, and it closes with Escape."]
+input:
+  examples: { basic: Example, invalid: Invalid }
+  keyboard: ["`invalid` sets `aria-invalid`. Every field needs a `Label` or an `attr:aria-label`."]
+input_otp:
+  keyboard: ["Paste a code and it fills every box. Phones offer the code from the message.", "With `mask=true`, the characters are hidden like a password."]
+label:
+  keyboard: ["`r#for` has to match the field's `id`. A click on the label then moves the focus to the field."]
+navigation_menu:
+  notes: ["`on_open_change` receives the value of the open item, or an empty string."]
+  keyboard: ["Arrow keys move between the triggers, Escape closes the panel. Closed panels are skipped by Tab."]
+number_input:
+  examples: { basic: Example, currency: Currency }
+  notes: ["The value is an `Option<f64>`, and `None` means that the field is empty."]
+  keyboard: ["Up and Down change it by one step, Page Up and Page Down by more, Home and End go to the limits."]
+pagination:
+  keyboard: ["It is a `nav`, and the current page has `aria-current=\"page\"`.", "Previous, next and the dots have text for screen readers."]
+popover:
+  keyboard: ["Focus moves into the panel and returns to the trigger. Escape and a click outside close it.", "Add an `attr:aria-label` to the content: it has no title of its own."]
+progress:
+  keyboard: ["Pass an `aria_label` that says what is loading. The value is announced as a percentage."]
+radio_group:
+  keyboard: ["Arrow keys move and choose. Add an `attr:aria-label` that says what is being chosen."]
+rating_group:
+  notes: ["`allow_half` accepts half stars. `read_only` shows a rating that cannot be changed."]
+  keyboard: ["Arrow keys change the rating."]
+select:
+  notes: ["The value is the option's `value`, and an empty string means that nothing is chosen."]
+  keyboard: ["Arrow keys move, a letter jumps to the option that starts with it, Enter chooses, Escape closes.", "Add an `attr:aria-label` to the trigger: its visible text is the value, not a name."]
+separator:
+  keyboard: ["It is decorative and not read out. `decorative=false` announces it as a separator."]
+sidebar:
+  notes: ["`SidebarProvider` remembers whether it was collapsed under `persist_key`. Read or change it with `collapsed`.", "On small screens it becomes a panel over the page."]
+  keyboard: ["Ctrl or ⌘ with B opens and closes it, except while the user types in a field.", "Give each button a `tooltip`: it is the only visible name when the sidebar is collapsed."]
+skeleton:
+  keyboard: ["It is announced as loading. The animation stops when the user asks for less motion."]
+slider:
+  examples: { basic: Example, range: Two handles }
+  notes: ["Two handles named `price` submit `price[min]` and `price[max]`."]
+  keyboard: ["Arrow keys move by one step, Page Up and Page Down by more, Home and End go to the limits.", "With two handles, name each one with an `aria_label`."]
+splitter:
+  notes: ["The handle's `id` joins the ids of the panels on its sides, as in `list:detail`. Sizes are percentages.", "It fills its container, so give the container a height."]
+  keyboard: ["Arrow keys on the handle resize, Home and End go to the limits."]
+switch:
+  notes: ["Use it for changes that apply at once. Inside a form that is sent later, prefer `Checkbox`."]
+  keyboard: ["Space changes it, and it is announced as on or off."]
+table:
+  notes: ["`TableContainer` lets a wide table scroll sideways."]
+  keyboard: ["These are native table elements. `TableCaption` names the table."]
+tabs:
+  examples: { basic: Example, variants: Pill and underline }
+  notes: ["`activation=TabsActivation::Manual` waits for Enter before showing a panel. Use it when a panel is slow to load."]
+  keyboard: ["Left and Right move between tabs, Home and End jump to the first and last.", "Name the list with an `attr:aria-label`."]
+tags_input:
+  notes: ["The value is a `Vec<String>`, submitted as `tags[]`."]
+  keyboard: ["Enter adds a tag, Backspace in an empty field removes the last one, arrow keys move between tags."]
+textarea:
+  keyboard: ["It is a native `textarea`. `invalid` sets `aria-invalid`."]
+toast:
+  description: Short messages that stack in a corner of the screen and leave on their own.
+  notes: ["Add one `Toaster` for the whole app and call `show_toast()` from anywhere in the browser. It returns a handle, and its `dismiss()` removes the message."]
+  keyboard: ["Screen readers announce it without moving the focus. The timer stops while the pointer is on it.", "For an error the user has to fix, use a message next to the field too."]
+toggle:
+  notes: ["Use it for buttons that stay pressed, as in a toolbar. For settings, use `Switch`."]
+  keyboard: ["Space and Enter press and release it. The state is announced as pressed."]
+toggle_group:
+  notes: ["The value is always a `Vec`. Without `multiple`, it holds one value at most."]
+  keyboard: ["Arrow keys move between the buttons, Space presses one. Name the group with an `attr:aria-label`."]
+tooltip:
+  notes: ["Keep it to a few words. It cannot hold links or buttons."]
+  keyboard: ["It opens on hover and on focus, and closes with Escape."]
+tree_view:
+  examples: { basic: Example, checkboxes: With checkboxes }
+  notes: ["`selected`, `checked` and `expanded` hold the values of the nodes."]
+  keyboard: ["Arrow keys move, open and close folders. Typing a letter jumps to the node that starts with it."]

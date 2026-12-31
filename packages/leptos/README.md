@@ -1,11 +1,16 @@
-# Wabi for Leptos (experimental)
+# Wabi for Leptos
 
 Leptos version of [Wabi](https://github.com/wabikit/wabi). Styles come from the
 same recipes and themes as the Rails gem and the Vue and Angular packages.
 Behavior comes from Zag.js: the crate includes it as one JavaScript file per
 component, and the browser loads only those that your app uses.
 
-It has the 49 components. It is not published yet, and names may still change.
+This is an alpha: it has the 49 components, and names may still change.
+Live examples and every prop are at [wabikit.dev/docs/leptos](https://wabikit.dev/docs/leptos).
+
+```bash
+cargo add wabikit-leptos --features csr
+```
 
 It needs Leptos 0.8, Rust 1.88 and Tailwind CSS 4. Turn on the same feature as in
 Leptos: `csr`, `hydrate` or `ssr`.
@@ -81,6 +86,7 @@ pattern_preload = '<link rel="modulepreload" href="{base}{js}"><link rel="preloa
 pnpm install --ignore-workspace
 pnpm sync       # after a change in core/, registry/themes/, js/ or a class
 pnpm dev        # the test page, on http://localhost:5191
+pnpm examples   # after a change in examples/ or in a prop, for the docs site
 pnpm test:e2e   # every test on a client page and on a hydrated one
 cargo test --features ssr --lib
 ```

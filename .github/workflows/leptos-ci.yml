@@ -41,5 +41,6 @@ jobs:
       - run: cargo clippy --workspace --all-targets --features ssr -- -D warnings
       - run: cargo clippy --target wasm32-unknown-unknown --features csr -- -D warnings
       - run: cargo test --features ssr --lib
+      - run: pnpm examples:check
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
