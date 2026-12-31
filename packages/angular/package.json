@@ -28,7 +28,7 @@
     "typecheck": "ngc -p tsconfig.json --noEmit",
     "build": "ng build angular && node scripts/finish-dist.mjs",
     "test:e2e": "playwright test",
-    "release": "pnpm typecheck && pnpm build && pnpm test:e2e && cd dist && npm publish --tag alpha"
+    "release": "pnpm typecheck && pnpm build && pnpm test:e2e && cd dist && npm publish --tag latest"
   },
   "devDependencies": {
     "@angular/build": "22.3.2",

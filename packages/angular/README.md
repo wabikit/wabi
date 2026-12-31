@@ -62,7 +62,7 @@ It needs Angular 22 and Tailwind CSS 4. The docs, with live examples, are at
 pnpm install
 pnpm dev         # playground at http://localhost:5189
 pnpm typecheck && pnpm test:e2e && pnpm build
-pnpm release     # check, build and publish dist to npm as an alpha
+pnpm release     # check, build and publish dist to npm
 pnpm examples    # rebuild the examples and tables of the docs site
 pnpm sync        # after core/recipes changes, see core/README.md in the repository
 ```
