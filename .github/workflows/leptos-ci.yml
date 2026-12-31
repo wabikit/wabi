@@ -1,0 +1,44 @@
+name: leptos-ci
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "core/**"
+      - "packages/leptos/**"
+      - "packages/angular/src/lib/spread.ts"
+      - "registry/themes/**"
+      - ".github/workflows/leptos-ci.yml"
+  pull_request:
+    paths: *paths
+
+jobs:
+  leptos:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: packages/leptos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: packages/leptos/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+          cache-dependency-path: packages/leptos/pnpm-lock.yaml
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: packages/leptos
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.3
+      - run: pnpm install --frozen-lockfile --ignore-workspace
+      - run: pnpm sync && git diff --exit-code .
+      - run: cargo clippy --workspace --all-targets --features ssr -- -D warnings
+      - run: cargo clippy --target wasm32-unknown-unknown --features csr -- -D warnings
+      - run: cargo test --features ssr --lib
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e

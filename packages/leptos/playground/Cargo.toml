@@ -1,0 +1,16 @@
+[package]
+name = "playground"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[features]
+csr = ["dep:console_error_panic_hook", "leptos/csr", "wabikit-leptos/csr"]
+hydrate = ["dep:console_error_panic_hook", "leptos/hydrate", "wabikit-leptos/hydrate"]
+ssr = ["leptos/ssr", "wabikit-leptos/ssr"]
+
+[dependencies]
+console_error_panic_hook = { version = "0.1", optional = true }
+leptos = "0.8.23"
+wabikit-leptos = { path = ".." }
+web-sys = { version = "0.3", features = ["FormData", "HtmlFormElement", "UrlSearchParams"] }
