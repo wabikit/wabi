@@ -67,7 +67,8 @@ const bundle = async (name, contents) => {
 }
 const needed = Object.fromEntries(Object.keys(SHARED).map((file) => [file, new Set()]))
 const contents = (file) =>
-  [...packages].filter(([, info]) => info.file === file).map(([path, { location, keys }]) => {
+  // Sorted: the kinds build at the same time, so the packages arrive in any order.
+  [...packages].sort(([a], [b]) => (a < b ? -1 : 1)).filter(([, info]) => info.file === file).map(([path, { location, keys }]) => {
     const used = keys.filter((key) => needed[file].has(alias(path, key)))
     return used.length ? `export { ${used.map((key) => `${key} as ${alias(path, key)}`).join(", ")} } from ${JSON.stringify(location)}\n` : ""
   }).join("")
