@@ -148,7 +148,7 @@ module Views
               div(class: "hero__text span-5") do
                 p(class: "hero__kicker") do
                   span(class: "dot", "aria-hidden": "true")
-                  plain "Rails 1.0.1 is out. The other four are in alpha."
+                  plain "Rails 1.0.2 is out. The other four are in alpha."
                 end
                 h1(id: "hero-h") { "UI components for Rails, Vue, Angular, Leptos and Dioxus" }
                 p(class: "hero__lead") { "49 accessible components with the same names, parts and themes in all five." }
