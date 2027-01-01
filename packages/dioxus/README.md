@@ -5,8 +5,12 @@ same recipes and themes as the Rails gem and the Vue, Angular and Leptos package
 Behavior comes from Zag.js: the crate includes it as one JavaScript file per
 component, and an app only gets those that it uses.
 
-It has the same 49 components as the other packages. It is not published yet.
+This is an alpha: it has the 49 components, and names may still change.
 Live examples and every prop are at [wabikit.dev/docs/dioxus](https://wabikit.dev/docs/dioxus).
+
+```bash
+cargo add wabikit-dioxus
+```
 
 It needs Dioxus 0.7, Rust 1.88 and Tailwind CSS 4, and runs on the web: in the
 browser alone, or rendered by a fullstack server. Desktop and mobile do not work
