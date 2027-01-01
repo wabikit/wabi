@@ -1,0 +1,8 @@
+{
+ "examples/mount.ts": {
+  "file": "mount-S64XVKKN.js",
+  "assets": [
+   "examples-F6SLNSRT.wasm"
+  ]
+ }
+}

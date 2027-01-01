@@ -1,11 +1,13 @@
 // Writes examples/api.json, the props of every part, for the tables in the docs.
 // Macros write many of the parts, so it reads the source as the compiler expands
-// it. Usage: node scripts/api.mjs [--check]
+// it. Usage: node scripts/api.mjs [package] [--check], for "leptos" unless you name another.
 import { execFileSync } from "node:child_process"
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { homedir } from "node:os"
 import { fileURLToPath } from "node:url"
 
+const name = process.argv.slice(2).find((word) => word !== "--check") ?? "leptos"
+const root = `../../${name}/`
 const path = (relative) => fileURLToPath(new URL(relative, import.meta.url))
 const slugs = readdirSync(path("../../../core/recipes")).map((file) => file.replace(".json", ""))
 const pascal = (slug) => slug.replace(/(^|_)([a-z])/g, (_, __, letter) => letter.toUpperCase())
@@ -18,9 +20,9 @@ function slugOf(name) {
   return owner
 }
 
-const source = execFileSync("cargo", ["rustc", "--quiet", "--lib", "--features", "ssr", "--profile", "check", "--", "-Zunpretty=expanded"], {
-  cwd: path(".."), encoding: "utf8", maxBuffer: 1e8,
-  env: { ...process.env, PATH: `${homedir()}/.cargo/bin:${process.env.PATH}`, CARGO_TARGET_DIR: path("../target/api"), RUSTC_BOOTSTRAP: "1" },
+const source = execFileSync("cargo", ["rustc", "--quiet", "--lib", ...(name === "leptos" ? ["--features", "ssr"] : []), "--profile", "check", "--", "-Zunpretty=expanded"], {
+  cwd: path(root), encoding: "utf8", maxBuffer: 1e8,
+  env: { ...process.env, PATH: `${homedir()}/.cargo/bin:${process.env.PATH}`, CARGO_TARGET_DIR: path(`${root}target/api`), RUSTC_BOOTSTRAP: "1" },
 })
 
 const tidy = (code) => code.replace(/\s+/g, " ").replace(/ ?:: ?/g, "::").trim()
@@ -53,38 +55,48 @@ function typeOf(rust) {
 
 /** What a prop starts with when nobody passes it. */
 function defaultOf(rust, code) {
-  if (code !== undefined) return tidy(code).replaceAll('\\"', '"').replace(/\.into\(\)$/, "").replace(/^DEFAULT_TOASTER$/, "\"wabi-toaster\"")
+  if (code !== undefined) return tidy(code).replaceAll('\\"', '"').replace(/^ReadSignal::new\(Signal::new\((.*)\)\)$/, "$1").replace(/^Model::from\((.*)\)$/, "$1").replace(/\.(into|to_string)\(\)$/, "").replace(/^DEFAULT_TOASTER$/, "\"wabi-toaster\"")
   const inner = rust.replace(/^(?:Model|Signal)<(.*)>$/, "$1")
   const zero = { bool: "false", u32: "0", f64: "0.0" }[inner]
   if (zero) return zero
   if (enums[inner]?.start) return `${inner}::${enums[inner].start}`
 }
 
+/** Leptos writes the code of a default as text, and Dioxus as it is. */
+const startCode = (attributes) =>
+  (attributes.match(/default_code =\s*r?#*"((?:\\.|[^"\\])*)"/s) ?? attributes.match(/#\[props\(default =\s*(.*?)(?:,\s*into)?\)\]/s))?.[1]
+
 const api = {}
 for (const [, name, body] of source.matchAll(/^ *pub struct (\w+)Props \{\n(.*?)\n {8}\}/gms)) {
   const props = []
+  const events = []
   let from = 0
   for (const field of body.matchAll(/^ {12}pub (?:r#)?(\w+):\s*(.*?),\n(?= {12}[#p]|$)/gms)) {
     const attributes = body.slice(from, field.index)
     from = field.index + field[0].length
-    if (field[1] === "class" || field[1] === "children") continue
+    if (["class", "children", "attributes"].includes(field[1])) continue
+    // onclick and the like do what they do on any element.
+    if (/^on[a-z]+$/.test(field[1])) {
+      events.push(field[1])
+      continue
+    }
     const rust = tidy(field[2]).replace("web_sys::File", "File")
     const { type, optional, values } = typeOf(rust)
     const required = !/\bdefault\b|\bdefault_code\b/.test(attributes)
-    const start = defaultOf(rust, attributes.match(/default_code =\s*r?#*"((?:\\.|[^"\\])*)"/s)?.[1])
-    const text = [...attributes.matchAll(/^ *#\[doc =\s*"((?:\\.|[^"\\])*)"\]/gms)].map((line) => line[1].trim().replaceAll('\\"', '"')).join(" ")
+    const start = defaultOf(rust, startCode(attributes))
+    const text = [...attributes.matchAll(/^ *#\[doc =\s*r?"((?:\\.|[^"\\])*)"\]/gms)].map((line) => line[1].trim().replaceAll('\\"', '"')).join(" ")
     props.push({
       name: field[1], type, ...(values && { values }), ...(required && !optional && { required }),
-      ...(!required && start !== undefined && { default: start }), ...(text && { text }),
+      ...(!required && start !== undefined && start !== "None" && { default: start }), ...(text && { text }),
     })
   }
-  ;(api[slugOf(name)] ??= {})[name] = { props, events: [] }
+  ;(api[slugOf(name)] ??= {})[name] = { props, events }
 }
 
 const missing = slugs.filter((slug) => !api[slug])
 if (missing.length) throw new Error(`No components found for: ${missing.join(", ")}`)
 
-const target = path("../examples/api.json")
+const target = path(`${root}examples/api.json`)
 const json = JSON.stringify(api, null, 1) + "\n"
 if (process.argv.includes("--check")) {
   if (readFileSync(target, "utf8") !== json) {

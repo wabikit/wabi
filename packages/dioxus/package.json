@@ -6,6 +6,8 @@
   "packageManager": "pnpm@10.34.1",
   "scripts": {
     "sync": "node ../leptos/scripts/sync-core.mjs dioxus && cargo fmt && node ../leptos/scripts/build-css.mjs dioxus && node ../leptos/scripts/build-js.mjs dioxus",
+    "examples": "node ../leptos/scripts/api.mjs dioxus && node ../leptos/scripts/examples.mjs dioxus",
+    "examples:check": "node ../leptos/scripts/api.mjs dioxus --check && node ../leptos/scripts/examples.mjs dioxus --check",
     "playground": "node scripts/build-playground.mjs",
     "dev": "node scripts/build-playground.mjs client && node ../leptos/scripts/serve.mjs dist/client 5193",
     "test:e2e": "node scripts/build-playground.mjs && playwright test"

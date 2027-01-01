@@ -38,7 +38,7 @@ jobs:
           workspaces: packages/dioxus
       - uses: taiki-e/install-action@v2
         with:
-          tool: dioxus-cli@0.7.12
+          tool: dioxus-cli@0.7.12,trunk@0.22.3
       - run: pnpm install --frozen-lockfile --ignore-workspace
       - run: pnpm install --frozen-lockfile --ignore-workspace
         working-directory: packages/leptos
@@ -46,5 +46,6 @@ jobs:
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo clippy --target wasm32-unknown-unknown -- -D warnings
       - run: cargo test
+      - run: pnpm examples:check
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e

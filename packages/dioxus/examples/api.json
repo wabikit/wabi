@@ -1,0 +1,3330 @@
+{
+ "accordion": {
+  "Accordion": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<Vec<String>>",
+     "text": "The values of the open items."
+    },
+    {
+     "name": "multiple",
+     "type": "bool",
+     "default": "false",
+     "text": "Lets several stay open."
+    },
+    {
+     "name": "collapsible",
+     "type": "bool",
+     "default": "true",
+     "text": "Lets the last open one close."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "AccordionItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "ReadSignal<String>",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "ReadSignal<bool>"
+    }
+   ],
+   "events": []
+  },
+  "AccordionHeader": {
+   "props": [
+    {
+     "name": "level",
+     "type": "u8",
+     "default": "3"
+    }
+   ],
+   "events": []
+  },
+  "AccordionTrigger": {
+   "props": [],
+   "events": [
+    "onclick"
+   ]
+  },
+  "AccordionContent": {
+   "props": [],
+   "events": []
+  }
+ },
+ "collapsible": {
+  "Collapsible": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "CollapsibleTrigger": {
+   "props": [],
+   "events": [
+    "onclick"
+   ]
+  },
+  "CollapsibleContent": {
+   "props": [],
+   "events": []
+  }
+ },
+ "alert": {
+  "Alert": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "AlertAppearance",
+     "values": [
+      "Default",
+      "Destructive"
+     ],
+     "default": "AlertAppearance::Default"
+    }
+   ],
+   "events": []
+  },
+  "AlertTitle": {
+   "props": [],
+   "events": []
+  },
+  "AlertDescription": {
+   "props": [],
+   "events": []
+  }
+ },
+ "avatar": {
+  "Avatar": {
+   "props": [],
+   "events": []
+  },
+  "AvatarFallback": {
+   "props": [],
+   "events": []
+  },
+  "AvatarImage": {
+   "props": [
+    {
+     "name": "src",
+     "type": "String"
+    },
+    {
+     "name": "alt",
+     "type": "String"
+    }
+   ],
+   "events": []
+  }
+ },
+ "badge": {
+  "Badge": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "BadgeAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline"
+     ],
+     "default": "BadgeAppearance::Primary"
+    }
+   ],
+   "events": []
+  }
+ },
+ "breadcrumb": {
+  "Breadcrumb": {
+   "props": [
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"breadcrumb\""
+    }
+   ],
+   "events": []
+  },
+  "BreadcrumbList": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbItem": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbLink": {
+   "props": [
+    {
+     "name": "href",
+     "type": "String",
+     "required": true
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "BreadcrumbPage": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbSeparator": {
+   "props": [],
+   "events": []
+  },
+  "BreadcrumbEllipsis": {
+   "props": [],
+   "events": []
+  }
+ },
+ "button": {
+  "Button": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ],
+     "default": "ButtonAppearance::Primary"
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ],
+     "default": "ButtonSize::Md"
+    },
+    {
+     "name": "href",
+     "type": "String",
+     "text": "Renders an `<a>`."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "card": {
+  "Card": {
+   "props": [],
+   "events": []
+  },
+  "CardHeader": {
+   "props": [],
+   "events": []
+  },
+  "CardTitle": {
+   "props": [],
+   "events": []
+  },
+  "CardDescription": {
+   "props": [],
+   "events": []
+  },
+  "CardFooter": {
+   "props": [],
+   "events": []
+  },
+  "CardContent": {
+   "props": [
+    {
+     "name": "padding",
+     "type": "CardPadding",
+     "values": [
+      "WithHeader",
+      "Standalone"
+     ],
+     "default": "CardPadding::WithHeader",
+     "text": "Use `Standalone` without a header above."
+    }
+   ],
+   "events": []
+  }
+ },
+ "carousel": {
+  "Carousel": {
+   "props": [
+    {
+     "name": "slide_count",
+     "type": "u32",
+     "required": true
+    },
+    {
+     "name": "slides_per_page",
+     "type": "u32",
+     "default": "1"
+    },
+    {
+     "name": "slides_per_move",
+     "type": "u32",
+     "default": "1"
+    },
+    {
+     "name": "loop",
+     "type": "bool",
+     "default": "false",
+     "text": "Goes from the last slide to the first."
+    },
+    {
+     "name": "autoplay",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "orientation",
+     "type": "Orientation",
+     "values": [
+      "Horizontal",
+      "Vertical"
+     ],
+     "default": "Orientation::Horizontal"
+    },
+    {
+     "name": "page",
+     "type": "Model<u32>",
+     "default": "0",
+     "text": "Counts from zero."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "CarouselItemGroup": {
+   "props": [],
+   "events": []
+  },
+  "CarouselControl": {
+   "props": [],
+   "events": []
+  },
+  "CarouselIndicatorGroup": {
+   "props": [],
+   "events": []
+  },
+  "CarouselItem": {
+   "props": [
+    {
+     "name": "index",
+     "type": "u32",
+     "required": true,
+     "text": "Its place, from zero."
+    }
+   ],
+   "events": []
+  },
+  "CarouselIndicator": {
+   "props": [
+    {
+     "name": "index",
+     "type": "u32",
+     "required": true,
+     "text": "The page it goes to, from zero."
+    }
+   ],
+   "events": []
+  },
+  "CarouselPrevTrigger": {
+   "props": [],
+   "events": []
+  },
+  "CarouselNextTrigger": {
+   "props": [],
+   "events": []
+  }
+ },
+ "checkbox": {
+  "Checkbox": {
+   "props": [
+    {
+     "name": "checked",
+     "type": "Model<bool>",
+     "default": "false"
+    },
+    {
+     "name": "indeterminate",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Neither on nor off, until the next click."
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "value",
+     "type": "String",
+     "default": "\"1\""
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "required",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String",
+     "text": "The id of the input."
+    },
+    {
+     "name": "aria_label",
+     "type": "String"
+    }
+   ],
+   "events": []
+  }
+ },
+ "switch": {
+  "Switch": {
+   "props": [
+    {
+     "name": "checked",
+     "type": "Model<bool>",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "required",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String",
+     "text": "The id of the input."
+    },
+    {
+     "name": "aria_label",
+     "type": "String"
+    }
+   ],
+   "events": []
+  }
+ },
+ "color_picker": {
+  "ColorPicker": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<String>",
+     "default": "\"#000000\""
+    },
+    {
+     "name": "format",
+     "type": "ColorFormat",
+     "values": [
+      "Rgba",
+      "Hsla",
+      "Hsba"
+     ],
+     "default": "ColorFormat::Rgba"
+    },
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "ColorPickerLabel": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerControl": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerTrigger": {
+   "props": [],
+   "events": [
+    "onclick"
+   ]
+  },
+  "ColorPickerSwatchGroup": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerValueSwatch": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerValueText": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerContent": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerArea": {
+   "props": [],
+   "events": []
+  },
+  "ColorPickerChannelSlider": {
+   "props": [
+    {
+     "name": "channel",
+     "type": "ColorChannel",
+     "values": [
+      "Hue",
+      "Saturation",
+      "Brightness",
+      "Lightness",
+      "Red",
+      "Green",
+      "Blue",
+      "Alpha",
+      "Hex"
+     ],
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "ColorPickerChannelInput": {
+   "props": [
+    {
+     "name": "channel",
+     "type": "ColorChannel",
+     "values": [
+      "Hue",
+      "Saturation",
+      "Brightness",
+      "Lightness",
+      "Red",
+      "Green",
+      "Blue",
+      "Alpha",
+      "Hex"
+     ],
+     "default": "ColorChannel::Hex"
+    }
+   ],
+   "events": []
+  },
+  "ColorPickerSwatch": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "combobox": {
+  "Combobox": {
+   "props": [
+    {
+     "name": "items",
+     "type": "ReadSignal<Vec<SelectOption>>",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "Model<String>"
+    },
+    {
+     "name": "placeholder",
+     "type": "String",
+     "default": "\"Select an option...\""
+    },
+    {
+     "name": "filter",
+     "type": "bool",
+     "default": "true"
+    },
+    {
+     "name": "on_search",
+     "type": "EventHandler<String>",
+     "text": "Receives the text being typed."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "ComboboxLabel": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxControl": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxInput": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxTrigger": {
+   "props": [
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Toggle options\""
+    }
+   ],
+   "events": []
+  },
+  "ComboboxContent": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "ComboboxLoading": {
+   "props": [],
+   "events": []
+  },
+  "ComboboxError": {
+   "props": [],
+   "events": []
+  }
+ },
+ "command": {
+  "CommandTrigger": {
+   "props": [],
+   "events": [
+    "onclick"
+   ]
+  },
+  "CommandList": {
+   "props": [],
+   "events": []
+  },
+  "CommandDialog": {
+   "props": [
+    {
+     "name": "label",
+     "type": "String",
+     "default": "\"Command palette\""
+    },
+    {
+     "name": "on_select",
+     "type": "EventHandler<String>",
+     "text": "Receives the value of the chosen item."
+    }
+   ],
+   "events": []
+  },
+  "CommandInput": {
+   "props": [
+    {
+     "name": "placeholder",
+     "type": "String",
+     "default": "\"Type a command or search...\""
+    }
+   ],
+   "events": []
+  },
+  "CommandGroup": {
+   "props": [
+    {
+     "name": "heading",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "CommandItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "String"
+    },
+    {
+     "name": "shortcut",
+     "type": "String",
+     "text": "A key to show next to it."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "on_select",
+     "type": "EventHandler<()>"
+    }
+   ],
+   "events": []
+  },
+  "CommandEmpty": {
+   "props": [],
+   "events": []
+  },
+  "Command": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "modal",
+     "type": "bool",
+     "default": "true",
+     "text": "Blocks the page behind it."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  }
+ },
+ "data_table": {
+  "DataTable": {
+   "props": [
+    {
+     "name": "selected",
+     "type": "Model<Vec<String>>",
+     "text": "The values of the selected rows."
+    }
+   ],
+   "events": []
+  },
+  "DataTableCheckbox": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String"
+    },
+    {
+     "name": "select_all",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "row_label",
+     "type": "String",
+     "text": "Names the row for screen readers."
+    }
+   ],
+   "events": []
+  },
+  "DataTableColumnHeader": {
+   "props": [
+    {
+     "name": "sorted",
+     "type": "SortOrder",
+     "values": [
+      "Ascending",
+      "Descending"
+     ]
+    },
+    {
+     "name": "href",
+     "type": "String"
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "date_picker": {
+  "Calendar": {
+   "props": [
+    {
+     "name": "value",
+     "type": "OneOrMany<String>"
+    },
+    {
+     "name": "selection_mode",
+     "type": "SelectionMode",
+     "values": [
+      "Single",
+      "Multiple",
+      "Range"
+     ],
+     "default": "SelectionMode::Single"
+    },
+    {
+     "name": "min",
+     "type": "String"
+    },
+    {
+     "name": "max",
+     "type": "String"
+    },
+    {
+     "name": "locale",
+     "type": "String",
+     "default": "\"en-US\""
+    },
+    {
+     "name": "read_only",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "DatePicker": {
+   "props": [
+    {
+     "name": "value",
+     "type": "OneOrMany<String>"
+    },
+    {
+     "name": "selection_mode",
+     "type": "SelectionMode",
+     "values": [
+      "Single",
+      "Multiple",
+      "Range"
+     ],
+     "default": "SelectionMode::Single"
+    },
+    {
+     "name": "min",
+     "type": "String"
+    },
+    {
+     "name": "max",
+     "type": "String"
+    },
+    {
+     "name": "locale",
+     "type": "String",
+     "default": "\"en-US\""
+    },
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the calendar to the end of the app."
+    },
+    {
+     "name": "read_only",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "placeholder",
+     "type": "String"
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Choose date\"",
+     "text": "Names the field."
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  }
+ },
+ "dialog": {
+  "Dialog": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "modal",
+     "type": "bool",
+     "default": "true",
+     "text": "Blocks the page behind it."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "DialogTrigger": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ]
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ]
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "DialogContent": {
+   "props": [],
+   "events": []
+  },
+  "DialogHeader": {
+   "props": [],
+   "events": []
+  },
+  "DialogFooter": {
+   "props": [],
+   "events": []
+  },
+  "DialogTitle": {
+   "props": [],
+   "events": []
+  },
+  "DialogDescription": {
+   "props": [],
+   "events": []
+  },
+  "DialogCancel": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ],
+     "default": "ButtonAppearance::Outline"
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ],
+     "default": "ButtonSize::Md"
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "DialogAction": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ],
+     "default": "ButtonAppearance::Primary"
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ],
+     "default": "ButtonSize::Md"
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "alert_dialog": {
+  "AlertDialog": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "modal",
+     "type": "bool",
+     "default": "true",
+     "text": "Blocks the page behind it."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "AlertDialogTrigger": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ]
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ]
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "AlertDialogContent": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogHeader": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogFooter": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogTitle": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogDescription": {
+   "props": [],
+   "events": []
+  },
+  "AlertDialogCancel": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ],
+     "default": "ButtonAppearance::Outline"
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ],
+     "default": "ButtonSize::Md"
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "AlertDialogAction": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ],
+     "default": "ButtonAppearance::Primary"
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ],
+     "default": "ButtonSize::Md"
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "drawer": {
+  "Drawer": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "modal",
+     "type": "bool",
+     "default": "true",
+     "text": "Blocks the page behind it."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "DrawerTrigger": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ]
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ]
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "DrawerContent": {
+   "props": [
+    {
+     "name": "side",
+     "type": "DrawerSide",
+     "values": [
+      "Top",
+      "Right",
+      "Bottom",
+      "Left"
+     ],
+     "default": "DrawerSide::Right"
+    }
+   ],
+   "events": []
+  },
+  "DrawerHeader": {
+   "props": [],
+   "events": []
+  },
+  "DrawerFooter": {
+   "props": [],
+   "events": []
+  },
+  "DrawerTitle": {
+   "props": [],
+   "events": []
+  },
+  "DrawerDescription": {
+   "props": [],
+   "events": []
+  },
+  "DrawerClose": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ],
+     "default": "ButtonAppearance::Outline"
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ],
+     "default": "ButtonSize::Md"
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "file_upload": {
+  "FileUpload": {
+   "props": [
+    {
+     "name": "files",
+     "type": "Model<Vec<File>>",
+     "text": "The chosen files, as `web_sys::File`."
+    },
+    {
+     "name": "accept",
+     "type": "String",
+     "text": "MIME types or extensions, separated by commas."
+    },
+    {
+     "name": "max_files",
+     "type": "u32",
+     "default": "1"
+    },
+    {
+     "name": "max_size",
+     "type": "f64",
+     "text": "Bytes."
+    },
+    {
+     "name": "on_reject",
+     "type": "EventHandler<Vec<FileRejection>>"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits them with a form, as `name[]` when there can be several."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "FileUploadTrigger": {
+   "props": [],
+   "events": [
+    "onclick"
+   ]
+  },
+  "FileUploadDropzone": {
+   "props": [
+    {
+     "name": "aria_label",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "FileUploadList": {
+   "props": [],
+   "events": []
+  }
+ },
+ "form": {
+  "Form": {
+   "props": [],
+   "events": [
+    "onsubmit"
+   ]
+  },
+  "FormField": {
+   "props": [],
+   "events": []
+  },
+  "FormDescription": {
+   "props": [],
+   "events": []
+  },
+  "FormLabel": {
+   "props": [
+    {
+     "name": "for",
+     "type": "String",
+     "text": "The id of the field it names."
+    }
+   ],
+   "events": []
+  },
+  "FormMessage": {
+   "props": [
+    {
+     "name": "text",
+     "type": "String",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "input": {
+  "Input": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<String>"
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "invalid",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "oninput",
+    "onchange",
+    "onkeydown",
+    "onfocus",
+    "onblur"
+   ]
+  }
+ },
+ "textarea": {
+  "Textarea": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<String>"
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "invalid",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "oninput",
+    "onchange",
+    "onkeydown",
+    "onfocus",
+    "onblur"
+   ]
+  }
+ },
+ "label": {
+  "Label": {
+   "props": [
+    {
+     "name": "for",
+     "type": "String",
+     "text": "The id of the field it names."
+    }
+   ],
+   "events": []
+  }
+ },
+ "dropdown_menu": {
+  "DropdownMenu": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "on_select",
+     "type": "EventHandler<String>",
+     "text": "Receives the value of the chosen item, at any depth."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "DropdownMenuTrigger": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ]
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ]
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "DropdownMenuContent": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "on_select",
+     "type": "EventHandler<()>"
+    }
+   ],
+   "events": []
+  },
+  "DropdownMenuCheckboxItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "checked",
+     "type": "Model<bool>",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "DropdownMenuRadioGroup": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<String>",
+     "text": "The value of the chosen item."
+    }
+   ],
+   "events": []
+  },
+  "DropdownMenuRadioItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "DropdownMenuSub": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuSubTrigger": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuSubContent": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuLabel": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuSeparator": {
+   "props": [],
+   "events": []
+  },
+  "DropdownMenuShortcut": {
+   "props": [],
+   "events": []
+  }
+ },
+ "context_menu": {
+  "ContextMenu": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "on_select",
+     "type": "EventHandler<String>",
+     "text": "Receives the value of the chosen item, at any depth."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "ContextMenuTrigger": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ]
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ]
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "ContextMenuContent": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "on_select",
+     "type": "EventHandler<()>"
+    }
+   ],
+   "events": []
+  },
+  "ContextMenuCheckboxItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "checked",
+     "type": "Model<bool>",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "ContextMenuRadioGroup": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<String>",
+     "text": "The value of the chosen item."
+    }
+   ],
+   "events": []
+  },
+  "ContextMenuRadioItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "ContextMenuSub": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuSubTrigger": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuSubContent": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuLabel": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuSeparator": {
+   "props": [],
+   "events": []
+  },
+  "ContextMenuShortcut": {
+   "props": [],
+   "events": []
+  }
+ },
+ "navigation_menu": {
+  "NavigationMenu": {
+   "props": [
+    {
+     "name": "orientation",
+     "type": "Orientation",
+     "values": [
+      "Horizontal",
+      "Vertical"
+     ],
+     "default": "Orientation::Horizontal"
+    },
+    {
+     "name": "on_open_change",
+     "type": "EventHandler<String>",
+     "text": "Receives the value of the open item, \"\" when none is."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "NavigationMenuList": {
+   "props": [],
+   "events": []
+  },
+  "NavigationMenuItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "ReadSignal<String>",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "NavigationMenuTrigger": {
+   "props": [],
+   "events": []
+  },
+  "NavigationMenuContent": {
+   "props": [],
+   "events": []
+  },
+  "NavigationMenuLink": {
+   "props": [
+    {
+     "name": "href",
+     "type": "String",
+     "required": true
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "number_input": {
+  "NumberInput": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<Option<f64>>"
+    },
+    {
+     "name": "min",
+     "type": "f64"
+    },
+    {
+     "name": "max",
+     "type": "f64"
+    },
+    {
+     "name": "step",
+     "type": "f64",
+     "default": "1.0"
+    },
+    {
+     "name": "precision",
+     "type": "u32",
+     "text": "Decimals to show."
+    },
+    {
+     "name": "format",
+     "type": "NumberFormat",
+     "values": [
+      "Decimal",
+      "Currency",
+      "Percent"
+     ],
+     "default": "NumberFormat::Decimal"
+    },
+    {
+     "name": "currency",
+     "type": "String",
+     "default": "\"USD\"",
+     "text": "For `NumberFormat::Currency`."
+    },
+    {
+     "name": "locale",
+     "type": "String",
+     "text": "\"en-US\" when not given."
+    },
+    {
+     "name": "size",
+     "type": "NumberInputSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg"
+     ],
+     "default": "NumberInputSize::Md"
+    },
+    {
+     "name": "allow_mouse_wheel",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "invalid",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits the number with a form."
+    },
+    {
+     "name": "placeholder",
+     "type": "String"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    },
+    {
+     "name": "aria_label",
+     "type": "String"
+    }
+   ],
+   "events": []
+  }
+ },
+ "input_otp": {
+  "InputOtp": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<String>"
+    },
+    {
+     "name": "length",
+     "type": "u32",
+     "default": "6"
+    },
+    {
+     "name": "type",
+     "type": "OtpType",
+     "values": [
+      "Numeric",
+      "Alphanumeric",
+      "Alphabetic"
+     ],
+     "default": "OtpType::Numeric"
+    },
+    {
+     "name": "mask",
+     "type": "bool",
+     "default": "false",
+     "text": "Hides what is typed."
+    },
+    {
+     "name": "otp",
+     "type": "bool",
+     "default": "true",
+     "text": "Lets the phone offer the code it received."
+    },
+    {
+     "name": "placeholder",
+     "type": "String",
+     "default": "\"○\""
+    },
+    {
+     "name": "invalid",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "required",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "on_complete",
+     "type": "EventHandler<String>",
+     "text": "Receives the code once every field is filled."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"One-time passcode\""
+    }
+   ],
+   "events": []
+  }
+ },
+ "pagination": {
+  "Pagination": {
+   "props": [
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"pagination\""
+    }
+   ],
+   "events": []
+  },
+  "PaginationContent": {
+   "props": [],
+   "events": []
+  },
+  "PaginationItem": {
+   "props": [],
+   "events": []
+  },
+  "PaginationLink": {
+   "props": [
+    {
+     "name": "href",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "active",
+     "type": "bool",
+     "default": "false",
+     "text": "The page you are on."
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "PaginationPrevious": {
+   "props": [
+    {
+     "name": "href",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Go to previous page\""
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "PaginationNext": {
+   "props": [
+    {
+     "name": "href",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Go to next page\""
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "PaginationEllipsis": {
+   "props": [],
+   "events": []
+  }
+ },
+ "popover": {
+  "Popover": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "modal",
+     "type": "bool",
+     "default": "false",
+     "text": "Blocks the page behind it."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "PopoverContent": {
+   "props": [],
+   "events": []
+  },
+  "PopoverTrigger": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ]
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ]
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "PopoverClose": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ],
+     "default": "ButtonAppearance::Outline"
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ],
+     "default": "ButtonSize::Md"
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "text": "For a button with only an icon."
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "tooltip": {
+  "Tooltip": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "open_delay",
+     "type": "u32",
+     "default": "700",
+     "text": "Milliseconds."
+    },
+    {
+     "name": "close_delay",
+     "type": "u32",
+     "default": "300",
+     "text": "Milliseconds."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "TooltipContent": {
+   "props": [],
+   "events": []
+  },
+  "TooltipTrigger": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ]
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ]
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "hover_card": {
+  "HoverCard": {
+   "props": [
+    {
+     "name": "open",
+     "type": "Model<bool>",
+     "default": "false",
+     "text": "Bind it to open or close from your code."
+    },
+    {
+     "name": "open_delay",
+     "type": "u32",
+     "default": "700",
+     "text": "Milliseconds."
+    },
+    {
+     "name": "close_delay",
+     "type": "u32",
+     "default": "300",
+     "text": "Milliseconds."
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "HoverCardContent": {
+   "props": [],
+   "events": []
+  },
+  "HoverCardTrigger": {
+   "props": [
+    {
+     "name": "appearance",
+     "type": "ButtonAppearance",
+     "values": [
+      "Primary",
+      "Secondary",
+      "Destructive",
+      "Outline",
+      "Ghost",
+      "Link"
+     ]
+    },
+    {
+     "name": "size",
+     "type": "ButtonSize",
+     "values": [
+      "Sm",
+      "Md",
+      "Lg",
+      "Icon"
+     ]
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "progress": {
+  "Progress": {
+   "props": [
+    {
+     "name": "value",
+     "type": "f64",
+     "required": true
+    },
+    {
+     "name": "max",
+     "type": "f64",
+     "default": "100.0"
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Progress\""
+    }
+   ],
+   "events": []
+  }
+ },
+ "separator": {
+  "Separator": {
+   "props": [
+    {
+     "name": "orientation",
+     "type": "Orientation",
+     "values": [
+      "Horizontal",
+      "Vertical"
+     ],
+     "default": "Orientation::Horizontal"
+    },
+    {
+     "name": "decorative",
+     "type": "bool",
+     "default": "true",
+     "text": "Hidden from assistive technology. Set it to false when the split means something."
+    }
+   ],
+   "events": []
+  }
+ },
+ "skeleton": {
+  "Skeleton": {
+   "props": [
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Loading…\""
+    }
+   ],
+   "events": []
+  }
+ },
+ "radio_group": {
+  "RadioGroup": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<String>"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "RadioGroupItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "rating_group": {
+  "RatingGroup": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<f64>",
+     "default": "0.0"
+    },
+    {
+     "name": "count",
+     "type": "ReadSignal<u32>",
+     "default": "5"
+    },
+    {
+     "name": "allow_half",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "read_only",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "RatingGroupLabel": {
+   "props": [],
+   "events": []
+  },
+  "RatingGroupControl": {
+   "props": [],
+   "events": []
+  },
+  "RatingGroupItem": {
+   "props": [
+    {
+     "name": "index",
+     "type": "u32",
+     "required": true,
+     "text": "Its star, from one."
+    }
+   ],
+   "events": []
+  }
+ },
+ "select": {
+  "Select": {
+   "props": [
+    {
+     "name": "items",
+     "type": "ReadSignal<Vec<SelectOption>>",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "Model<String>"
+    },
+    {
+     "name": "placeholder",
+     "type": "ReadSignal<String>",
+     "default": "\"Select an option\""
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "portal",
+     "type": "bool",
+     "default": "true",
+     "text": "Moves the content to the end of the app."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "SelectTrigger": {
+   "props": [],
+   "events": []
+  },
+  "SelectValue": {
+   "props": [],
+   "events": []
+  },
+  "SelectContent": {
+   "props": [],
+   "events": []
+  },
+  "SelectItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "SelectLabel": {
+   "props": [],
+   "events": []
+  }
+ },
+ "sidebar": {
+  "SidebarProvider": {
+   "props": [
+    {
+     "name": "collapsed",
+     "type": "Model<bool>",
+     "default": "false"
+    },
+    {
+     "name": "variant",
+     "type": "SidebarVariant",
+     "values": [
+      "Sidebar",
+      "Floating",
+      "Inset"
+     ],
+     "default": "SidebarVariant::Sidebar"
+    },
+    {
+     "name": "persist_key",
+     "type": "String",
+     "default": "\"wabi-sidebar\"",
+     "text": "Where the browser remembers the collapsed state; \"\" to forget it."
+    }
+   ],
+   "events": []
+  },
+  "Sidebar": {
+   "props": [
+    {
+     "name": "side",
+     "type": "SidebarSide",
+     "values": [
+      "Left",
+      "Right"
+     ],
+     "default": "SidebarSide::Left"
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Sidebar\""
+    }
+   ],
+   "events": []
+  },
+  "SidebarTrigger": {
+   "props": [
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Toggle sidebar\""
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "SidebarRail": {
+   "props": [
+    {
+     "name": "side",
+     "type": "SidebarSide",
+     "values": [
+      "Left",
+      "Right"
+     ],
+     "default": "SidebarSide::Left"
+    }
+   ],
+   "events": []
+  },
+  "SidebarHeader": {
+   "props": [],
+   "events": []
+  },
+  "SidebarContent": {
+   "props": [],
+   "events": []
+  },
+  "SidebarFooter": {
+   "props": [],
+   "events": []
+  },
+  "SidebarInset": {
+   "props": [],
+   "events": []
+  },
+  "SidebarGroupLabel": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenu": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuItem": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuBadge": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuSub": {
+   "props": [],
+   "events": []
+  },
+  "SidebarMenuSubItem": {
+   "props": [],
+   "events": []
+  },
+  "SidebarInput": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<String>"
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Search\""
+    }
+   ],
+   "events": []
+  },
+  "SidebarGroup": {
+   "props": [],
+   "events": []
+  },
+  "SidebarCollapsibleGroup": {
+   "props": [
+    {
+     "name": "label",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "open",
+     "type": "bool",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "SidebarMenuButton": {
+   "props": [
+    {
+     "name": "href",
+     "type": "String"
+    },
+    {
+     "name": "active",
+     "type": "bool",
+     "default": "false",
+     "text": "The page you are on."
+    },
+    {
+     "name": "tooltip",
+     "type": "String"
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "SidebarMenuAction": {
+   "props": [],
+   "events": [
+    "onclick"
+   ]
+  },
+  "SidebarMenuSkeleton": {
+   "props": [
+    {
+     "name": "show_icon",
+     "type": "bool",
+     "default": "true"
+    }
+   ],
+   "events": []
+  },
+  "SidebarMenuCollapsible": {
+   "props": [
+    {
+     "name": "label",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "icon",
+     "type": "Element",
+     "text": "`icon: rsx! { svg { ... } }`"
+    },
+    {
+     "name": "open",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": []
+  },
+  "SidebarMenuSubButton": {
+   "props": [
+    {
+     "name": "href",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "active",
+     "type": "bool",
+     "default": "false",
+     "text": "The page you are on."
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  }
+ },
+ "slider": {
+  "Slider": {
+   "props": [
+    {
+     "name": "value",
+     "type": "OneOrMany<f64>"
+    },
+    {
+     "name": "min",
+     "type": "f64",
+     "default": "0.0"
+    },
+    {
+     "name": "max",
+     "type": "f64",
+     "default": "100.0"
+    },
+    {
+     "name": "step",
+     "type": "f64",
+     "default": "1.0"
+    },
+    {
+     "name": "orientation",
+     "type": "Orientation",
+     "values": [
+      "Horizontal",
+      "Vertical"
+     ],
+     "default": "Orientation::Horizontal"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits it with a form."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "SliderControl": {
+   "props": [
+    {
+     "name": "marks",
+     "type": "Vec<SliderMark>"
+    }
+   ],
+   "events": []
+  },
+  "SliderLabel": {
+   "props": [],
+   "events": []
+  },
+  "SliderTrack": {
+   "props": [],
+   "events": []
+  },
+  "SliderRange": {
+   "props": [],
+   "events": []
+  },
+  "SliderThumb": {
+   "props": [
+    {
+     "name": "index",
+     "type": "u32",
+     "default": "0",
+     "text": "1 for the maximum of a range."
+    },
+    {
+     "name": "aria_label",
+     "type": "String"
+    }
+   ],
+   "events": []
+  }
+ },
+ "splitter": {
+  "Splitter": {
+   "props": [
+    {
+     "name": "panels",
+     "type": "Vec<SplitterLimits>",
+     "required": true
+    },
+    {
+     "name": "size",
+     "type": "Model<Vec<f64>>",
+     "text": "Percentages; equal parts when empty."
+    },
+    {
+     "name": "orientation",
+     "type": "Orientation",
+     "values": [
+      "Horizontal",
+      "Vertical"
+     ],
+     "default": "Orientation::Horizontal"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "SplitterPanel": {
+   "props": [
+    {
+     "name": "id",
+     "type": "String",
+     "required": true
+    }
+   ],
+   "events": []
+  },
+  "SplitterResizeTrigger": {
+   "props": [
+    {
+     "name": "id",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Resize panels\""
+    }
+   ],
+   "events": []
+  }
+ },
+ "table": {
+  "TableContainer": {
+   "props": [],
+   "events": []
+  },
+  "Table": {
+   "props": [],
+   "events": []
+  },
+  "TableHeader": {
+   "props": [],
+   "events": []
+  },
+  "TableBody": {
+   "props": [],
+   "events": []
+  },
+  "TableFooter": {
+   "props": [],
+   "events": []
+  },
+  "TableCell": {
+   "props": [],
+   "events": []
+  },
+  "TableCaption": {
+   "props": [],
+   "events": []
+  },
+  "TableRow": {
+   "props": [
+    {
+     "name": "selected",
+     "type": "bool",
+     "default": "false",
+     "text": "A DataTableCheckbox inside marks the row by itself."
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "TableHead": {
+   "props": [
+    {
+     "name": "scope",
+     "type": "String",
+     "default": "\"col\""
+    }
+   ],
+   "events": []
+  }
+ },
+ "tabs": {
+  "Tabs": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<String>",
+     "text": "The value of the open tab."
+    },
+    {
+     "name": "variant",
+     "type": "TabsVariant",
+     "values": [
+      "Standard",
+      "Pill",
+      "Underline"
+     ],
+     "default": "TabsVariant::Standard"
+    },
+    {
+     "name": "activation",
+     "type": "TabsActivation",
+     "values": [
+      "Automatic",
+      "Manual"
+     ],
+     "default": "TabsActivation::Automatic"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "TabsList": {
+   "props": [],
+   "events": []
+  },
+  "TabsTrigger": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": [
+    "onclick"
+   ]
+  },
+  "TabsContent": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    }
+   ],
+   "events": []
+  }
+ },
+ "tags_input": {
+  "TagsInput": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<Vec<String>>"
+    },
+    {
+     "name": "max",
+     "type": "u32"
+    },
+    {
+     "name": "editable",
+     "type": "bool",
+     "default": "true",
+     "text": "Lets a double click change a tag."
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits each one as `name[]`."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "placeholder",
+     "type": "String"
+    },
+    {
+     "name": "aria_label",
+     "type": "String"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "TagsInputLabel": {
+   "props": [],
+   "events": []
+  },
+  "TagsInputControl": {
+   "props": [],
+   "events": []
+  },
+  "TagsInputInput": {
+   "props": [
+    {
+     "name": "placeholder",
+     "type": "String"
+    },
+    {
+     "name": "aria_label",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "TagsInputError": {
+   "props": [],
+   "events": []
+  }
+ },
+ "toast": {
+  "Toaster": {
+   "props": [
+    {
+     "name": "id",
+     "type": "String",
+     "default": "\"wabi-toaster\""
+    },
+    {
+     "name": "placement",
+     "type": "ToasterPlacement",
+     "values": [
+      "TopLeft",
+      "TopCenter",
+      "TopRight",
+      "BottomLeft",
+      "BottomCenter",
+      "BottomRight"
+     ],
+     "default": "ToasterPlacement::TopRight"
+    },
+    {
+     "name": "visible_count",
+     "type": "u32",
+     "default": "3",
+     "text": "How many show while nobody looks at them."
+    },
+    {
+     "name": "gap",
+     "type": "u32",
+     "default": "14",
+     "text": "Pixels between them."
+    },
+    {
+     "name": "aria_label",
+     "type": "String",
+     "default": "\"Notifications\""
+    }
+   ],
+   "events": []
+  }
+ },
+ "toggle": {
+  "Toggle": {
+   "props": [
+    {
+     "name": "pressed",
+     "type": "Model<bool>",
+     "default": "false"
+    },
+    {
+     "name": "appearance",
+     "type": "ToggleAppearance",
+     "values": [
+      "Default",
+      "Outline"
+     ],
+     "default": "ToggleAppearance::Default"
+    },
+    {
+     "name": "size",
+     "type": "ToggleSize",
+     "values": [
+      "Default",
+      "Sm",
+      "Lg"
+     ],
+     "default": "ToggleSize::Default"
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "toggle_group": {
+  "ToggleGroup": {
+   "props": [
+    {
+     "name": "value",
+     "type": "Model<Vec<String>>",
+     "text": "The pressed values."
+    },
+    {
+     "name": "multiple",
+     "type": "bool",
+     "default": "false",
+     "text": "Lets several stay pressed."
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "text": "Submits them with a form, as `name[]` when there can be several."
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  },
+  "ToggleGroupItem": {
+   "props": [
+    {
+     "name": "value",
+     "type": "String",
+     "required": true
+    },
+    {
+     "name": "disabled",
+     "type": "bool",
+     "default": "false"
+    }
+   ],
+   "events": []
+  }
+ },
+ "tree_view": {
+  "TreeView": {
+   "props": [
+    {
+     "name": "items",
+     "type": "Vec<TreeNode>",
+     "required": true
+    },
+    {
+     "name": "label",
+     "type": "String"
+    },
+    {
+     "name": "selection_mode",
+     "type": "SelectionMode",
+     "values": [
+      "Single",
+      "Multiple",
+      "Range"
+     ],
+     "default": "SelectionMode::Single",
+     "text": "`Single` or `Multiple`."
+    },
+    {
+     "name": "with_checkboxes",
+     "type": "bool",
+     "default": "false"
+    },
+    {
+     "name": "expanded",
+     "type": "Model<Vec<String>>",
+     "text": "The values of the open branches."
+    },
+    {
+     "name": "selected",
+     "type": "Model<Vec<String>>"
+    },
+    {
+     "name": "checked",
+     "type": "Model<Vec<String>>",
+     "text": "The values of the checked leaves."
+    },
+    {
+     "name": "id",
+     "type": "String"
+    }
+   ],
+   "events": []
+  }
+ }
+}

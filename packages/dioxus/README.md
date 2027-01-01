@@ -6,6 +6,7 @@ Behavior comes from Zag.js: the crate includes it as one JavaScript file per
 component, and an app only gets those that it uses.
 
 It has the same 49 components as the other packages. It is not published yet.
+Live examples and every prop are at [wabikit.dev/docs/dioxus](https://wabikit.dev/docs/dioxus).
 
 It needs Dioxus 0.7, Rust 1.88 and Tailwind CSS 4, and runs on the web: in the
 browser alone, or rendered by a fullstack server. Desktop and mobile do not work
@@ -78,9 +79,11 @@ The JavaScript and the generators live in [`../leptos`](../leptos), and
 pnpm install --ignore-workspace
 pnpm sync       # after a change in core/, registry/themes/, js/ or a class
 pnpm dev        # the test page, on http://localhost:5193
+pnpm examples   # after a change in examples/ or in a prop, for the docs site
 pnpm test:e2e   # every test on a client page and on a hydrated one
 cargo test
 ```
 
 It needs the `wasm32-unknown-unknown` target and `dx`, the
-[Dioxus CLI](https://dioxuslabs.com/learn/0.7/getting_started).
+[Dioxus CLI](https://dioxuslabs.com/learn/0.7/getting_started). The examples of the
+docs site also need [Trunk](https://trunkrs.dev).
