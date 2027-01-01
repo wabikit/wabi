@@ -8,6 +8,7 @@ module Components
         "vue"   => [["Introduction", "getting-started"], ["Conventions", "conventions"], ["Theming", "theming"]],
         "angular" => [["Introduction", "getting-started"], ["Conventions", "conventions"], ["Theming", "theming"]],
         "leptos" => [["Introduction", "getting-started"], ["Conventions", "conventions"], ["Theming", "theming"]],
+        "dioxus" => [["Introduction", "getting-started"], ["Conventions", "conventions"], ["Theming", "theming"]],
       }.freeze
 
       COMPONENTS = {
@@ -42,7 +43,6 @@ module Components
           class: "sidebar-mobile-target hidden lg:block site-sidebar"
         ) do
           render Components::Site::FrameworkPicker.new(current_path: @current_path)
-          next unless @framework.available?
 
           self.class.groups(@framework).each do |group|
             render Components::Site::Sidebar::Group.new(

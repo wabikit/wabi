@@ -5,23 +5,23 @@ module Views
     # type: software. deal: hero split, nav mega, close word, footer statement, rhythm surface pairs,
     # buttons pill, palette graphite-safety-orange, Urbanist + DM Mono. moment: iris-opens (#frameworks).
     class Home < Views::Base
-      TITLE = "Wabi: UI components for Rails, Vue, Angular and Leptos"
-      DESCRIPTION = "49 accessible components with the same names, parts and eight themes in Rails, Vue, Angular and Leptos. Free and open source."
+      TITLE = "Wabi: UI components for Rails, Vue, Angular, Leptos and Dioxus"
+      DESCRIPTION = "49 accessible components with the same names, parts and eight themes in Rails, Vue, Angular, Leptos and Dioxus. Free and open source."
       REPO = ::Components::Site::GithubStar::REPO_URL
       ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
       CHEVRON = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
       QUESTIONS = [
         ["Are the components free?", "Yes. Wabi is open source under the MIT license, for personal and commercial work."],
-        ["Do I own the component code?", "In Rails, yes: a generator copies each component into your app and you edit it there. In Vue, Angular and Leptos, the components stay in a package and you change them with classes and themes."],
-        ["Where are the packages?", "@wabikit/vue and @wabikit/angular are on npm, and wabikit-leptos is on crates.io. All three are alphas with the 49 components, so names may still change."],
-        ["When does Dioxus arrive?", "There is no date. It is the next one, and it shares Rust with the Leptos version."],
+        ["Do I own the component code?", "In Rails, yes: a generator copies each component into your app and you edit it there. In the others, the components stay in a package and you change them with classes and themes."],
+        ["Where are the packages?", "@wabikit/vue and @wabikit/angular are on npm, and wabikit-leptos and wabikit-dioxus on crates.io. All four are alphas with the 49 components, so names may still change."],
+        ["Does the Dioxus version run on desktop and mobile?", "Not yet. It runs on the web, in the browser alone or rendered by a server."],
         ["Do the components work with a keyboard?", "Yes. Menus, dialogs, dates and the rest can be used without a mouse, and each page lists its keys."],
       ].freeze
 
       DIAGRAM = {
         layout: "bowtie",
-        alt: "The class recipes, the eight themes and the Zag.js behavior feed one core, which Rails, Vue, Angular and Leptos use.",
+        alt: "The class recipes, the eight themes and the Zag.js behavior feed one core, which Rails, Vue, Angular, Leptos and Dioxus use.",
         sources: [
           { label: "Class names", icon: "ui:shapes", sub: "49 components" },
           { label: "Themes", icon: "ui:palette", sub: "8 palettes" },
@@ -33,6 +33,7 @@ module Views
           { label: "Vue", icon: "vue", sub: "Alpha" },
           { label: "Angular", icon: "angular", sub: "Alpha" },
           { label: "Leptos", icon: "leptos", sub: "Alpha" },
+          { label: "Dioxus", icon: "rust", sub: "Alpha" },
         ],
       }.freeze
 
@@ -75,7 +76,7 @@ module Views
 
       # A link that follows the chosen framework.
       def docs_link(kind, **attrs, &)
-        paths = ::Framework.available.to_h { |fw| [fw.id.to_sym, fw.public_send(kind)] }
+        paths = ::Framework::ALL.to_h { |fw| [fw.id.to_sym, fw.public_send(kind)] }
         a(href: paths[:rails], data: { "site--home-target": "link", **paths }, **attrs, &)
       end
 
@@ -130,7 +131,7 @@ module Views
           div(class: "menu-col span-3") do
             p(class: "t-label") { group }
             items.each do |slug, text|
-              paths = ::Framework.available.to_h { |fw| [fw.id.to_sym, fw.component_path(slug)] }
+              paths = ::Framework::ALL.to_h { |fw| [fw.id.to_sym, fw.component_path(slug)] }
               a(href: paths[:rails], data: { "site--home-target": "link", **paths }) do
                 plain ::Components::Site::Sidebar.component_name(slug)
                 span { text }
@@ -147,10 +148,10 @@ module Views
               div(class: "hero__text span-5") do
                 p(class: "hero__kicker") do
                   span(class: "dot", "aria-hidden": "true")
-                  plain "Rails 1.0.1 is out. Vue, Angular and Leptos are in alpha."
+                  plain "Rails 1.0.1 is out. The other four are in alpha."
                 end
-                h1(id: "hero-h") { "UI components for Rails, Vue, Angular and Leptos" }
-                p(class: "hero__lead") { "49 accessible components with the same names, parts and themes in all four. Dioxus is planned." }
+                h1(id: "hero-h") { "UI components for Rails, Vue, Angular, Leptos and Dioxus" }
+                p(class: "hero__lead") { "49 accessible components with the same names, parts and themes in all five." }
                 div(class: "btn-row") do
                   primary "Read the docs"
                   docs_link(:components_path, class: "btn btn--secondary") { "See 49 components" }
@@ -162,7 +163,7 @@ module Views
                 end
                 div(class: "live__bar") do
                   div(class: "choice", role: "group", "aria-label": "Framework") do
-                    ::Framework.available.each_with_index do |framework, index|
+                    ::Framework::ALL.each_with_index do |framework, index|
                       button(type: "button", value: framework.id, "aria-pressed": index.zero?.to_s,
                              data: { "site--home-target": "frameworkButton", action: "site--home#chooseFramework" }) do
                         icon(framework)
@@ -175,6 +176,7 @@ module Views
                 source_pane("vue", ::Components::Site::Home::InviteCard.vue_source, Rouge::Lexers::HTML.new, hidden: true)
                 source_pane("angular", ::Components::Site::Home::InviteCard.angular_source, Rouge::Lexers::AngularTemplate.new, hidden: true)
                 source_pane("leptos", ::Components::Site::Home::InviteCard.leptos_source, Rouge::Lexers::LeptosView.new, hidden: true)
+                source_pane("dioxus", ::Components::Site::Home::InviteCard.dioxus_source, Rouge::Lexers::Dioxus.new, hidden: true)
               end
             end
           end
@@ -211,60 +213,58 @@ module Views
         section(class: "section ground-surface", id: "frameworks", "aria-labelledby": "frameworks-h",
                 data: { moment: "iris-opens", "moment-opts": '{"from":"base"}' }) do
           div(class: "wrap") do
-            div(class: "section-head") { heading("frameworks", "Four frameworks today, one planned.", "Each one has its own docs.") }
+            div(class: "section-head") { heading("frameworks", "Five frameworks, one library.", "Each one has its own docs.") }
             div(class: "fw-grid fill") do
-              ready("rails", "A generator copies the Phlex components into your app, with Stimulus for the behavior.", <<~RUBY, Rouge::Lexers::Ruby.new)
+              framework_card("rails", "A generator copies the Phlex components into your app, with Stimulus for the behavior.", <<~RUBY, Rouge::Lexers::Ruby.new)
                 # bin/rails g wabi:add tooltip
                 render Tooltip.new do
                   render TooltipTrigger.new { "Save" }
                   render TooltipContent.new { "As CSV" }
                 end
               RUBY
-              ready("vue", "Components with v-model and types, in one package. Alpha on npm.", <<~VUE, Rouge::Lexers::HTML.new)
+              framework_card("vue", "Components with v-model and types, in one package. Alpha on npm.", <<~VUE, Rouge::Lexers::HTML.new)
                 <!-- import from "@wabikit/vue" -->
                 <Tooltip>
                   <TooltipTrigger>Save</TooltipTrigger>
                   <TooltipContent>As CSV</TooltipContent>
                 </Tooltip>
               VUE
-              ready("angular", "Directives for your own elements, with signals and forms. Alpha on npm.", <<~HTML, Rouge::Lexers::AngularTemplate.new)
+              framework_card("angular", "Directives for your own elements, with signals and forms. Alpha on npm.", <<~HTML, Rouge::Lexers::AngularTemplate.new)
                 <!-- import from "@wabikit/angular" -->
                 <div wabiTooltip>
                   <button wabiTooltipTrigger>Save</button>
                   <div wabiTooltipContent>As CSV</div>
                 </div>
               HTML
-              ready("leptos", "Rust components with signals and server rendering. Alpha on crates.io.", <<~RUST, Rouge::Lexers::LeptosView.new)
+              framework_card("leptos", "Rust components with signals and server rendering. Alpha on crates.io.", <<~RUST, Rouge::Lexers::LeptosView.new)
                 // use wabikit_leptos::*;
                 <Tooltip>
                   <TooltipTrigger>"Save"</TooltipTrigger>
                   <TooltipContent>"As CSV"</TooltipContent>
                 </Tooltip>
               RUST
-              planned("dioxus", "Rust. The next one.")
+              framework_card("dioxus", "Rust components with rsx! and signals, for the web. Alpha on crates.io.", <<~RUST, Rouge::Lexers::Dioxus.new)
+                // use wabikit_dioxus::*;
+                Tooltip {
+                    TooltipTrigger { "Save" }
+                    TooltipContent { "As CSV" }
+                }
+              RUST
             end
           end
         end
       end
 
-      def ready(id, text, source, lexer)
-        framework_card(id, "fw-card fw-card--ready") do
-          p { text }
-          code { raw safe(Rouge::Formatters::HTML.new.format(lexer.lex(source))) }
-        end
-      end
-
-      def planned(id, text) = framework_card(id, "fw-card") { p { text } }
-
-      def framework_card(id, css)
+      def framework_card(id, text, source, lexer)
         framework = ::Framework.find(id)
-        a(class: css, href: framework.start_path) do
+        a(class: "fw-card", href: framework.start_path) do
           div(class: "fw-card__head") do
             icon(framework, loading: "lazy")
             h3 { framework.name }
             span(class: "fw-card__status") { framework.status_label }
           end
-          yield
+          p { text }
+          code { raw safe(Rouge::Formatters::HTML.new.format(lexer.lex(source))) }
         end
       end
 
@@ -272,9 +272,9 @@ module Views
         section(class: "section", id: "how", "aria-labelledby": "how-h") do
           div(class: "wrap grid grid--middle") do
             div(class: "span-5 stack-5") do
-              heading("how", "Four frameworks share class names and themes")
-              p(class: "t-lead") { "Both live in one place, and Zag.js handles keys and focus. A fix to a color reaches all four." }
-              p { "Each framework gets components written its own way: Phlex classes in Rails, single components with v-model in Vue, directives with signals in Angular, typed props and signals in Leptos." }
+              heading("how", "Five frameworks share class names and themes")
+              p(class: "t-lead") { "Both live in one place, and Zag.js handles keys and focus. A fix to a color reaches all five." }
+              p { "Each framework gets components written its own way: Phlex classes in Rails, single components with v-model in Vue, directives with signals in Angular, typed props and signals in Leptos and Dioxus." }
               p { a(class: "link", href: "#{REPO}") { "Browse the repository" } }
             end
             div(class: "span-6 start-7") do
@@ -298,6 +298,7 @@ module Views
                 need("vue", "Vue", "Vue 3.5 and Tailwind CSS 4")
                 need("angular", "Angular", "Angular 22 and Tailwind CSS 4")
                 need("leptos", "Leptos", "Leptos 0.8, Rust 1.88 and Tailwind CSS 4")
+                need("rust", "Dioxus", "Dioxus 0.7, Rust 1.88 and Tailwind CSS 4")
               end
               p { a(class: "link", href: "#{REPO}/issues") { "Open an issue" } }
             end
@@ -315,7 +316,7 @@ module Views
 
       def need(icon, name, text)
         li do
-          img(src: "/kit/icons/#{icon}.svg", alt: "", width: 32, height: 32, loading: "lazy")
+          img(src: "/kit/icons/#{icon}.svg", alt: "", width: 32, height: 32, loading: "lazy", class: ("ink-icon" if icon == "rust"))
           strong { "#{name} version" }
           span { text }
         end
@@ -339,12 +340,15 @@ module Views
                 div(class: "span-2 stack-4") do
                   logo
                   p(class: "footer__lede") { "Open source UI components, MIT license." }
+                  ul(class: "footer__project") do
+                    { "GitHub" => REPO, "Issues" => "#{REPO}/issues", "Philosophy" => "/docs/philosophy" }.each { |text, href| li { a(href: href) { text } } }
+                  end
                 end
                 footer_column("Rails", ["Getting started", "/docs/getting-started"], ["Components", "/docs/components"], ["Themes", "/docs/themes"])
                 footer_column("Vue", ["Getting started", "/docs/vue/getting-started"], ["Components", "/docs/vue/components"], ["Theming", "/docs/vue/theming"])
                 footer_column("Angular", ["Getting started", "/docs/angular/getting-started"], ["Components", "/docs/angular/components"], ["Theming", "/docs/angular/theming"])
                 footer_column("Leptos", ["Getting started", "/docs/leptos/getting-started"], ["Components", "/docs/leptos/components"], ["Theming", "/docs/leptos/theming"])
-                footer_column("Project", ["GitHub", REPO], ["Issues", "#{REPO}/issues"], ["Philosophy", "/docs/philosophy"])
+                footer_column("Dioxus", ["Getting started", "/docs/dioxus/getting-started"], ["Components", "/docs/dioxus/components"], ["Theming", "/docs/dioxus/theming"])
               end
               div(class: "footer__legal") do
                 span { "© 2026 Wabi" }

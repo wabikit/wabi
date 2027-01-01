@@ -6,10 +6,9 @@ module Views
       class Theming < Views::Base
         include Docs::Prose
 
-        # Leptos apps keep the CSS files in the project: a crate cannot serve them to Tailwind.
         def initialize(framework:)
-          @leptos = framework.id == "leptos"
-          @styles, @themes = @leptos ? ["./wabi.css", "."] : ["@wabikit/#{framework.id}/styles.css", "@wabikit/#{framework.id}/themes"]
+          @framework = framework
+          @styles, @themes = framework.crate? ? ["./wabi.css", "."] : ["@wabikit/#{framework.id}/styles.css", "@wabikit/#{framework.id}/themes"]
         end
 
         def view_template
@@ -23,9 +22,9 @@ module Views
               end
 
               section "Change the theme"
-              if @leptos
+              if @framework.crate?
                 para "Copy the theme next to `wabi.css`:"
-                snippet "curl -o rose.css #{Leptos::GettingStarted::STYLES}/themes/rose.css", language: "shell"
+                snippet "curl -o rose.css https://raw.githubusercontent.com/wabikit/wabi/main/packages/#{@framework.id}/styles/themes/rose.css", language: "shell"
               end
               para "Import the theme after the styles, then name it on the `html` element."
               snippet <<~CSS, language: "css"

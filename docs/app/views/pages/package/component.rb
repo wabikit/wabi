@@ -18,6 +18,9 @@ module Views
           "leptos"  => { section: "Props", prop: "Prop", events: "Events",
                          intro: "A `Model` is two-way: pass an `RwSignal`, or a plain value to only set the start. A `Signal` or a `MaybeProp` takes a value or any signal, and `OneOrMany` one value or a `Vec`. The rest do not change once the part is on the page. Every part also takes `class`.",
                          plain: "Without props of their own" },
+          "dioxus"  => { section: "Props", prop: "Prop", events: "Events",
+                         intro: "A `Model` is two-way: pass a `Signal`, or a plain value to only set the start. `OneOrMany` takes one value or a `Vec`, and a `ReadSignal` a value or any signal. Every part also takes `class` and the attributes of its element.",
+                         plain: "Without props of their own" },
         }.freeze
 
         def initialize(framework:, slug:)
@@ -42,7 +45,7 @@ module Views
               end
 
               section "Import"
-              snippet import_line, language: (@framework.id == "leptos" ? "rust" : "javascript")
+              snippet import_line, language: (@framework.crate? ? "rust" : "javascript")
 
               if @docs.notes(@slug).any?
                 section "Good to know"
@@ -75,7 +78,7 @@ module Views
         def description = @docs.description(@slug) || Components::Index.descriptions.fetch(@slug)
 
         def import_line
-          return "use wabikit_leptos::*;" if @framework.id == "leptos"
+          return "use wabikit_#{@framework.id}::*;" if @framework.crate?
 
           names = @api.keys
           names += [@framework.id == "vue" ? "toast" : "WabiToast"] if @slug == "toast"

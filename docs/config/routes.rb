@@ -20,9 +20,6 @@ Rails.application.routes.draw do
       get "/components/:name", action: :component, constraints: { name: /[a-z][a-z0-9_]*/ }
     end
   end
-  # Frameworks without a library yet
-  get "/docs/:framework", to: "pages#planned_framework",
-      constraints: { framework: Regexp.union(Framework.planned.map(&:id)) }
 
   # Registry endpoints — consumed by the wabi CLI in user apps
   get "/r/:name",                     to: "registry#show", as: :registry_component, constraints: { name: /[a-z][a-z0-9_]*/ }

@@ -2,13 +2,15 @@
 @import "./wabi/tokens.css";
 @import "./site.css";
 
-/* Classes used by the Vue, Angular and Leptos libraries and their examples. */
+/* Classes used by the packages and their examples. */
 @source "../../../../packages/vue/src";
 @source "../../../../packages/vue/examples";
 @source "../../../../packages/angular/src";
 @source "../../../../packages/angular/examples";
 @source "../../../../packages/leptos/src";
 @source "../../../../packages/leptos/examples";
+@source "../../../../packages/dioxus/src";
+@source "../../../../packages/dioxus/examples";
 /* Grid classes of the home page's design kit (public/kit), not Tailwind's. */
 @source not inline("start-7");
 @source not inline("start-10");

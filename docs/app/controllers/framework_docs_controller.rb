@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# The docs of the frameworks that ship as a package: /docs/vue, /docs/angular, /docs/leptos.
+# The docs of the frameworks that ship as a package: /docs/vue, /docs/angular...
 class FrameworkDocsController < ApplicationController
   layout false
 
@@ -8,6 +8,7 @@ class FrameworkDocsController < ApplicationController
     "vue"     => { getting_started: Views::Pages::Vue::GettingStarted, conventions: Views::Pages::Vue::Conventions },
     "angular" => { getting_started: Views::Pages::Angular::GettingStarted, conventions: Views::Pages::Angular::Conventions },
     "leptos"  => { getting_started: Views::Pages::Leptos::GettingStarted, conventions: Views::Pages::Leptos::Conventions },
+    "dioxus"  => { getting_started: Views::Pages::Dioxus::GettingStarted, conventions: Views::Pages::Dioxus::Conventions },
   }.freeze
 
   def getting_started = render(PAGES.dig(framework.id, :getting_started).new)

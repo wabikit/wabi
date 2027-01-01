@@ -184,7 +184,7 @@
 .site main :is(p, li, td, .docs-callout) > code { padding: .1em .35em; border-radius: .25rem; background: hsl(var(--muted)); font-family: var(--font-mono); font-size: .875em; }
 .site main > :is(p, ul, .docs-callout):not(.component-list) a:not([class]) { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: hsl(var(--primary)); }
 .site main > :is(p, ul) a:not([class]):hover { color: hsl(var(--primary)); }
-@media (max-width: 639px) { .site .site-content > main { padding: 2rem 1.25rem 4rem; } .fw-tabs { margin: 1.5rem 0 0 1.25rem; } .fw-tabs a { gap: .375rem; padding-inline: .625rem; font-size: .875rem; } }
+@media (max-width: 639px) { .site .site-content > main { padding: 2rem 1.25rem 4rem; } .fw-tabs { margin: 1.5rem 0 0 1.25rem; } .fw-tabs a { padding-inline: .625rem; font-size: .875rem; } .fw-tabs img { display: none; } }
 
 /* Rouge */
 .site pre { font-family: var(--font-mono); }

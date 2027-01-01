@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Frameworks", type: :request do
-  { "vue" => "Props and events", "angular" => "Inputs and outputs", "leptos" => "Props" }.each do |id, table_heading|
+  { "vue" => "Props and events", "angular" => "Inputs and outputs", "leptos" => "Props", "dioxus" => "Props" }.each do |id, table_heading|
     framework = Framework.find(id)
     docs = FrameworkDocs.for(id)
 
@@ -48,20 +48,12 @@ RSpec.describe "Frameworks", type: :request do
     end
   end
 
-  Framework.planned.each do |framework|
-    it "says that #{framework.name} has no release yet" do
-      get "/docs/#{framework.id}"
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include("nothing to install yet")
-    end
-  end
-
   it "keeps you on the same component when you switch" do
     expect(Framework.find("vue").counterpart("/docs/components/dialog")).to eq("/docs/vue/components/dialog")
     expect(Framework.find("angular").counterpart("/docs/vue/components/dialog")).to eq("/docs/angular/components/dialog")
     expect(Framework.find("rails").counterpart("/docs/vue/components/dialog")).to eq("/docs/components/dialog")
     expect(Framework.find("rails").counterpart("/docs/vue/conventions")).to eq("/docs/getting-started")
     expect(Framework.find("leptos").counterpart("/docs/angular/components/dialog")).to eq("/docs/leptos/components/dialog")
-    expect(Framework.find("dioxus").counterpart("/docs/components/dialog")).to eq("/docs/dioxus")
+    expect(Framework.find("dioxus").counterpart("/docs/components/dialog")).to eq("/docs/dioxus/components/dialog")
   end
 end

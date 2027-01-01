@@ -7,8 +7,8 @@ require "yaml"
 # the generated prop tables (api.json).
 class FrameworkDocs
   Example = Data.define(:id, :title, :source, :language, :bundle_url)
-  EXTENSIONS = { "vue" => "vue", "angular" => "ts", "leptos" => "rs" }.freeze
-  LANGUAGES = { "vue" => "vue", "angular" => "angular", "leptos" => "leptos" }.freeze
+  EXTENSIONS = { "vue" => "vue", "angular" => "ts", "leptos" => "rs", "dioxus" => "rs" }.freeze
+  LANGUAGES = { "vue" => "vue", "angular" => "angular", "leptos" => "leptos", "dioxus" => "dioxus" }.freeze
   ENTRY = "examples/mount.ts"
 
   def self.for(id) = (@all ||= {})[id] ||= new(id)
@@ -60,12 +60,12 @@ class FrameworkDocs
     [bundle_url, *seen.map { |key| "/#{@id}-examples/#{manifest.fetch(key).fetch('file')}" }]
   end
 
-  # What the scripts load besides scripts: the WebAssembly of the Leptos examples.
+  # What the scripts load besides scripts: the WebAssembly of the Rust examples.
   def assets = manifest.fetch(ENTRY).fetch("assets", []).map { |file| "/#{@id}-examples/#{file}" }
 
   private
 
-  # Vue and Angular load each example on its own. Leptos compiles all of them into one file.
+  # Vue and Angular load each example on its own. The Rust ones compile all of them into one file.
   def example_file(id) = ["examples/#{id}.#{@extension}"].select { |key| manifest.key?(key) }
 
   def manifest = load_file(@bundle.join("manifest.json")) { |path| JSON.parse(path.read) }

@@ -20,7 +20,7 @@ module Components
             ::Framework::ALL.each do |fw|
               li do
                 a(href: fw.counterpart(@path), "aria-current": (fw == @current ? "true" : nil),
-                  data: { framework: (fw.id if fw.available?) }) { option(fw) }
+                  data: { framework: fw.id }) { option(fw) }
               end
             end
           end

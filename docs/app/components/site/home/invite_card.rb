@@ -18,6 +18,8 @@ module Components
 
         def self.leptos_source = FrameworkDocs.for("leptos").source("card/invite")[/view! \{\n(.*?)^    \}/m, 1].gsub(/^        /, "")
 
+        def self.dioxus_source = FrameworkDocs.for("dioxus").source("card/invite")[/rsx! \{\n(.*?)^    \}/m, 1].gsub(/^        /, "")
+
         def view_template
           # code
           render Card.new do
