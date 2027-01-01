@@ -39,6 +39,11 @@ impl From<Vec<&str>> for Model<Vec<String>> {
         values.into_iter().map(String::from).collect::<Vec<_>>().into()
     }
 }
+impl From<f64> for Model<Option<f64>> {
+    fn from(value: f64) -> Self {
+        Some(value).into()
+    }
+}
 impl<T: Default> Default for Model<T> {
     fn default() -> Self {
         T::default().into()
@@ -56,11 +61,19 @@ impl<T> Clone for Bound<T> {
     }
 }
 impl<T> Copy for Bound<T> {}
+impl<T> PartialEq for Bound<T> {
+    fn eq(&self, other: &Self) -> bool {
+        self.value == other.value && self.write == other.write
+    }
+}
 
 impl<T: Clone + PartialEq> Bound<T> {
     /// Renders the component that calls it again when the value changes.
     pub fn get(&self) -> T {
         self.value.read().clone()
+    }
+    pub fn peek(&self) -> T {
+        self.value.peek().clone()
     }
     /// Writes only a value that is different.
     pub fn set(&self, value: T) {
@@ -91,4 +104,76 @@ pub(crate) fn use_model<T: Clone + PartialEq>(model: Model<T>) -> Bound<T> {
     });
     let value = pair.map(|(value, _)| value).or(signal.map(Into::into));
     Bound { value: value.expect("[wabi] A bound value cannot become a plain one"), write }
+}
+
+/// The value of a component that holds either one value or several. Pass the same
+/// as for a [`Model`], with a single value or a `Vec`.
+#[derive(Clone, PartialEq)]
+pub struct OneOrMany<T: 'static>(Amount<T>);
+
+#[derive(Clone, PartialEq)]
+enum Amount<T: 'static> {
+    One(Model<T>),
+    Many(Model<Vec<T>>),
+}
+
+impl<T> From<Model<T>> for OneOrMany<T> {
+    fn from(model: Model<T>) -> Self {
+        Self(Amount::One(model))
+    }
+}
+impl<T> From<Model<Vec<T>>> for OneOrMany<T> {
+    fn from(model: Model<Vec<T>>) -> Self {
+        Self(Amount::Many(model))
+    }
+}
+impl<T: Default> Default for OneOrMany<T> {
+    fn default() -> Self {
+        Model::<T>::default().into()
+    }
+}
+macro_rules! one_or_many {
+    ($($item:ty, $value:ty: $($source:ty),+;)+) => { $($(
+        impl From<$source> for OneOrMany<$item> {
+            fn from(source: $source) -> Self {
+                Model::<$value>::from(source).into()
+            }
+        }
+    )+)+ };
+}
+one_or_many! {
+    f64, f64: f64, Signal<f64>, (ReadSignal<f64>, Callback<f64>);
+    f64, Vec<f64>: Vec<f64>, Signal<Vec<f64>>, (ReadSignal<Vec<f64>>, Callback<Vec<f64>>);
+    String, String: &str, String, Signal<String>, (ReadSignal<String>, Callback<String>);
+    String, Vec<String>: Vec<&str>, Vec<String>, Signal<Vec<String>>, (ReadSignal<Vec<String>>, Callback<Vec<String>>);
+}
+
+/// The value behind a [`OneOrMany`], always as a list.
+pub(crate) struct BoundList<T: 'static> {
+    pub many: bool,
+    one: Bound<T>,
+    list: Bound<Vec<T>>,
+}
+impl<T> Clone for BoundList<T> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+impl<T> Copy for BoundList<T> {}
+
+impl<T: Clone + Default + PartialEq> BoundList<T> {
+    pub fn get(&self) -> Vec<T> {
+        if self.many { self.list.get() } else { vec![self.one.get()] }
+    }
+    pub fn set(&self, values: Vec<T>) {
+        if self.many { self.list.set(values) } else { self.one.set(values.into_iter().next().unwrap_or_default()) }
+    }
+}
+
+pub(crate) fn use_one_or_many<T: Clone + Default + PartialEq>(model: OneOrMany<T>) -> BoundList<T> {
+    let (many, one, list) = match model.0 {
+        Amount::One(one) => (false, one, Model::default()),
+        Amount::Many(list) => (true, Model::default(), list),
+    };
+    BoundList { many, one: use_model(one), list: use_model(list) }
 }

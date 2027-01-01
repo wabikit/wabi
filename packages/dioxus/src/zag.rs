@@ -41,11 +41,12 @@ impl Props {
         }
         self
     }
-    pub fn set_list(self, key: &str, items: impl Iterator<Item: Into<Props>>) -> Self {
+    /// The items are only read in the browser.
+    pub fn set_list<T: Into<JsValue>>(self, key: &str, items: impl IntoIterator<Item = T>) -> Self {
         if !BROWSER {
             return self;
         }
-        self.set(key, items.map(|item| JsValue::from(item.into())).collect::<js_sys::Array>())
+        self.set(key, items.into_iter().map(Into::into).collect::<js_sys::Array>())
     }
 }
 impl From<Props> for JsValue {
@@ -133,7 +134,28 @@ fn element_of(_: &MountedEvent) -> Option<web_sys::Element> {
     None
 }
 
+/// Keeps a property of an element that HTML has no attribute for.
+pub(crate) fn use_property(name: &'static str, value: bool) -> EventHandler<MountedEvent> {
+    let mut element = use_hook(|| CopyValue::new(None::<web_sys::Element>));
+    let write = move || {
+        if let Some(element) = &*element.peek() {
+            // Writing a property of an element cannot fail.
+            let _ = Reflect::set(element, &name.into(), &value.into());
+        }
+    };
+    if BROWSER {
+        queue_effect(write);
+    }
+    use_callback(move |event: MountedEvent| {
+        element.set(element_of(&event));
+        write();
+    })
+}
+
 /// Reads what a machine emits.
 pub(crate) fn strings(value: JsValue) -> Vec<String> {
     js_sys::Array::from(&value).iter().filter_map(|item| item.as_string()).collect()
+}
+pub(crate) fn numbers(value: JsValue) -> Vec<f64> {
+    js_sys::Array::from(&value).iter().filter_map(|item| item.as_f64()).collect()
 }

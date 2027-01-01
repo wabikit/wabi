@@ -12,7 +12,7 @@ use crate::{
     zag::{Props, use_part, use_zag},
 };
 
-context!(DialogContext, "Dialog, AlertDialog or Drawer");
+context!(DialogContext, "Dialog, AlertDialog, Drawer or Command");
 
 /// Shared by Dialog, AlertDialog and Drawer.
 fn use_root(alert: bool, open: Model<bool>, modal: bool, portal: bool, id: Option<String>) {
@@ -173,6 +173,11 @@ close_component!(AlertDialogCancel);
 action_component!(AlertDialogAction);
 
 root_component!(Drawer, false);
+root_component!(
+    /// A command palette. Holds a CommandTrigger and a CommandDialog.
+    Command,
+    false
+);
 trigger_component!(DrawerTrigger);
 #[component]
 pub fn DrawerContent(

@@ -5,9 +5,7 @@ same recipes and themes as the Rails gem and the Vue, Angular and Leptos package
 Behavior comes from Zag.js: the crate includes it as one JavaScript file per
 component, and an app only gets those that it uses.
 
-This is a first trial, not published yet. It has Accordion, Alert, AlertDialog,
-Badge, Button, Card, Checkbox, Collapsible, Dialog, Drawer, Input, Label, Select,
-Switch, Tabs, Textarea and Toast.
+It has the same 49 components as the other packages. It is not published yet.
 
 It needs Dioxus 0.7, Rust 1.88 and Tailwind CSS 4, and runs on the web: in the
 browser alone, or rendered by a fullstack server. Desktop and mobile do not work
@@ -58,6 +56,9 @@ fn Profile() -> Element {
 
 - `open`, `value` and `checked` are two-way. Pass a `Signal`, a
   `(ReadSignal, Callback)` pair, or a plain value to only set the start.
+- Slider, Calendar and DatePicker take one value, or a `Vec` for a range or several.
+  Dates are ISO text: `"2026-01-31"`.
+- A `name` submits the value with a form. FileUpload gives you `web_sys::File`s.
 - `show_toast("Saved")` works in any event, task or effect once the page has a
   `Toaster {}`.
 - `class` wins over the built-in classes. Other attributes go on as usual, and on an

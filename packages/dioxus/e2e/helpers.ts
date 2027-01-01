@@ -14,6 +14,29 @@ export const expectClosed = async (overlay: Locator) => {
   await expect(overlay).toHaveCSS("opacity", "0")
 }
 
+/** Opens a playground page and returns the console problems, collected until the test ends. */
+export const open = async (page: Page, name: string) => {
+  // Fades would make axe measure half-transparent colors.
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const problems: string[] = []
+  page.on("console", (m) => ["error", "warning"].includes(m.type()) && problems.push(m.text()))
+  page.on("pageerror", (e) => problems.push(String(e)))
+  await page.goto(`/?page=${name}`)
+  // The server's HTML is there before the page works.
+  await expect(page.locator("html[data-ready]")).toBeAttached()
+  await expect(page.getByRole("heading", { name: "Wabi for Dioxus" })).toBeVisible()
+  return problems
+}
+
+/** What a click in the middle of a closed overlay would hit is the page, not the overlay. */
+export const expectClickThrough = async (overlay: Locator) => {
+  const part = await overlay.evaluate((el) => {
+    const { x, y, width, height } = el.getBoundingClientRect()
+    return document.elementFromPoint(x + width / 2, y + height / 2)?.getAttribute("data-part")
+  })
+  expect(part).not.toBe("positioner")
+}
+
 /** The home page starts with a dialog open, which hides the page behind it. */
 export const openHome = async (page: Page) => {
   // Fades would make axe measure half-transparent colors.

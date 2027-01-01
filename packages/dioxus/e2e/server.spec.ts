@@ -11,3 +11,12 @@ test("the server renders values, recipes and closed overlays", async ({ request 
   expect(content).toContain("inert")
   expect(content).toContain("hidden")
 })
+
+for (const name of ["basics", "forms", "pickers", "overlays", "navigation", "sidebar"]) {
+  test(`the server renders the ${name} page`, async ({ request }, { project }) => {
+    test.skip(project.name === "client")
+    const response = await request.get(`/?page=${name}`)
+    expect(response.status()).toBe(200)
+    expect(await response.text()).toContain("Wabi for Dioxus")
+  })
+}

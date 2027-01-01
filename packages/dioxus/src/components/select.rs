@@ -70,7 +70,7 @@ pub fn Select(
     let chosen = value.get();
     let props = Props::new()
         .set("id", id)
-        .set_list("items", items.read().iter())
+        .set_list("items", items.read().iter().map(Props::from))
         .set("value", &*chosen)
         .set("name", name.clone())
         .set("disabled", disabled)

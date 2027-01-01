@@ -18,7 +18,7 @@ dioxus = { version = "0.7.10", default-features = false, features = ["lib"] }
 js-sys = "0.3"
 tw_merge = "0.1.22"
 wasm-bindgen = "0.2.132"
-web-sys = { version = "0.3", features = ["Element"] }
+web-sys = { version = "0.3", features = ["Blob", "Element", "File", "Url"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 dioxus-web = { version = "0.7.10", default-features = false, features = ["mounted"] }

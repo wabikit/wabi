@@ -658,6 +658,7 @@ dependencies = [
  "dioxus-html",
  "dioxus-liveview",
  "dioxus-logger",
+ "dioxus-router",
  "dioxus-server",
  "dioxus-signals",
  "dioxus-ssr",
@@ -2378,6 +2379,7 @@ version = "0.0.0"
 dependencies = [
  "dioxus",
  "wabikit-dioxus",
+ "web-sys",
 ]
 
 [[package]]

@@ -10,7 +10,8 @@ const CLICKS = new Set(["trigger", "close"])
 /** Runs `handler` after the listeners of the app, which may prevent it. */
 const afterApp = (el: HTMLElement, handler: (event: Event) => void) => (event: Event) => {
   const root = rootOf(el)
-  if (!root) return handler(event)
+  // A button in a drop area has to stop the click before it gets there.
+  if (!root || el.closest("[data-part=dropzone]")) return handler(event)
   root.addEventListener("click", (later) => {
     if (later !== event) return
     // By now it is the root, and Zag reads the element from it.

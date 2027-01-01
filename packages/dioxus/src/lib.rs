@@ -16,4 +16,4 @@ mod part;
 mod zag;
 
 pub use components::*;
-pub use model::Model;
+pub use model::{Model, OneOrMany};
